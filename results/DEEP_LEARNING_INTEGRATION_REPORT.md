@@ -125,6 +125,36 @@ Le classement du test ne sert pas à choisir l’architecture ni à changer les 
 
 ## État de validation et publication
 
-Les contrôles locaux du module corrigé sont réussis. Le merge final est soumis à la vérification
-de la PR d’intégration, de ses checks GitHub, de l’absence de conflit et de la conservation des commits originaux.
-Les références finales et le contrôle après fusion sont ajoutés à cette section lors de la publication.
+- [PR d’intégration #2](https://github.com/saadshr/machineguard-ai/pull/2),
+  branche `saadshr:integration/deep-learning` vers `saadshr:main`, **fusionnée normalement** le 6 décembre 2026.
+- Commit de fusion : `eba44b84718e5467ed7cf365db13ea7b8c01b375`
+  (`feat(deep-learning): merge validated MLP integration`). Aucun squash, rebase ni force push.
+- Commits d’intégration : `51e8666` (merge de la contribution originale), `488d016` (corrections),
+  `4993b02` (tests), `4e3c19a` (documentation).
+- PR vérifiée avant fusion : `MERGEABLE`, état `CLEAN`, tête correspondant au commit local audité,
+  aucun conflit, aucun fichier supprimé et commits originaux présents dans l’ascendance.
+- Aucun check CI n’est configuré ; `statusCheckRollup` est vide et `main` n’était pas protégée.
+  Aucun contrôle obligatoire ni mécanisme de protection n’a été contourné.
+- Le clone distinct a réussi les **11 tests** ; les cellules réelles de configuration et d’audit
+  du notebook ont été exécutées depuis son dossier `notebooks/`, avec les artefacts clonés.
+- Après fusion, `main` a été récupérée en fast-forward et son arbre est identique à la branche testée.
+  Les commits de Hamid restent des ancêtres de `main`, et tous les artefacts DL sont présents.
+- La suite a été réexécutée sur `main` après fusion : **11 tests réussis**, aucun échec.
+- GitHub a également marqué la [PR originale #1](https://github.com/saadshr/machineguard-ai/pull/1)
+  comme `MERGED` lorsque ses commits sont devenus accessibles depuis `main` ; aucune fermeture manuelle ni suppression.
+- La branche originale `hamid-123314:feat/deep-learning` existe toujours et pointe sur
+  `7042121e0f7b0cca5b6ef681388d9ee12583fd02`. La branche d’intégration est aussi conservée.
+
+### Reprendre le travail de la personne 1
+
+La préparation des données et les modèles RF/SVM sont déjà livrés et validés : ne pas les refaire inutilement.
+Depuis un `main` à jour et après avoir préservé ses éventuels changements locaux, créer une nouvelle branche :
+
+```powershell
+git switch main
+git pull --ff-only origin main
+git switch -c feat/ml-improvements
+```
+
+Réutiliser les splits et le contrat de huit features ; réserver toute modification d’hyperparamètres
+ou de seuils à la validation et documenter les nouvelles expériences. Streamlit reste la partie de la personne 3.
