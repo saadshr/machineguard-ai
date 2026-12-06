@@ -1,0 +1,4 @@
+-r requirements.txt
+# Validated together with the pinned shared environment on Python 3.12 / Windows CPU.
+tensorflow==2.22.0
+keras==3.16.0

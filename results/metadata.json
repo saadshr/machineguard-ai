@@ -10134,7 +10134,9 @@
     "svm": "models/svm.joblib",
     "metrics": "results/ml_metrics.csv",
     "feature_names": "results/feature_names.json",
-    "figures": "results/figures"
+    "figures": "results/figures",
+    "mlp": "models/best_mlp_model.keras",
+    "ml_dl_comparison": "results/ml_vs_dl_comparison.csv"
   },
   "environment": {
     "python": "3.12.1",
@@ -10210,6 +10212,29 @@
       "fallback_used": false,
       "fit_split": "train",
       "selection_split": "val"
+    },
+    "mlp": {
+      "architecture": "MLP_V1",
+      "order": 0,
+      "validation_ap": 0.6591689203454503,
+      "validation_f1_at_05": 0.4891304347826087,
+      "validation_recall_at_05": 0.8823529411764706,
+      "epochs_run": 57,
+      "best_epoch": 47,
+      "training_seconds": 46.17677679999906,
+      "threshold": 0.6173216700553894,
+      "validation_f1": 0.5657894736842105,
+      "validation_precision": 0.42574257425742573,
+      "validation_recall": 0.8431372549019608,
+      "recall_requirement": 0.8,
+      "fallback_used": false,
+      "path": "models/best_mlp_model.keras",
+      "fit_split": "train",
+      "selection_split": "val",
+      "score_type": "sigmoid_probability",
+      "model_sha256": "23f84acb1dc5e22642ce416faefe688578488a0f768ed3b013c858db8e38900c",
+      "input_features": 8,
+      "positive_label": 1
     }
   },
   "model_selection": {
@@ -10304,5 +10329,189 @@
     "best_baseline_tie_break": "validation recall at 0.5, F1 at 0.5, fewer FN at 0.5, model name",
     "test_used_for_selection": false,
     "refit_on_validation": false
+  },
+  "deep_learning": {
+    "source_pr": "https://github.com/saadshr/machineguard-ai/pull/1",
+    "source_head": "7042121e0f7b0cca5b6ef681388d9ee12583fd02",
+    "seed": 42,
+    "architecture_selection": "validation AP; ties: F1 at 0.5, recall at 0.5, earliest architecture",
+    "selected_architecture": "MLP_V1",
+    "architectures": [
+      {
+        "architecture": "MLP_V1",
+        "order": 0,
+        "validation_ap": 0.6591689203454503,
+        "validation_f1_at_05": 0.4891304347826087,
+        "validation_recall_at_05": 0.8823529411764706,
+        "epochs_run": 57,
+        "best_epoch": 47,
+        "training_seconds": 46.17677679999906
+      },
+      {
+        "architecture": "MLP_V2",
+        "order": 1,
+        "validation_ap": 0.6512347852780628,
+        "validation_f1_at_05": 0.47368421052631576,
+        "validation_recall_at_05": 0.8823529411764706,
+        "epochs_run": 44,
+        "best_epoch": 34,
+        "training_seconds": 19.49102600000333
+      },
+      {
+        "architecture": "MLP_V3",
+        "order": 2,
+        "validation_ap": 0.6179170958236011,
+        "validation_f1_at_05": 0.4540540540540541,
+        "validation_recall_at_05": 0.8235294117647058,
+        "epochs_run": 50,
+        "best_epoch": 46,
+        "training_seconds": 69.7515992999979
+      }
+    ],
+    "threshold_rule": "maximize validation F1 subject to recall >= 0.80; ties: recall, precision, higher threshold",
+    "thresholds": {
+      "random_forest": {
+        "threshold": 0.125,
+        "validation_f1": 0.5942028985507246,
+        "validation_precision": 0.47126436781609193,
+        "validation_recall": 0.803921568627451,
+        "recall_requirement": 0.8,
+        "fallback_used": false
+      },
+      "svm": {
+        "threshold": 0.119896445084597,
+        "validation_f1": 0.5490196078431372,
+        "validation_precision": 0.4117647058823529,
+        "validation_recall": 0.8235294117647058,
+        "recall_requirement": 0.8,
+        "fallback_used": false
+      },
+      "mlp": {
+        "threshold": 0.6173216700553894,
+        "validation_f1": 0.5657894736842105,
+        "validation_precision": 0.42574257425742573,
+        "validation_recall": 0.8431372549019608,
+        "recall_requirement": 0.8,
+        "fallback_used": false
+      }
+    },
+    "score_types": {
+      "random_forest": "predict_proba_positive_class",
+      "svm": "predict_proba_positive_class_training_internal_calibration",
+      "mlp": "sigmoid_probability"
+    },
+    "class_weights": {
+      "0": 0.5175218098477007,
+      "1": 14.767932489451477
+    },
+    "input_artifact_sha256": {
+      "data/raw/ai4i2020.csv": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+      "data/processed/dataset_splits.npz": "e0e8325a1bb8e1cc17a179806c625d3d6e40ab08db2bffab4a9882d48265a02b",
+      "models/preprocessor.joblib": "58e3c95e2df682bfd4e59a3213da798cf8d1b70d17d1958baf5bcae6b9a99bce",
+      "models/random_forest.joblib": "71e344434e2b348374db129e4fc12f04ec6e2fa85b98e153050e16df23687ab1",
+      "models/svm.joblib": "807dbaf49ccce9939e79f6143e8e5af5979535358d68f8fb3fb1e1b2cd83919d"
+    },
+    "environment": {
+      "python": "3.12.1",
+      "tensorflow": "2.22.0",
+      "keras": "3.16.0",
+      "numpy": "2.4.3",
+      "scikit-learn": "1.8.0"
+    },
+    "execution": {
+      "device": "CPU",
+      "deterministic_ops": true,
+      "onednn": false,
+      "intra_op_threads": 1,
+      "inter_op_threads": 1,
+      "dataset_private_threads": 1
+    },
+    "test_used_for_selection": false,
+    "refit_after_threshold": false,
+    "historical_test_exposure": true,
+    "limitation": "Corrected protocol on an already inspected synthetic benchmark; not a new unseen confirmatory test",
+    "classification_reports": {
+      "random_forest": {
+        "Normal": {
+          "precision": 0.9942487419122933,
+          "recall": 0.9544513457556936,
+          "f1-score": 0.973943661971831,
+          "support": 1449.0
+        },
+        "Failure": {
+          "precision": 0.3944954128440367,
+          "recall": 0.8431372549019608,
+          "f1-score": 0.5375,
+          "support": 51.0
+        },
+        "accuracy": 0.9506666666666667,
+        "macro avg": {
+          "precision": 0.694372077378165,
+          "recall": 0.8987943003288272,
+          "f1-score": 0.7557218309859155,
+          "support": 1500.0
+        },
+        "weighted avg": {
+          "precision": 0.9738571287239726,
+          "recall": 0.9506666666666667,
+          "f1-score": 0.9591045774647887,
+          "support": 1500.0
+        }
+      },
+      "svm": {
+        "Normal": {
+          "precision": 0.9920232052211748,
+          "recall": 0.9440993788819876,
+          "f1-score": 0.9674681753889675,
+          "support": 1449.0
+        },
+        "Failure": {
+          "precision": 0.3305785123966942,
+          "recall": 0.7843137254901961,
+          "f1-score": 0.46511627906976744,
+          "support": 51.0
+        },
+        "accuracy": 0.9386666666666666,
+        "macro avg": {
+          "precision": 0.6613008588089345,
+          "recall": 0.8642065521860918,
+          "f1-score": 0.7162922272293675,
+          "support": 1500.0
+        },
+        "weighted avg": {
+          "precision": 0.9695340856651425,
+          "recall": 0.9386666666666666,
+          "f1-score": 0.9503882109141147,
+          "support": 1500.0
+        }
+      },
+      "mlp": {
+        "Normal": {
+          "precision": 0.994240460763139,
+          "recall": 0.9530710835058661,
+          "f1-score": 0.9732205778717407,
+          "support": 1449.0
+        },
+        "Failure": {
+          "precision": 0.38738738738738737,
+          "recall": 0.8431372549019608,
+          "f1-score": 0.5308641975308642,
+          "support": 51.0
+        },
+        "accuracy": 0.9493333333333334,
+        "macro avg": {
+          "precision": 0.6908139240752632,
+          "recall": 0.8981041692039134,
+          "f1-score": 0.7520423877013025,
+          "support": 1500.0
+        },
+        "weighted avg": {
+          "precision": 0.9736074562683634,
+          "recall": 0.9493333333333334,
+          "f1-score": 0.958180460940151,
+          "support": 1500.0
+        }
+      }
+    }
   }
 }

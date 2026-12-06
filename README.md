@@ -8,6 +8,7 @@
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![scikit-learn 1.8.0](https://img.shields.io/badge/scikit--learn-1.8.0-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.22.0-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
 
 [![NumPy](https://img.shields.io/badge/NumPy-2.4.3-013243?style=flat-square&logo=numpy&logoColor=white)](https://numpy.org/)
@@ -16,7 +17,7 @@
 [![Seaborn](https://img.shields.io/badge/Seaborn-0.13.2-4C72B0?style=flat-square)](https://seaborn.pydata.org/)
 [![Git](https://img.shields.io/badge/Git-Collaboration-F05032?style=flat-square&logo=git&logoColor=white)](https://git-scm.com/)
 
-**Étudiant 1 : terminé et vérifié · Étudiant 2 : MLP à réaliser · Étudiant 3 : Streamlit à réaliser**
+**Étudiant 1 : terminé et vérifié · Étudiant 2 : Deep Learning intégré · Étudiant 3 : Streamlit à réaliser**
 
 [Démarrer](#demarrer) · [Étudiant 2 — MLP](#etudiant-2) · [Étudiant 3 — Streamlit](#etudiant-3) · [Contribuer](#contribuer) · [Résultats](#resultats)
 
@@ -31,8 +32,8 @@
 
 Le projet détecte la **panne courante** à partir de six attributs du dataset synthétique AI4I 2020.
 Il s’agit d’un projet académique Industry 4.0, sans estimation de date de panne ni de Remaining Useful Life.
-La contribution livrée couvre l’EDA, le preprocessing, les splits partagés, Random Forest, SVM et leur évaluation.
-TensorFlow/Keras et Streamlit sont des **travaux à venir**, pas des fonctionnalités déjà disponibles.
+La contribution livrée couvre l’EDA, le preprocessing, les splits partagés, Random Forest, SVM, trois architectures MLP et leur comparaison.
+Les trois MLP TensorFlow/Keras de Hamid sont intégrés et évalués ; **Streamlit reste à développer**.
 
 <a id="demarrer"></a>
 ## 1. Démarrer — procédure commune aux deux camarades
@@ -146,97 +147,45 @@ Les dépendances communes sont fixées dans `requirements.txt` ; les fichiers jo
 notamment **scikit-learn 1.8.0**. Charger uniquement des artefacts provenant d’une source de confiance.
 
 <a id="etudiant-2"></a>
-## 2. Étudiant 2 — développer le MLP TensorFlow/Keras
+## 2. Étudiant 2 — module Deep Learning intégré
 
-**Point de départ :** les six arrays de `data/processed/dataset_splits.npz`.
-**Objectif :** entraîner un MLP, choisir ses réglages sur validation et comparer ses résultats aux deux baselines.
+Le travail de **Hamid** est disponible : trois architectures MLP_V1/V2/V3, sélection sur validation,
+modèle Keras et comparaison cohérente avec RF/SVM. Les commits originaux de la PR #1 sont conservés.
+Les couches et paramètres des trois architectures restent ceux de la contribution originale.
 
-### A. Créer sa branche
-
-```powershell
-git switch -c feat/deep-learning
-```
-
-### B. Préparer les dépendances et le notebook
-
-Créer `requirements-dl.txt` à la racine avec ce contenu initial :
-
-```text
--r requirements.txt
-tensorflow
-```
-
-Le resolver devra trouver une version compatible avec Python 3.12 et les versions communes.
-Vérifier cette résolution avant de l’installer :
+**Pour utiliser le module, après le clonage et l’environnement commun de la section 1 :**
 
 ```powershell
-python -m pip install --dry-run -r requirements-dl.txt
 python -m pip install -r requirements-dl.txt
 python -m pip check
-python -m pip show tensorflow
+python -m unittest discover -s tests -v
 jupyter notebook
 ```
 
-Ces commandes supposent que **vous avez créé `requirements-dl.txt`**. TensorFlow n’est pas installé
-ni validé dans la contribution actuelle. Après les tests, remplacer `tensorflow` par
-`tensorflow==VERSION_INSTALLEE` dans ce fichier, en utilisant la version affichée par `pip show`.
-Ne pas mettre à jour les bibliothèques communes au hasard pour résoudre un conflit.
-Créer `notebooks/04_deep_learning.ipynb` et choisir le kernel de l’environnement `.venv`.
-Dans ce notebook, reprendre la résolution de `ROOT` présente dans le notebook 02 et charger le NPZ
-via `ROOT / "data/processed/dataset_splits.npz"`. Les exemples ci-dessous s’exécutent depuis la racine.
+Choisir le kernel de `.venv`. Pour reproduire l’expérience, exécuter intégralement
+`notebooks/04_deep_learning.ipynb` depuis un kernel neuf. Il charge les splits existants,
+entraîne les trois MLP, sélectionne l’architecture et les seuils sur validation, puis évalue le test commun.
+Ne pas relancer 01–03 ni refaire les splits pour utiliser le modèle livré.
 
-### C. Charger exactement les mêmes données
+**Livrables disponibles :**
 
-```python
-import numpy as np
+- `models/best_mlp_model.keras` ; seuil dans `metadata["models"]["mlp"]["threshold"]`.
+- `results/ml_vs_dl_comparison.csv` ; trois modèles sur les mêmes 1 500 observations de test.
+- `results/figures/13_*.png` à `16_*.png` ; entraînement, confusion matrix et comparaison.
+- [README_DL.md](README_DL.md) ; architectures, installation, résultats et exemple d’inférence.
+- [Rapport d’intégration](results/DEEP_LEARNING_INTEGRATION_REPORT.md) ; audit et validation.
 
-data = np.load("data/processed/dataset_splits.npz", allow_pickle=False)
-X_train, X_val, X_test = data["X_train"], data["X_val"], data["X_test"]
-y_train, y_val, y_test = data["y_train"], data["y_val"], data["y_test"]
-print(X_train.shape, X_train.dtype, y_train.dtype)  # (7000, 8), float32, int64
-```
-
-Utiliser une dimension d'entrée **8** et le label positif **1**. Ne pas refaire les splits,
-le scaling ou l'encodage. Ajouter TensorFlow/Keras seulement lors du développement du MLP.
-Si des class weights sont employés, les calculer à partir de `y_train` uniquement :
-
-```python
-from sklearn.utils.class_weight import compute_class_weight
-
-classes = np.array([0, 1])
-weights = compute_class_weight("balanced", classes=classes, y=y_train)
-class_weight = dict(zip(classes.tolist(), weights.tolist()))
-```
-
-### D. Réaliser et livrer sa partie
-
-1. Construire le MLP avec **8 entrées**, à partir des arrays déjà transformés.
-2. Entraîner sur `X_train` / `y_train` ; utiliser `X_val` / `y_val` pour l’early stopping et les hyperparamètres.
-3. Choisir le seuil sur validation uniquement, avec une règle explicite et reproductible.
-4. Évaluer le modèle final sur le **même test** : accuracy, precision, recall, F1, ROC-AUC,
-   Average Precision et TN/FP/FN/TP. Calculer les AUC à partir des scores continus.
-5. Sauvegarder `models/mlp.keras`, `results/dl_metrics.csv` et les nouvelles figures dans `results/figures/`.
-   Employer `model="mlp"`, `split="test"` et le même schéma CSV que `ml_metrics.csv`.
-6. Ajouter une entrée `models.mlp` à `results/metadata.json` avec le chemin du modèle,
-   le seuil, la règle de sélection et les versions utilisées ; préserver toutes les entrées RF/SVM existantes.
-7. Exécuter le notebook intégralement, recharger `mlp.keras`, vérifier une prédiction, puis documenter
-   les résultats réels et l’installation Deep Learning dans ce README.
-
-> [!IMPORTANT]
-> Ne pas refaire les splits ni le preprocessing. Ne pas utiliser le test pour choisir l’architecture,
-> l’early stopping ou le seuil. Les class weights éventuels viennent de `y_train` uniquement.
-> Conserver les modèles RF/SVM et leurs résultats pour une comparaison équitable.
-
-**Partie terminée quand :** le notebook s’exécute sans erreur, le modèle se recharge,
-les métriques sont recalculables et le seuil MLP est disponible pour l’étudiant 3.
-Pour publier, suivre [le workflow de contribution](#contribuer).
+Pour poursuivre les expériences : partir du `main` mis à jour et créer une branche dédiée,
+par exemple `git switch -c feat/deep-learning-improvements`. Garder les huit entrées et les splits
+communs ; sélectionner architecture et seuil uniquement sur validation. Le test historique a déjà été
+consulté : une nouvelle preuve confirmatoire nécessite un jeu externe indépendant.
 
 <a id="etudiant-3"></a>
 ## 3. Étudiant 3 — développer l’application Streamlit
 
 **Point de départ :** `models/`, `results/metadata.json`, `results/ml_metrics.csv` et les figures.
 **Objectif :** proposer une saisie machine, appliquer les modèles disponibles et présenter leurs résultats.
-L’application peut commencer avec Random Forest et SVM sans attendre la livraison du MLP.
+Les trois familles sont disponibles : Random Forest, SVM et MLP. Installer aussi `requirements-dl.txt` pour charger le MLP.
 
 ### A. Créer sa branche
 
@@ -249,7 +198,7 @@ git switch -c feat/streamlit-app
 Créer `requirements-app.txt` à la racine avec ce contenu initial :
 
 ```text
--r requirements.txt
+-r requirements-dl.txt
 streamlit
 ```
 
@@ -260,6 +209,7 @@ python -m pip install --dry-run -r requirements-app.txt
 python -m pip install -r requirements-app.txt
 python -m pip check
 python -m pip show streamlit
+# Ajouter -r requirements-dl.txt pour prendre en charge le MLP.
 ```
 
 Ce fichier et l’application restent à créer par l’étudiant 3. Streamlit n’est ni installé ni testé ici.
@@ -316,12 +266,12 @@ La baseline retenue selon l’AP de validation est accessible via `metadata["mod
 ### D. Réaliser et livrer sa partie
 
 1. Créer un formulaire pour les six entrées, avec unités explicites, valeurs finies et validation de L/M/H.
-2. Charger les artefacts existants ; permettre de choisir RF/SVM et afficher la décision et le score du modèle.
-3. Présenter les métriques de `results/ml_metrics.csv`, les matrices de confusion et les courbes disponibles.
+2. Charger les artefacts existants ; permettre de choisir RF/SVM/MLP et appliquer le seuil propre à chaque modèle.
+3. Présenter `results/ml_vs_dl_comparison.csv` pour la comparaison des trois familles et les figures disponibles.
 4. Indiquer clairement que les données sont synthétiques et que le score n’est pas une probabilité industrielle calibrée.
 5. Vérifier le comportement sur une saisie valide, une valeur manquante, une catégorie invalide et un artefact absent.
-6. Après intégration du MLP dans `main`, récupérer la mise à jour puis ajouter ce modèle avec son propre seuil.
-   Conserver RF/SVM utilisables tant que l’artefact MLP n’est pas disponible.
+6. Charger `models/best_mlp_model.keras` avec `tf.keras.models.load_model`, obtenir sa sortie sigmoid,
+   puis appliquer `metadata["models"]["mlp"]["threshold"]`. Ne pas scaler deux fois les entrées.
 7. Tester l’interface dans un navigateur et ajouter les commandes de lancement validées au README.
 
 Une fois `app.py` créé, lancer depuis la racine :
@@ -348,13 +298,13 @@ Exécuter les contrôles de sa partie et sélectionner les fichiers explicitemen
 Ne jamais committer `.venv/`, `.env`, des tokens, caches ou captures temporaires.
 Les exemples ci-dessous s’utilisent **après avoir créé et vérifié les fichiers indiqués** :
 
-**Étudiant 2 :**
+**Étudiant 2 — pour de futures modifications validées des fichiers existants :**
 
 ```powershell
-git add -- notebooks/04_deep_learning.ipynb models/mlp.keras results/dl_metrics.csv results/metadata.json requirements-dl.txt
+git add -- notebooks/04_deep_learning.ipynb models/best_mlp_model.keras results/ml_vs_dl_comparison.csv results/metadata.json requirements-dl.txt
 git diff --cached
 git commit -m "feat(dl): train and evaluate MLP on shared splits"
-git push -u origin feat/deep-learning
+git push -u origin feat/deep-learning-improvements
 ```
 
 **Étudiant 3 :**
@@ -393,7 +343,7 @@ git switch feat/streamlit-app
 git merge main
 ```
 
-Remplacer `feat/streamlit-app` par `feat/deep-learning` pour l’étudiant 2.
+Remplacer `feat/streamlit-app` par `feat/deep-learning-improvements` pour l’étudiant 2.
 Avec un Fork, remplacer `git pull --ff-only origin main` par :
 
 ```powershell
@@ -407,7 +357,7 @@ Si une fusion signale un conflit, le résoudre avec l’équipe avant de continu
 ---
 
 <a id="resultats"></a>
-## 5. Résultats livrés — étudiant 1
+## 5. Résultats livrés — Machine Learning et Deep Learning
 
 Les AUC utilisent `predict_proba(... )[:, 1]`, jamais les classes binaires.
 **PR-AUC désigne ici `average_precision_score` (Average Precision/AP)**, et non une intégrale
@@ -432,6 +382,20 @@ Le temps mesuré concerne uniquement le fit du candidat retenu, hors autres essa
 </details>
 
 Ces **12 PNG à 180 DPI** sont issus des exécutions réelles. Les tables sont des figures générées, pas des captures d’écran de Jupyter.
+
+### Deep Learning intégré
+
+Architecture sélectionnée sur validation : **MLP_V1**, AP validation **0.6592**.
+
+- **random_forest** — seuil 0.12500000 ; accuracy 0.9507 ; precision 0.3945 ; recall 0.8431 ; F1 0.5375 ; ROC-AUC 0.9780 ; AP 0.7499 ; TN/FP/FN/TP : 1383/66/8/43.
+- **svm** — seuil 0.11989645 ; accuracy 0.9387 ; precision 0.3306 ; recall 0.7843 ; F1 0.4651 ; ROC-AUC 0.9671 ; AP 0.6208 ; TN/FP/FN/TP : 1368/81/11/40.
+- **mlp** — seuil 0.61732167 ; accuracy 0.9493 ; precision 0.3874 ; recall 0.8431 ; F1 0.5309 ; ROC-AUC 0.9721 ; AP 0.6694 ; TN/FP/FN/TP : 1381/68/8/43.
+
+![Comparaison commune RF, SVM et MLP](results/figures/16_ml_dl_comparison.png)
+
+Les seuils RF/SVM sont recalculés sur validation et identiques à ceux du notebook 03.
+Leurs modèles et résultats historiques restent inchangés. Le MLP est évalué après sélection,
+sans réentraînement ultérieur. Voir [README_DL.md](README_DL.md) pour les détails et limites.
 
 ## 6. Données et attribution
 
@@ -498,6 +462,9 @@ flowchart LR
     D --> E[Fit preprocessing sur train uniquement]
     E --> F[Arrays communs à 8 colonnes]
     F --> G[Train RF et SVM]
+    F --> L[Train trois MLP]
+    L --> M[Validation AP et seuil MLP]
+    M --> I
     G --> H[Validation : candidats et seuils]
     H --> I[Test : évaluation finale]
     E --> J[Preprocessor sauvegardé]
@@ -577,17 +544,24 @@ machineguard-ai/
 ├── notebooks/
 │   ├── 01_eda.ipynb
 │   ├── 02_preprocessing.ipynb
-│   └── 03_machine_learning.ipynb
+│   ├── 03_machine_learning.ipynb
+│   └── 04_deep_learning.ipynb
 ├── models/
 │   ├── preprocessor.joblib
 │   ├── random_forest.joblib
-│   └── svm.joblib
+│   ├── svm.joblib
+│   └── best_mlp_model.keras
 ├── results/
 │   ├── ml_metrics.csv
 │   ├── feature_names.json
 │   ├── metadata.json
-│   └── figures/                  # 12 PNG
+│   ├── ml_vs_dl_comparison.csv
+│   ├── DEEP_LEARNING_INTEGRATION_REPORT.md
+│   └── figures/                  # 12 figures ML + 4 figures DL
 ├── README.md
+├── README_DL.md
+├── requirements-dl.txt
+├── tests/test_deep_learning.py
 ├── requirements.txt
 ├── .gitattributes
 └── .gitignore
@@ -599,7 +573,8 @@ machineguard-ai/
 - `random_forest.joblib`, `svm.joblib` : modèles ajustés acceptant les **arrays déjà transformés**.
 - `feature_names.json` : schéma d'entrée, unités via metadata, catégories et ordre de sortie.
 - `metadata.json` : provenance, contrôles, versions, UDI ordonnés, essais, choix et seuils.
-- `ml_metrics.csv` : résultats réels, schema stable ci-dessous.
+- `ml_metrics.csv` : baselines historiques inchangées ; `ml_vs_dl_comparison.csv` : RF/SVM/MLP avec le même schema.
+- `best_mlp_model.keras` : architecture retenue, huit entrées déjà transformées ; seuil dans `models.mlp` des metadata.
 - `figures/` : EDA, preprocessing, matrices de confusion, ROC, PR et comparaison finale.
 
 Le fichier supplémentaire `.gitattributes` est nécessaire pour préserver exactement les octets
@@ -658,8 +633,8 @@ contrairement aux environnements, caches, secrets et outils temporaires.
   Un dépôt public permet le clonage, mais n’accorde pas automatiquement le droit de pousser.
 - `Author identity unknown` au commit : configurer `git config user.name "Votre nom"` et
   `git config user.email "votre-adresse-verifiee@example.com"` avec ses propres informations.
-- `requirements-dl.txt`, `requirements-app.txt` ou `app.py` introuvable : ces fichiers sont des
-  **livrables futurs** ; les créer dans sa branche avant d’exécuter leurs commandes.
+- `requirements-app.txt` ou `app.py` introuvable : ces fichiers sont des **livrables futurs** de l’étudiant 3 ;
+  les créer dans sa branche avant d’exécuter leurs commandes. `requirements-dl.txt` est déjà livré.
 
 ## 12. Limites et prochaines étapes
 
@@ -669,7 +644,9 @@ sur validation ne garantit pas le même recall en test ou en production. Les mé
 peuvent rendre le benchmark plus facile que des données terrain ; les incohérences de labels sont conservées.
 Une future étude devra évaluer des données réelles, des splits temporels/groupés, la calibration,
 les coûts des faux négatifs et faux positifs, et la stabilité des résultats.
-Le MLP, la comparaison Deep Learning et Streamlit restent à réaliser par les étudiants 2 et 3.
+Le MLP et la comparaison Deep Learning sont intégrés ; **Streamlit reste à réaliser par l’étudiant 3**.
+Le protocole corrigé évite de sélectionner sur test, mais le test partagé a déjà été inspecté historiquement ;
+un jeu externe serait nécessaire pour une nouvelle évaluation confirmatoire.
 
 ---
 
