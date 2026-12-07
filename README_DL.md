@@ -1,5 +1,8 @@
 # Deep Learning — MachineGuard AI
 
+Pour l’application : [contrat d’inférence et validation des entrées](docs/STREAMLIT_INTEGRATION_CONTRACT.md).
+La vérification globale est détaillée dans [l’audit final ML/DL](results/FINAL_ML_DL_AUDIT_REPORT.md).
+
 Intégration du travail de **Hamid** : [PR originale #1](https://github.com/saadshr/machineguard-ai/pull/1),
 commit `7042121e0f7b0cca5b6ef681388d9ee12583fd02`. Les trois architectures d’origine sont conservées.
 Le notebook corrigé a été exécuté intégralement dans un kernel neuf sous Python 3.12,
