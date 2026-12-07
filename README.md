@@ -2,6 +2,7 @@
 
 # MachineGuard AI
 
+
 ### Industrial Predictive Maintenance
 
 **Des mesures machine aux décisions de maintenance : une base commune pour Data Science, Machine Learning et Deep Learning.**
@@ -22,6 +23,9 @@
 [Démarrer](#demarrer) · [Étudiant 2 — MLP](#etudiant-2) · [Étudiant 3 — Streamlit](#etudiant-3) · [Contribuer](#contribuer) · [Résultats](#resultats)
 
 </div>
+
+**Avant de développer Streamlit :** consulter le [contrat d’intégration](docs/STREAMLIT_INTEGRATION_CONTRACT.md)
+et le [rapport d’audit global ML/DL](results/FINAL_ML_DL_AUDIT_REPORT.md).
 
 ---
 
