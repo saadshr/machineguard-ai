@@ -5,6 +5,7 @@ import json
 import logging
 import math
 import os
+from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
@@ -39,11 +40,13 @@ def threshold(metadata, name):
 
 
 def load_artifacts(root=ROOT):
-    root = __import__('pathlib').Path(root)
+    root = Path(root)
     bundle = Artifacts()
     try:
         bundle.metadata = json.loads((root / 'results/metadata.json').read_text(encoding='utf-8'))
         names = json.loads((root / 'results/feature_names.json').read_text(encoding='utf-8'))
+        if bundle.metadata['target']['positive_label'] != 1 or names['positive_label'] != 1 or names['transformed_feature_count'] != 8:
+            raise ValueError('Target or feature dimension mismatch')
         if names != bundle.metadata['feature_names'] or names['original_input_features'] != RAW_FEATURES or names['transformed_features'] != TRANSFORMED_FEATURES:
             raise ValueError('Feature metadata mismatch')
         hashes = bundle.metadata['deep_learning']['input_artifact_sha256']
@@ -80,6 +83,7 @@ def load_artifacts(root=ROOT):
 def load_metrics(root=ROOT):
     comparison = pd.read_csv(root / 'results/ml_vs_dl_comparison.csv')
     baseline = pd.read_csv(root / 'results/ml_metrics.csv')
+    metadata = json.loads((root / 'results/metadata.json').read_text(encoding='utf-8'))
     numeric = ['threshold', 'accuracy', 'precision', 'recall', 'f1', 'roc_auc', 'pr_auc', 'tn', 'fp', 'fn', 'tp']
     if set(comparison['model']) != {'random_forest', 'svm', 'mlp'} or len(comparison) != 3 or not comparison['split'].eq('test').all():
         raise ValueError('Historical comparison schema is inconsistent')
@@ -88,6 +92,12 @@ def load_metrics(root=ROOT):
         raise ValueError('Invalid historical metrics')
     if not ((comparison.tn + comparison.fp == 1449) & (comparison.fn + comparison.tp == 51)).all():
         raise ValueError('Historical test counts do not reconcile')
+    counts = comparison[['tn', 'fp', 'fn', 'tp']].to_numpy(float)
+    if not ((counts >= 0) & (counts == np.floor(counts))).all():
+        raise ValueError('Confusion counts must be nonnegative integers')
+    for row in comparison.itertuples():
+        if not np.isclose(row.threshold, threshold(metadata, row.model), rtol=0, atol=1e-12):
+            raise ValueError('Comparison threshold differs from metadata')
     np.testing.assert_allclose(comparison.set_index('model').loc[baseline.model, numeric], baseline[numeric], rtol=1e-12, atol=1e-12)
     return comparison
 
