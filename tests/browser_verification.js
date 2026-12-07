@@ -28,6 +28,8 @@ async (page) => {
     await page.goto(base);
     await page.getByRole('heading',{name:'Understand the signal. Inspect the evidence.'}).waitFor({timeout:90000});
     await page.locator('.js-plotly-plot').first().waitFor();
+    ensure(!(await page.locator('main').evaluate(el=>el.scrollWidth>el.clientWidth+1)),`Overview overflow at ${width}`);
+    checks.push({width,height,page:'Overview',overflow:false});
     if (width===1440) await capture('01_overview.png');
     if (width===390) await capture('06_mobile_view.png');
     for (const [name,title] of [['Predict Machine Failure','Inspect a machine observation'],['Model Performance','Compare the trade-offs'],['About Project','Built on a shared scientific foundation']]) {

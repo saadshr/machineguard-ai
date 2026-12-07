@@ -1,5 +1,7 @@
 """Actual Streamlit AppTest flows; browser rendering is tested separately."""
 from dataclasses import replace
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 from streamlit.testing.v1 import AppTest
@@ -70,6 +72,10 @@ class ApplicationTests(unittest.TestCase):
             app = self.start('pages/3_Model_Performance.py')
             self.assertTrue(any('comparison unavailable' in e.value for e in app.error))
             self.assertFalse(app.exception)
+        with tempfile.TemporaryDirectory() as folder, patch('app_src.ui_components.ROOT', Path(folder)):
+            app = AppTest.from_string("from app_src.ui_components import figure\nfigure('absent.png', 'Missing fixture')").run()
+            self.assertFalse(app.exception)
+            self.assertTrue(any('Figure unavailable' in w.value for w in app.warning))
 
 
 if __name__ == '__main__':
