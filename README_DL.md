@@ -149,7 +149,12 @@ L’étudiant 3 peut utiliser le modèle directement sans réentraînement.
 
 ## Tests et limites
 
+La suite globale inclut désormais l’application : installer ses dépendances pour exécuter les 27 tests.
+Pour vérifier uniquement les 11 tests DL historiques avec requirements-dl.txt, utiliser
+`python -m unittest discover -s tests -p test_deep_learning.py -v`.
+
 ```powershell
+python -m pip install -r requirements-app.txt
 python -m unittest discover -s tests -v
 ```
 
@@ -163,7 +168,7 @@ La correction supprime toute sélection sur test dans le nouveau code, sans rend
 Un nouveau jeu externe indépendant serait nécessaire pour une évaluation confirmatoire.
 Les 27 désaccords cible/modes sont conservés ; le split aléatoire ne valide pas la généralisation temporelle.
 Les scores ne sont pas des probabilités de panne future calibrées sur une usine réelle.
-L’interface Streamlit reste à développer par l’étudiant 3.
+L’interface Streamlit est livrée ; consulter le [guide applicatif](docs/STREAMLIT_APPLICATION_GUIDE.md) pour l’installation et les tests.
 
 Références techniques : [installation TensorFlow](https://www.tensorflow.org/install/pip),
 [opérations déterministes](https://www.tensorflow.org/api_docs/python/tf/config/experimental/enable_op_determinism),

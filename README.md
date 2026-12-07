@@ -18,13 +18,13 @@
 [![Seaborn](https://img.shields.io/badge/Seaborn-0.13.2-4C72B0?style=flat-square)](https://seaborn.pydata.org/)
 [![Git](https://img.shields.io/badge/Git-Collaboration-F05032?style=flat-square&logo=git&logoColor=white)](https://git-scm.com/)
 
-**Étudiant 1 : terminé et vérifié · Étudiant 2 : Deep Learning intégré · Étudiant 3 : Streamlit à réaliser**
+**Étudiant 1 : terminé et vérifié · Étudiant 2 : Deep Learning intégré · Étudiant 3 : application Streamlit livrée**
 
 [Démarrer](#demarrer) · [Étudiant 2 — MLP](#etudiant-2) · [Étudiant 3 — Streamlit](#etudiant-3) · [Contribuer](#contribuer) · [Résultats](#resultats)
 
 </div>
 
-**Avant de développer Streamlit :** consulter le [contrat d’intégration](docs/STREAMLIT_INTEGRATION_CONTRACT.md)
+**Contrats techniques de l’application :** consulter le [contrat d’intégration](docs/STREAMLIT_INTEGRATION_CONTRACT.md)
 et le [rapport d’audit global ML/DL](results/FINAL_ML_DL_AUDIT_REPORT.md).
 
 ---
@@ -37,7 +37,7 @@ et le [rapport d’audit global ML/DL](results/FINAL_ML_DL_AUDIT_REPORT.md).
 Le projet détecte la **panne courante** à partir de six attributs du dataset synthétique AI4I 2020.
 Il s’agit d’un projet académique Industry 4.0, sans estimation de date de panne ni de Remaining Useful Life.
 La contribution livrée couvre l’EDA, le preprocessing, les splits partagés, Random Forest, SVM, trois architectures MLP et leur comparaison.
-Les trois MLP TensorFlow/Keras de Hamid sont intégrés et évalués ; **Streamlit reste à développer**.
+Les trois MLP TensorFlow/Keras de Hamid sont intégrés et évalués ; **l’application Streamlit est livrée**.
 
 <a id="demarrer"></a>
 ## 1. Démarrer — procédure commune aux deux camarades
@@ -162,7 +162,7 @@ Les couches et paramètres des trois architectures restent ceux de la contributi
 ```powershell
 python -m pip install -r requirements-dl.txt
 python -m pip check
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -p test_deep_learning.py -v
 jupyter notebook
 ```
 
@@ -185,108 +185,70 @@ communs ; sélectionner architecture et seuil uniquement sur validation. Le test
 consulté : une nouvelle preuve confirmatoire nécessite un jeu externe indépendant.
 
 <a id="etudiant-3"></a>
-## 3. Étudiant 3 — développer l’application Streamlit
+## 3. Application Streamlit — Personne 3 : Saad
 
-**Point de départ :** `models/`, `results/metadata.json`, `results/ml_metrics.csv` et les figures.
-**Objectif :** proposer une saisie machine, appliquer les modèles disponibles et présenter leurs résultats.
-Les trois familles sont disponibles : Random Forest, SVM et MLP. Installer aussi `requirements-dl.txt` pour charger le MLP.
+L’application est livrée : **Overview**, **Predict Machine Failure**, **Model Performance** et **About Project**.
+Elle charge les trois modèles validés, applique le préprocesseur une fois et conserve les seuils propres
+à chaque modèle. Les erreurs et désaccords sont explicites ; aucun ensemble, RUL ou calendrier de panne n’est inventé.
 
-### A. Créer sa branche
-
-```powershell
-git switch -c feat/streamlit-app
-```
-
-### B. Préparer les dépendances et le point d’entrée
-
-Créer `requirements-app.txt` à la racine avec ce contenu initial :
-
-```text
--r requirements-dl.txt
-streamlit
-```
-
-Installer une version compatible avec les dépendances communes, puis contrôler cet environnement :
+### Installer et lancer après clonage
 
 ```powershell
-python -m pip install --dry-run -r requirements-app.txt
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 python -m pip install -r requirements-app.txt
 python -m pip check
-python -m pip show streamlit
-# Ajouter -r requirements-dl.txt pour prendre en charge le MLP.
-```
-
-Ce fichier et l’application restent à créer par l’étudiant 3. Streamlit n’est ni installé ni testé ici.
-Après les tests, remplacer `streamlit` par `streamlit==VERSION_INSTALLEE`, en utilisant la version
-affichée par `pip show`, et créer `app.py` à la racine.
-Dans l’application, utiliser `Path(__file__).resolve().parent` comme racine des chemins d’artefacts.
-
-### C. Respecter le contrat d’inférence
-
-Les colonnes brutes attendues sont, dans l’ordre :
-
-- `Type` : catégorie **L, M ou H**.
-- `Air temperature [K]` et `Process temperature [K]` : températures en kelvin.
-- `Rotational speed [rpm]` : vitesse de rotation en rpm.
-- `Torque [Nm]` : couple en Nm.
-- `Tool wear [min]` : usure en minutes.
-
-L’exemple suivant fonctionne depuis la racine et utilise des **mesures inventées de démonstration**,
-pas une observation industrielle réelle. Il montre le chargement et la prédiction sans réentraînement.
-
-```python
-import json
-import joblib
-import numpy as np
-import pandas as pd
-
-preprocessor = joblib.load("models/preprocessor.joblib")
-model = joblib.load("models/random_forest.joblib")
-with open("results/metadata.json", encoding="utf-8") as file:
-    metadata = json.load(file)
-
-raw = pd.DataFrame([{
-    "Type": "M",
-    "Air temperature [K]": 300.0,
-    "Process temperature [K]": 310.0,
-    "Rotational speed [rpm]": 1500,
-    "Torque [Nm]": 40.0,
-    "Tool wear [min]": 100,
-}])
-raw = raw.loc[:, metadata["feature_names"]["original_input_features"]]
-transformed = preprocessor.transform(raw).astype(np.float32)
-assert transformed.shape == (1, 8)
-probability = float(model.predict_proba(transformed)[0, 1])
-threshold = metadata["models"]["random_forest"]["threshold"]
-prediction = int(probability >= threshold)
-print({"failure_probability": probability, "threshold": threshold, "prediction": prediction})
-```
-
-**Appliquer le préprocesseur exactement une fois** : six colonnes brutes deviennent huit features.
-Pour SVM, charger `models/svm.joblib` et le seuil `metadata["models"]["svm"]["threshold"]`.
-Utiliser les scores et le seuil stocké, plutôt que la règle par défaut de `model.predict()`.
-La baseline retenue selon l’AP de validation est accessible via `metadata["model_selection"]["best_baseline"]`.
-
-### D. Réaliser et livrer sa partie
-
-1. Créer un formulaire pour les six entrées, avec unités explicites, valeurs finies et validation de L/M/H.
-2. Charger les artefacts existants ; permettre de choisir RF/SVM/MLP et appliquer le seuil propre à chaque modèle.
-3. Présenter `results/ml_vs_dl_comparison.csv` pour la comparaison des trois familles et les figures disponibles.
-4. Indiquer clairement que les données sont synthétiques et que le score n’est pas une probabilité industrielle calibrée.
-5. Vérifier le comportement sur une saisie valide, une valeur manquante, une catégorie invalide et un artefact absent.
-6. Charger `models/best_mlp_model.keras` avec `tf.keras.models.load_model`, obtenir sa sortie sigmoid,
-   puis appliquer `metadata["models"]["mlp"]["threshold"]`. Ne pas scaler deux fois les entrées.
-7. Tester l’interface dans un navigateur et ajouter les commandes de lancement validées au README.
-
-Une fois `app.py` créé, lancer depuis la racine :
-
-```powershell
 python -m streamlit run app.py
 ```
 
-**Partie terminée quand :** l’application démarre, valide les entrées, charge les artefacts sans entraînement,
-applique les seuils enregistrés et présente les métriques correctement.
-Pour publier, suivre le workflow ci-dessous.
+Depuis un dossier vide, cloner d’abord le dépôt avec la commande de la section 1.
+Ouvrir l’URL locale indiquée, généralement http://127.0.0.1:8501. Si l’activation PowerShell est bloquée,
+utiliser `.venv\Scripts\python.exe` dans les deux commandes Python après la création de l’environnement.
+Linux/macOS : `source .venv/bin/activate` ; plateformes non testées ici.
+
+Environnement validé : **Python 3.12.1, Streamlit 1.68.0, Plotly 7.2.0**, dépendances ML/DL inchangées.
+L’application reste limitée à la machine locale ; aucun hébergement public n’est déployé.
+
+### Fonctionnalités
+
+- Six paramètres bruts, unités, aides et validation ; valeurs hors plage observée acceptées avec avertissement.
+- RF, SVM et MLP_V1 indépendants, scores et seuils visibles, aucun résultat normal de substitution après erreur.
+- Ressources en cache, contrôles d’empreintes et de schema, fonctionnement partiel si un modèle manque.
+- Métriques historiques exactes, matrice de confusion sélectionnable et téléchargement du CSV.
+- Navigation native, formulaire responsive, reset, persistance des saisies et textes alternatifs des graphiques.
+
+![Vue d’ensemble réelle](docs/screenshots/01_overview.png)
+
+<details>
+<summary>Voir le formulaire, les résultats, les performances et la vue mobile</summary>
+
+![Formulaire réel](docs/screenshots/02_prediction_form.png)
+![Trois prédictions réelles](docs/screenshots/03_prediction_results.png)
+![Performances historiques](docs/screenshots/04_model_performance.png)
+![Méthodologie](docs/screenshots/05_about_project.png)
+![Vue mobile](docs/screenshots/06_mobile_view.png)
+
+</details>
+
+### Architecture et vérification
+
+`app.py` → `pages/` → présentation `app_src/views.py` ; logique séparée dans `artifacts.py`,
+`validation.py`, `inference.py` et `analytics.py`. Thème natif dans `.streamlit/config.toml`, styles propres
+dans `assets/styles.css`. `requirements-app.txt` inclut `requirements-dl.txt` et fixe les deux dépendances UI.
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+**27 tests Python/AppTest réussis**, dont les 14 tests historiques conservés.
+Playwright a vérifié les quatre pages aux formats 1440×900, 1280×800, 390×844 et 375×812,
+ainsi que saisies, erreurs, reset, extrapolation, désaccord réel et matrice de confusion au clavier.
+Les six images sont des captures réelles inspectées. Les 14 fichiers scientifiques protégés sont inchangés.
+
+Voir le **[guide complet de l’application](docs/STREAMLIT_APPLICATION_GUIDE.md)** pour l’architecture,
+les états d’erreur, AppTest, le scénario Playwright et les limites, notamment les sondages de bootstrap
+Streamlit lors d’ouvertures directes de liens profonds. Les scores restent ceux d’un benchmark synthétique,
+sans validation industrielle, calibration réelle garantie ou estimation de panne future.
 
 <a id="contribuer"></a>
 ## 4. Contribuer — partager son travail avec l’équipe
@@ -542,6 +504,13 @@ externe ni pertinence industrielle de ces probabilités n'est démontrée.
 
 ```text
 machineguard-ai/
+├── app.py
+├── app_src/                       # Artefacts, validation, inférence, analytics et UI
+├── pages/                         # Quatre pages Streamlit
+├── assets/styles.css
+├── .streamlit/config.toml
+├── docs/STREAMLIT_APPLICATION_GUIDE.md
+├── docs/screenshots/              # Six captures réelles
 ├── data/
 │   ├── raw/ai4i2020.csv
 │   └── processed/dataset_splits.npz
@@ -565,6 +534,7 @@ machineguard-ai/
 ├── README.md
 ├── README_DL.md
 ├── requirements-dl.txt
+├── requirements-app.txt
 ├── tests/test_deep_learning.py
 ├── requirements.txt
 ├── .gitattributes
@@ -648,7 +618,7 @@ sur validation ne garantit pas le même recall en test ou en production. Les mé
 peuvent rendre le benchmark plus facile que des données terrain ; les incohérences de labels sont conservées.
 Une future étude devra évaluer des données réelles, des splits temporels/groupés, la calibration,
 les coûts des faux négatifs et faux positifs, et la stabilité des résultats.
-Le MLP et la comparaison Deep Learning sont intégrés ; **Streamlit reste à réaliser par l’étudiant 3**.
+Le MLP, la comparaison Deep Learning et l’application Streamlit sont livrés ; voir le guide applicatif pour les limites de démonstration.
 Le protocole corrigé évite de sélectionner sur test, mais le test partagé a déjà été inspecté historiquement ;
 un jeu externe serait nécessaire pour une nouvelle évaluation confirmatoire.
 

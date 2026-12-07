@@ -1,6 +1,6 @@
 # Contrat d’intégration Streamlit — MachineGuard AI
 
-Ce document décrit l’application à développer ; aucune application Streamlit n’est livrée par cet audit.
+Ce contrat décrit l’inférence de l’application Streamlit désormais livrée ; voir [le guide applicatif](STREAMLIT_APPLICATION_GUIDE.md).
 Tous les chemins ci-dessous sont relatifs à la racine du dépôt. Dans le futur `app.py`, utiliser
 `ROOT = Path(__file__).resolve().parent`, charger les artefacts une fois et ne jamais entraîner dans l’interface.
 
@@ -164,9 +164,7 @@ Statut : **READY WITH DOCUMENTED LIMITATIONS**. Dataset synthétique, un seul sp
 test historiquement consulté, 51 pannes, aucune donnée industrielle externe, aucune validation
 de déploiement réel ni garantie de calibration. Ne pas présenter le test comme totalement inédit.
 
-1. Après fusion de l’audit, partir de `main` à jour et créer `feat/streamlit-app` si elle n’existe pas.
-2. Créer `requirements-app.txt` incluant les dépendances DL et la version Streamlit validée.
-3. Construire la saisie des six champs, les avertissements d’extrapolation et les erreurs décrites ici.
-4. Réutiliser les artefacts et les seuils ; afficher les trois résultats et le CSV de comparaison.
-5. Tester le navigateur, les cas invalides, l’absence d’un artefact et l’absence de double scaling.
-6. Ouvrir une PR avec tests réels ; ne pas modifier les splits ni entraîner sur le test.
+L’application est livrée dans `app.py` et consomme ce contrat sans modifier les artefacts.
+Les instructions actuelles d’installation, de lancement et de vérification sont dans le
+[guide de l’application](STREAMLIT_APPLICATION_GUIDE.md). La phase 3 a été développée directement sur main,
+avec commits progressifs, sans nouvelle branche ni Pull Request et sans déploiement public.
