@@ -1,6 +1,7 @@
 [server]
 address = "127.0.0.1"
 headless = true
+folderWatchBlacklist = [".work", "docs/screenshots"]
 
 [browser]
 gatherUsageStats = false

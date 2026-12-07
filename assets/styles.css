@@ -1,0 +1,7 @@
+.mg-eyebrow { color: #42618a; font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; margin-bottom: .65rem; }
+.mg-lead { color: #4b607a; font-size: 1.1rem; line-height: 1.7; max-width: 55rem; }
+.mg-flow { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; padding: 1.2rem 0; color: #344f73; font-size: .95rem; }
+.mg-flow span { padding: .65rem 1rem; background: #eaf0f8; border: 1px solid #cdd9ea; border-radius: .5rem; }
+.mg-footer { color: #526781; border-top: 1px solid #cdd9ea; margin-top: 2rem; padding-top: 1rem; font-size: .82rem; }
+@media (max-width: 600px) { .mg-lead { font-size: 1rem; } .mg-flow { gap: .4rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto; animation: none; transition: none; } }
