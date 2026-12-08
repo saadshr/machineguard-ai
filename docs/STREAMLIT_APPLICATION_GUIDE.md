@@ -28,7 +28,8 @@ Ne pas ouvrir un notebook ni réentraîner les modèles pour lancer l’applicat
 
 ## Architecture et responsabilités
 
-- `app.py` : configuration, styles et navigation native `st.navigation` / `st.Page`.
+- `app.py` : configuration, logo SVG local et navigation native `st.Page` / `st.navigation(position='hidden')` ;
+  liens `st.page_link` dans des conteneurs à clés propres pour personnaliser la sidebar.
 - `.streamlit/config.toml` : thème natif, serveur limité à 127.0.0.1, télémétrie désactivée,
   exclusion des environnements d’audit et des captures du watcher.
 - `pages/` : quatre scripts minces ; aucun entraînement ni chargement direct des modèles.
@@ -104,9 +105,12 @@ Une transformation non finie ou de dimension incorrecte bloque l’inférence.
 Brief : un utilisateur technique examine une observation et les compromis des modèles, sans connexion live.
 Sources : CSV AI4I immuable, metadata validées, métriques historiques de 1 500 lignes/51 pannes.
 Lecture : contexte et indicateurs → décision individuelle → détail des erreurs → méthodologie.
-Palette : navy pour la navigation, bleu pour les actions et RF, violet SVM, teal MLP ; statuts accompagnés
-de texte et d’icônes. Typographie native, unités visibles, tables comme alternative aux graphiques.
+Palette : marine profond pour la navigation et les bandeaux, vert minéral pour les actions, accent menthe,
+fond clair et panneaux blancs. Les couleurs scientifiques restent bleu RF, violet SVM et ocre MLP ;
+statuts accompagnés de texte et d’icônes. Typographie native, unités visibles, tables comme alternative aux graphiques.
 Sur mobile, les colonnes s’empilent et la navigation conserve son bouton natif.
+Les composants `heading`, `panel`, `note` et `chart` partagent les tokens du thème et les styles applicatifs.
+Les hover restent discrets ; `prefers-reduced-motion` désactive les animations et déplacements applicatifs.
 
 - `developing-with-streamlit` : références officielles embarquées dans Streamlit 1.68, API de navigation,
   formulaires, cache, persistance des widgets, thème et affichages avec alt text.
@@ -169,7 +173,11 @@ Ce comportement du bootstrap n’a pas été masqué par un serveur ou middlewar
 
 ## Captures réelles et revue visuelle
 
-Les captures actuelles et le détail des vérifications figurent dans le [rapport de refonte](redesign/REDESIGN_REPORT.md).
+Les 24 captures actuelles et le détail des vérifications figurent dans le [rapport de finition visuelle](premium/README.md) :
+31 tests réussis et 16 états page/viewport vérifiés, avec contrôles supplémentaires du focus et des mouvements réduits.
+Les liens natifs Streamlit 1.68.0 n'exposent pas `aria-current` : la sélection visuelle est claire,
+mais ce signal programmatique reste une limite d'accessibilité documentée.
+Le [rapport de refonte précédent](redesign/REDESIGN_REPORT.md) conserve les décisions analytiques.
 Les six fichiers ci-dessous conservent l'interface initiale, avant refonte : captures du navigateur, pas des mockups.
 Les images ont été inspectées : légende et cadrage des résultats corrigés avant livraison.
 Les captures sont des vues du viewport ; les pages peuvent défiler.

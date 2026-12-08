@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-08",
+  "pythonTests": {
+    "count": 31,
+    "seconds": 40.576,
+    "result": "OK"
+  },
+  "scientificFilesUnchanged": 32,
+  "coreModulesUnchanged": [
+    "analytics.py",
+    "artifacts.py",
+    "inference.py",
+    "validation.py"
+  ],
+  "downloadRows": {
+    "metrics": 3,
+    "curveScores": 4500
+  },
+  "svgAssetsValid": true,
+  "dependenciesAdded": 0,
+  "contrastSamples": [
+    {
+      "role": "Hero title",
+      "foreground": "#F0FAF6",
+      "background": "#10363C",
+      "ratio": 12.2
+    },
+    {
+      "role": "Hero description",
+      "foreground": "#C2D9D3",
+      "background": "#10363C",
+      "ratio": 8.77
+    },
+    {
+      "role": "Body",
+      "foreground": "#193B40",
+      "background": "#EFF5F1",
+      "ratio": 10.91
+    },
+    {
+      "role": "Note",
+      "foreground": "#526B67",
+      "background": "#FFFFFF",
+      "ratio": 5.74
+    },
+    {
+      "role": "KPI note",
+      "foreground": "#3C6050",
+      "background": "#DCEFE3",
+      "ratio": 5.87
+    },
+    {
+      "role": "Primary button",
+      "foreground": "#FFFFFF",
+      "background": "#0B655C",
+      "ratio": 6.93
+    },
+    {
+      "role": "Navigation",
+      "foreground": "#D2E6DF",
+      "background": "#092A30",
+      "ratio": 11.64
+    },
+    {
+      "role": "Keyboard focus",
+      "foreground": "#16735A",
+      "background": "#FFFFFF",
+      "ratio": 5.78
+    },
+    {
+      "role": "Sidebar focus",
+      "foreground": "#A4E8D2",
+      "background": "#092A30",
+      "ratio": 10.86
+    }
+  ],
+  "scope": "Selected opaque color pairs, not a WCAG certification"
+}

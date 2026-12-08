@@ -219,18 +219,21 @@ L’application reste limitée à la machine locale ; aucun hébergement public 
 - Exploration des 10 000 observations, prévalence par Type, courbes ROC/PR interactives réconciliées
   avec les métriques livrées et importance du Random Forest sauvegardé, avec limites explicites.
 
-La refonte et ses preuves sont décrites dans le **[rapport technique](docs/redesign/REDESIGN_REPORT.md)**.
+La finition visuelle « Industrial Intelligence » associe une palette marine/menthe, un monogramme MG,
+une sidebar rétractable, des panneaux analytiques et des états de focus/mouvement cohérents.
+Les captures et contrôles actuels sont décrits dans le **[rapport visuel](docs/premium/README.md)**.
+Le [rapport de refonte précédent](docs/redesign/REDESIGN_REPORT.md) conserve les décisions analytiques.
 
-![Vue d’ensemble réelle](docs/redesign/after/overview-desktop.png)
+![Vue d’ensemble réelle](docs/premium/overview-desktop.png)
 
 <details>
 <summary>Voir le formulaire, les résultats, les performances et la vue mobile</summary>
 
-![Formulaire réel](docs/redesign/after/prediction-form-desktop.png)
-![Trois prédictions réelles](docs/redesign/after/prediction-results-desktop.png)
-![Performances historiques](docs/redesign/after/performance-desktop.png)
-![Méthodologie](docs/redesign/after/about-desktop.png)
-![Vue mobile](docs/redesign/after/overview-mobile.png)
+![Formulaire réel](docs/premium/prediction-form-desktop.png)
+![Trois prédictions réelles](docs/premium/prediction-results-desktop.png)
+![Performances historiques](docs/premium/performance-desktop.png)
+![Méthodologie](docs/premium/about-desktop.png)
+![Vue mobile](docs/premium/overview-mobile.png)
 
 </details>
 

@@ -1,0 +1,412 @@
+{
+  "date": "2026-12-08",
+  "baseCommit": "22a379b",
+  "checks": [
+    {
+      "page": "Overview",
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "root": 1440,
+      "main": 1178,
+      "mainClient": 1178,
+      "charts": [
+        {
+          "left": 708,
+          "right": 1329.3333740234375
+        },
+        {
+          "left": 352.66668701171875,
+          "right": 804.3333740234375
+        },
+        {
+          "left": 877.6666870117188,
+          "right": 1329.3333740234375
+        },
+        {
+          "left": 352.66668701171875,
+          "right": 828.5625305175781
+        }
+      ]
+    },
+    {
+      "page": "Predict Machine Failure",
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "root": 1440,
+      "main": 1178,
+      "mainClient": 1178,
+      "charts": [
+        {
+          "left": 352.66668701171875,
+          "right": 1329.3333740234375
+        }
+      ]
+    },
+    {
+      "page": "Model Performance",
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "root": 1440,
+      "main": 1178,
+      "mainClient": 1178,
+      "charts": [
+        {
+          "left": 352.66668701171875,
+          "right": 804.3333740234375
+        },
+        {
+          "left": 877.6666870117188,
+          "right": 1329.3333740234375
+        },
+        {
+          "left": 352.66668701171875,
+          "right": 850.6041870117188
+        },
+        {
+          "left": 352.66668701171875,
+          "right": 1329.3333740234375
+        }
+      ]
+    },
+    {
+      "page": "About Project",
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "root": 1440,
+      "main": 1178,
+      "mainClient": 1178,
+      "charts": []
+    },
+    {
+      "page": "Overview",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "root": 768,
+      "main": 758,
+      "mainClient": 758,
+      "charts": [
+        {
+          "left": 294.66668701171875,
+          "right": 721.3333740234375
+        },
+        {
+          "left": 36.66666793823242,
+          "right": 721.3333549499512
+        },
+        {
+          "left": 36.66666793823242,
+          "right": 721.3333549499512
+        },
+        {
+          "left": 36.66666793823242,
+          "right": 359.6146049499512
+        }
+      ]
+    },
+    {
+      "page": "Predict Machine Failure",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "root": 768,
+      "main": 758,
+      "mainClient": 758,
+      "charts": [
+        {
+          "left": 36.66666793823242,
+          "right": 721.3333549499512
+        }
+      ]
+    },
+    {
+      "page": "Model Performance",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "root": 768,
+      "main": 758,
+      "mainClient": 758,
+      "charts": [
+        {
+          "left": 36.66666793823242,
+          "right": 721.3333549499512
+        },
+        {
+          "left": 36.66666793823242,
+          "right": 721.3333549499512
+        },
+        {
+          "left": 36.66666793823242,
+          "right": 375.3333549499512
+        },
+        {
+          "left": 36.66666793823242,
+          "right": 721.3333549499512
+        }
+      ]
+    },
+    {
+      "page": "About Project",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "root": 768,
+      "main": 758,
+      "mainClient": 758,
+      "charts": []
+    },
+    {
+      "page": "Overview",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "root": 390,
+      "main": 380,
+      "mainClient": 380,
+      "charts": [
+        {
+          "left": 32.66666793823242,
+          "right": 347.3333549499512
+        },
+        {
+          "left": 32.66666793823242,
+          "right": 347.3333549499512
+        },
+        {
+          "left": 32.66666793823242,
+          "right": 347.3333549499512
+        },
+        {
+          "left": 32.66666793823242,
+          "right": 347.3333549499512
+        }
+      ]
+    },
+    {
+      "page": "Predict Machine Failure",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "root": 390,
+      "main": 380,
+      "mainClient": 380,
+      "charts": [
+        {
+          "left": 32.66666793823242,
+          "right": 347.3333549499512
+        }
+      ]
+    },
+    {
+      "page": "Model Performance",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "root": 390,
+      "main": 380,
+      "mainClient": 380,
+      "charts": [
+        {
+          "left": 32.66666793823242,
+          "right": 347.3333549499512
+        },
+        {
+          "left": 32.66666793823242,
+          "right": 347.3333549499512
+        },
+        {
+          "left": 32.66666793823242,
+          "right": 347.3333549499512
+        },
+        {
+          "left": 32.66666793823242,
+          "right": 347.3333549499512
+        }
+      ]
+    },
+    {
+      "page": "About Project",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "root": 390,
+      "main": 380,
+      "mainClient": 380,
+      "charts": []
+    },
+    {
+      "page": "Overview",
+      "width": 320,
+      "height": 800,
+      "viewport": 320,
+      "root": 320,
+      "main": 310,
+      "mainClient": 310,
+      "charts": [
+        {
+          "left": 32.66666793823242,
+          "right": 277.3333396911621
+        },
+        {
+          "left": 32.66666793823242,
+          "right": 277.3333396911621
+        },
+        {
+          "left": 32.66666793823242,
+          "right": 277.3333396911621
+        },
+        {
+          "left": 32.66666793823242,
+          "right": 277.3333396911621
+        }
+      ]
+    },
+    {
+      "page": "Predict Machine Failure",
+      "width": 320,
+      "height": 800,
+      "viewport": 320,
+      "root": 320,
+      "main": 310,
+      "mainClient": 310,
+      "charts": [
+        {
+          "left": 32.66666793823242,
+          "right": 277.3333396911621
+        }
+      ]
+    },
+    {
+      "page": "Model Performance",
+      "width": 320,
+      "height": 800,
+      "viewport": 320,
+      "root": 320,
+      "main": 310,
+      "mainClient": 310,
+      "charts": [
+        {
+          "left": 32.66666793823242,
+          "right": 277.3333396911621
+        },
+        {
+          "left": 32.66666793823242,
+          "right": 277.3333396911621
+        },
+        {
+          "left": 32.66666793823242,
+          "right": 277.3333396911621
+        },
+        {
+          "left": 32.66666793823242,
+          "right": 277.3333396911621
+        }
+      ]
+    },
+    {
+      "page": "About Project",
+      "width": 320,
+      "height": 800,
+      "viewport": 320,
+      "root": 320,
+      "main": 310,
+      "mainClient": 310,
+      "charts": []
+    }
+  ],
+  "downloads": [
+    {
+      "name": "Download historical test metrics",
+      "expectedRows": 3,
+      "filename": "machineguard_test_metrics.csv"
+    },
+    {
+      "name": "Download test curve source scores",
+      "expectedRows": 4500,
+      "filename": "machineguard_curve_scores.csv"
+    }
+  ],
+  "keyboard": [
+    {
+      "width": 1440,
+      "focused": "BUTTON",
+      "outline": "none",
+      "reducedMotion": true
+    },
+    {
+      "width": 768,
+      "focused": "A",
+      "outline": "solid",
+      "reducedMotion": true
+    },
+    {
+      "width": 390,
+      "focused": "A",
+      "outline": "solid",
+      "reducedMotion": true
+    },
+    {
+      "width": 320,
+      "focused": "A",
+      "outline": "solid",
+      "reducedMotion": true
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "interactions": {
+    "normal": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "transition": "0.16s, 0.16s, 0.16s"
+    },
+    "reduced": {
+      "transform": "none",
+      "transition": "0s"
+    },
+    "focus": {
+      "visible": true,
+      "outline": "solid",
+      "color": "rgb(22, 115, 90)",
+      "width": "2px"
+    },
+    "heroAnimation": "none",
+    "nav": [
+      {
+        "label": "dashboard\n\nOverview",
+        "ariaCurrent": null,
+        "ariaDisabled": null
+      },
+      {
+        "label": "analytics\n\nPredict Machine Failure",
+        "ariaCurrent": null,
+        "ariaDisabled": null
+      },
+      {
+        "label": "compare_arrows\n\nModel Performance",
+        "ariaCurrent": null,
+        "ariaDisabled": null
+      },
+      {
+        "label": "info\n\nAbout Project",
+        "ariaCurrent": null,
+        "ariaDisabled": null
+      }
+    ],
+    "active": "analytics\n\nPredict Machine Failure",
+    "motion": {
+      "normal": {
+        "transform": "matrix(1, 0, 0, 1, 0, -1)",
+        "transition": "0.16s, 0.16s, 0.16s"
+      },
+      "reduced": {
+        "transform": "none",
+        "transition": "0s"
+      }
+    }
+  }
+}
