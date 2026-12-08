@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 48">
+  <title>MachineGuard AI — Industrial Intelligence</title>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="#A4E8D2"/>
+  <path d="M10 32V16h3.5l4.5 8 4.5-8H26v16h-4V23l-4 6.5-4-6.5v9z" fill="#0D3035"/>
+  <path d="M39 19a7 7 0 1 0 0 10v-6h-7v4h3v.5a3.5 3.5 0 1 1 1-5.5z" fill="#0D3035"/>
+  <text x="60" y="23" fill="#F0FAF6" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="650" letter-spacing="-.7">MachineGuard<tspan fill="#A4E8D2"> AI</tspan></text>
+  <text x="61" y="41" fill="#A9C5C3" font-family="Segoe UI,Arial,sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.9">INDUSTRIAL INTELLIGENCE</text>
+</svg>

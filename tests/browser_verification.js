@@ -1,7 +1,7 @@
 async (page) => {
   // Playwright MCP: browser_run_code_unsafe(filename='tests/browser_verification.js').
   // Start the local app on 8503; screenshots are original browser viewport captures.
-  const output = 'docs/redesign/after/';
+  const output = 'docs/premium/';
   const checks = [], errors = [], failedRequests = [], downloads = [];
   const ensure = (value, message) => { if (!value) throw new Error(message); };
   page.on('pageerror', error => errors.push(error.message));
@@ -33,6 +33,8 @@ async (page) => {
   };
   const navigate = async index => {await expand();await page.getByRole('link',{name:names[index],exact:true}).first().click();await ready(index);};
   const screenshot = async filename => {
+    // Wait for native-grid resizing to reach the actual Plotly SVG.
+    await page.waitForFunction(()=>[...document.querySelectorAll('.js-plotly-plot')].every(e=>Math.abs(Number(e.querySelector('svg.main-svg')?.getAttribute('width'))-e.getBoundingClientRect().width)<2));
     await page.waitForFunction(()=>!document.querySelector('[data-testid="stStatusWidget"]'));
     await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
     try {await page.screenshot({path:output + filename});}
@@ -46,6 +48,7 @@ async (page) => {
     await page.setViewportSize({width,height});
     await page.goto('http://127.0.0.1:8503/');
     await ready(0);
+    if(width>=1000) await expand();
     for(let index=0;index<4;index++) {
       if(index)await navigate(index);
       if(width<1000)await collapse();
@@ -76,7 +79,10 @@ async (page) => {
         const selector=page.getByRole('combobox',{name:'Confusion matrix model',exact:true});
         await selector.focus();await selector.press('ArrowDown');await selector.press('Enter');
         await page.getByText('11 / 51',{exact:true}).waitFor();
-        await selector.focus();await selector.press('ArrowUp');await selector.press('Enter');await page.getByText('8 / 51',{exact:true}).waitFor();
+        await ready(2);
+        await selector.click();
+        await page.getByRole('option',{name:'Random Forest',exact:true}).click();
+        await page.getByText('8 / 51',{exact:true}).waitFor();
         await section('Where do errors occur?','confusion-desktop.png');
         await page.getByText('ROC',{exact:true}).click();
         await page.getByText('ROC · ranking normal and failure records',{exact:true}).waitFor();

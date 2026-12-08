@@ -5,9 +5,20 @@ from .config import ROOT
 
 
 def heading(eyebrow, title, description):
-    st.html(f'<div class="mg-eyebrow">{escape(eyebrow)}</div>')
-    st.title(title)
-    st.html(f'<p class="mg-lead">{escape(description)}</p>')
+    with st.container(key='mg_page_header'):
+        st.html(f'<div class="mg-eyebrow"><span class="mg-brand-chip">MG</span>{escape(eyebrow)}<span class="mg-series">RESEARCH SERIES / AI4I 2020</span></div>')
+        st.title(title)
+        st.html(f'<p class="mg-lead">{escape(description)}</p>')
+
+
+def panel(key, tone='default'):
+    """Native panel with an explicit, app-owned styling hook."""
+    return st.container(key=f'mg_panel_{tone}_{key}', border=False)
+
+
+def note(text):
+    """Readable author notes without the native caption's inherited opacity."""
+    st.html('<p class="mg-note">' + escape(str(text)).replace('\n', '<br>') + '</p>')
 
 
 def context(text):
@@ -19,6 +30,10 @@ def chart(value, alt, key):
     if value.layout.title.text:
         st.markdown('**' + value.layout.title.text + '**')
         value.update_layout(title=None, margin_t=20)
+    value.update_layout(font=dict(family='Arial, sans-serif', color='#193B40'),
+                        paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
+    value.update_xaxes(gridcolor='#E3ECE8')
+    value.update_yaxes(gridcolor='#E3ECE8')
     st.plotly_chart(value, width='stretch', theme=None, key=key, alt=alt,
                     config={'displayModeBar': False, 'scrollZoom': False, 'responsive': True})
 
