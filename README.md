@@ -216,17 +216,21 @@ L’application reste limitée à la machine locale ; aucun hébergement public 
 - Ressources en cache, contrôles d’empreintes et de schema, fonctionnement partiel si un modèle manque.
 - Métriques historiques exactes, matrice de confusion sélectionnable et téléchargement du CSV.
 - Navigation native, formulaire responsive, reset, persistance des saisies et textes alternatifs des graphiques.
+- Exploration des 10 000 observations, prévalence par Type, courbes ROC/PR interactives réconciliées
+  avec les métriques livrées et importance du Random Forest sauvegardé, avec limites explicites.
 
-![Vue d’ensemble réelle](docs/screenshots/01_overview.png)
+La refonte et ses preuves sont décrites dans le **[rapport technique](docs/redesign/REDESIGN_REPORT.md)**.
+
+![Vue d’ensemble réelle](docs/redesign/after/overview-desktop.png)
 
 <details>
 <summary>Voir le formulaire, les résultats, les performances et la vue mobile</summary>
 
-![Formulaire réel](docs/screenshots/02_prediction_form.png)
-![Trois prédictions réelles](docs/screenshots/03_prediction_results.png)
-![Performances historiques](docs/screenshots/04_model_performance.png)
-![Méthodologie](docs/screenshots/05_about_project.png)
-![Vue mobile](docs/screenshots/06_mobile_view.png)
+![Formulaire réel](docs/redesign/after/prediction-form-desktop.png)
+![Trois prédictions réelles](docs/redesign/after/prediction-results-desktop.png)
+![Performances historiques](docs/redesign/after/performance-desktop.png)
+![Méthodologie](docs/redesign/after/about-desktop.png)
+![Vue mobile](docs/redesign/after/overview-mobile.png)
 
 </details>
 
@@ -240,10 +244,10 @@ dans `assets/styles.css`. `requirements-app.txt` inclut `requirements-dl.txt` et
 python -m unittest discover -s tests -v
 ```
 
-**27 tests Python/AppTest réussis**, dont les 14 tests historiques conservés.
-Playwright a vérifié les quatre pages aux formats 1440×900, 1280×800, 390×844 et 375×812,
-ainsi que saisies, erreurs, reset, extrapolation, désaccord réel et matrice de confusion au clavier.
-Les six images sont des captures réelles inspectées. Les 14 fichiers scientifiques protégés sont inchangés.
+**31 tests Python/AppTest réussis**, dont les 14 tests historiques conservés.
+Playwright a vérifié les quatre pages aux formats 1440×1000, 768×1024, 390×844 et 320×800,
+ainsi que saisies, erreurs, reset, extrapolation, désaccord réel, persistance, courbes, exports et matrice au clavier.
+Les captures avant/après sont réelles et inspectées. Les 32 fichiers scientifiques recensés sont inchangés.
 
 Voir le **[guide complet de l’application](docs/STREAMLIT_APPLICATION_GUIDE.md)** pour l’architecture,
 les états d’erreur, AppTest, le scénario Playwright et les limites, notamment les sondages de bootstrap

@@ -1,0 +1,53 @@
+{
+  "scope": "Selected opaque application colors; not a complete accessibility audit",
+  "pairs": [
+    {
+      "role": "Body text",
+      "foreground": "#172B40",
+      "background": "#F4F6F8",
+      "ratio": 13.31
+    },
+    {
+      "role": "Lead text",
+      "foreground": "#4B6074",
+      "background": "#F4F6F8",
+      "ratio": 6.01
+    },
+    {
+      "role": "Primary button",
+      "foreground": "#FFFFFF",
+      "background": "#176B87",
+      "ratio": 6.02
+    },
+    {
+      "role": "Sidebar text",
+      "foreground": "#F4F7FC",
+      "background": "#11263A",
+      "ratio": 14.36
+    },
+    {
+      "role": "RF marks",
+      "foreground": "#176B87",
+      "background": "#F4F6F8",
+      "ratio": 5.56
+    },
+    {
+      "role": "SVM marks",
+      "foreground": "#80539B",
+      "background": "#F4F6F8",
+      "ratio": 5.34
+    },
+    {
+      "role": "MLP marks",
+      "foreground": "#AB5815",
+      "background": "#F4F6F8",
+      "ratio": 4.68
+    },
+    {
+      "role": "Failure annotation",
+      "foreground": "#B34835",
+      "background": "#F4F6F8",
+      "ratio": 4.98
+    }
+  ]
+}

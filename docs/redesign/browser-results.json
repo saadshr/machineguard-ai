@@ -1,0 +1,388 @@
+{
+  "date": "2026-12-08",
+  "base": "http://127.0.0.1:8503/",
+  "method": "Playwright MCP; same checked-in scenario run separately at each viewport",
+  "checks": [
+    {
+      "page": "Overview",
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "root": 1440,
+      "main": 1430,
+      "mainClient": 1430,
+      "charts": [
+        {
+          "left": 535,
+          "right": 1334.3333740234375
+        },
+        {
+          "left": 95.66667175292969,
+          "right": 683.3333587646484
+        },
+        {
+          "left": 746.6666870117188,
+          "right": 1334.3333740234375
+        },
+        {
+          "left": 95.66667175292969,
+          "right": 713.5625457763672
+        }
+      ]
+    },
+    {
+      "page": "Predict Machine Failure",
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "root": 1440,
+      "main": 1190,
+      "mainClient": 1190,
+      "charts": [
+        {
+          "left": 320,
+          "right": 1350
+        }
+      ]
+    },
+    {
+      "page": "Model Performance",
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "root": 1440,
+      "main": 1190,
+      "mainClient": 1190,
+      "charts": [
+        {
+          "left": 335.66668701171875,
+          "right": 803.3333740234375
+        },
+        {
+          "left": 866.6666870117188,
+          "right": 1334.3333740234375
+        },
+        {
+          "left": 335.66668701171875,
+          "right": 850.1458740234375
+        },
+        {
+          "left": 320,
+          "right": 1350
+        }
+      ]
+    },
+    {
+      "page": "About Project",
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "root": 1440,
+      "main": 1190,
+      "mainClient": 1190,
+      "charts": []
+    },
+    {
+      "page": "Overview",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "root": 768,
+      "main": 758,
+      "mainClient": 758,
+      "charts": [
+        {
+          "left": 289.66668701171875,
+          "right": 726.3333740234375
+        },
+        {
+          "left": 31.666667938232422,
+          "right": 726.3333549499512
+        },
+        {
+          "left": 31.666667938232422,
+          "right": 726.3333549499512
+        },
+        {
+          "left": 31.666667938232422,
+          "right": 364.6146049499512
+        }
+      ]
+    },
+    {
+      "page": "Predict Machine Failure",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "root": 768,
+      "main": 758,
+      "mainClient": 758,
+      "charts": [
+        {
+          "left": 16,
+          "right": 742
+        }
+      ]
+    },
+    {
+      "page": "Model Performance",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "root": 768,
+      "main": 758,
+      "mainClient": 758,
+      "charts": [
+        {
+          "left": 31.666667938232422,
+          "right": 726.3333549499512
+        },
+        {
+          "left": 31.666667938232422,
+          "right": 726.3333549499512
+        },
+        {
+          "left": 31.666667938232422,
+          "right": 380.3333549499512
+        },
+        {
+          "left": 16,
+          "right": 742
+        }
+      ]
+    },
+    {
+      "page": "About Project",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "root": 768,
+      "main": 758,
+      "mainClient": 758,
+      "charts": []
+    },
+    {
+      "page": "Overview",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "root": 390,
+      "main": 380,
+      "mainClient": 380,
+      "charts": [
+        {
+          "left": 31.666667938232422,
+          "right": 348.3333549499512
+        },
+        {
+          "left": 31.666667938232422,
+          "right": 348.3333549499512
+        },
+        {
+          "left": 31.666667938232422,
+          "right": 348.3333549499512
+        },
+        {
+          "left": 31.666667938232422,
+          "right": 348.3333549499512
+        }
+      ]
+    },
+    {
+      "page": "Predict Machine Failure",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "root": 390,
+      "main": 380,
+      "mainClient": 380,
+      "charts": [
+        {
+          "left": 16,
+          "right": 364
+        }
+      ]
+    },
+    {
+      "page": "Model Performance",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "root": 390,
+      "main": 380,
+      "mainClient": 380,
+      "charts": [
+        {
+          "left": 31.666667938232422,
+          "right": 348.3333549499512
+        },
+        {
+          "left": 31.666667938232422,
+          "right": 348.3333549499512
+        },
+        {
+          "left": 31.666667938232422,
+          "right": 348.3333549499512
+        },
+        {
+          "left": 16,
+          "right": 364
+        }
+      ]
+    },
+    {
+      "page": "About Project",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "root": 390,
+      "main": 380,
+      "mainClient": 380,
+      "charts": []
+    },
+    {
+      "page": "Overview",
+      "width": 320,
+      "height": 800,
+      "viewport": 320,
+      "root": 320,
+      "main": 310,
+      "mainClient": 310,
+      "charts": [
+        {
+          "left": 31.666667938232422,
+          "right": 278.3333396911621
+        },
+        {
+          "left": 31.666667938232422,
+          "right": 278.3333396911621
+        },
+        {
+          "left": 31.666667938232422,
+          "right": 278.3333396911621
+        },
+        {
+          "left": 31.666667938232422,
+          "right": 278.3333396911621
+        }
+      ]
+    },
+    {
+      "page": "Predict Machine Failure",
+      "width": 320,
+      "height": 800,
+      "viewport": 320,
+      "root": 320,
+      "main": 310,
+      "mainClient": 310,
+      "charts": [
+        {
+          "left": 16,
+          "right": 294
+        }
+      ]
+    },
+    {
+      "page": "Model Performance",
+      "width": 320,
+      "height": 800,
+      "viewport": 320,
+      "root": 320,
+      "main": 310,
+      "mainClient": 310,
+      "charts": [
+        {
+          "left": 31.666667938232422,
+          "right": 278.3333396911621
+        },
+        {
+          "left": 31.666667938232422,
+          "right": 278.3333396911621
+        },
+        {
+          "left": 31.666667938232422,
+          "right": 278.3333396911621
+        },
+        {
+          "left": 16,
+          "right": 294
+        }
+      ]
+    },
+    {
+      "page": "About Project",
+      "width": 320,
+      "height": 800,
+      "viewport": 320,
+      "root": 320,
+      "main": 310,
+      "mainClient": 310,
+      "charts": []
+    }
+  ],
+  "downloads": [
+    {
+      "name": "Download historical test metrics",
+      "expectedRows": 3,
+      "filename": "machineguard_test_metrics.csv"
+    },
+    {
+      "name": "Download test curve source scores",
+      "expectedRows": 4500,
+      "filename": "machineguard_curve_scores.csv"
+    }
+  ],
+  "keyboard": [
+    {
+      "width": 1440,
+      "focused": "BUTTON",
+      "outline": "none",
+      "reducedMotion": true
+    },
+    {
+      "width": 768,
+      "focused": "A",
+      "outline": "none",
+      "reducedMotion": true
+    },
+    {
+      "width": 390,
+      "focused": "A",
+      "outline": "none",
+      "reducedMotion": true
+    },
+    {
+      "width": 320,
+      "focused": "A",
+      "outline": "none",
+      "reducedMotion": true
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "additionalChecks": {
+    "observationDownload": {
+      "filename": "machineguard_observations.csv",
+      "rows": 10000,
+      "columns": 7,
+      "failures": 339,
+      "sourceMatch": true
+    },
+    "finalOverviewAnnotation": {
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "label": "Failure · 339",
+      "overflow": false
+    },
+    "nativeKeyboard": {
+      "numericArrowIncrement": true,
+      "inputFocusVisible": true,
+      "strongNativeFocusRing": "not established; see report"
+    },
+    "plotlyModebarVisible": false
+  }
+}

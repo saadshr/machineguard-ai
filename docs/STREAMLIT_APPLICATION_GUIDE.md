@@ -38,23 +38,26 @@ Ne pas ouvrir un notebook ni réentraîner les modèles pour lancer l’applicat
 - `app_src/inference.py` : une transformation, trois inférences et erreurs indépendantes.
 - `app_src/analytics.py` : données/CSV en cache et graphiques Plotly sur résultats réels.
 - `app_src/ui_components.py`, `views.py`, `assets/styles.css` : présentation partagée ; CSS limitée aux classes propres.
-- `tests/` : 14 tests historiques conservés, 8 tests d’inférence applicative, 5 tests AppTest et scénario Playwright.
+- `tests/` : 14 tests historiques, 8 tests d’inférence, 5 AppTest, 4 tests analytiques et scénario Playwright.
 
 Les fonctions métier restent testables hors interface. Les caches ne stockent pas les saisies utilisateur.
 Les observations et résultats de formulaire restent seulement dans la session du navigateur, sans persistance serveur.
 
 ## Pages et parcours
 
-**Overview** : quatre indicateurs calculés depuis le CSV authentifié, aperçu de l’AP historique,
-présentation des trois modèles et chaîne de transformation. La figure de distribution est consultable à la demande.
+**Overview** : prévalence principale contextualisée (339 / 10 000 = 3,39 %), distribution des classes,
+nuage couple/vitesse des 10 000 observations, prévalence par Type et AP historique.
+Les tables, export des observations et figure originale sont consultables à la demande.
 
 **Predict Machine Failure** : Type L/M/H, cinq mesures numériques avec unités et aides,
 bouton de prédiction, reset, résultats individuels, avertissement explicite en cas de désaccord,
-tableau de comparaison et observation soumise consultable. Les valeurs sont conservées entre pages.
+tableau et graphique score/seuil, observation soumise consultable. Les valeurs soumises sont conservées entre pages.
 Les résultats portent sur la dernière observation soumise, pas sur un brouillon modifié non soumis.
 
 **Model Performance** : AP/ROC-AUC séparées des métriques dépendantes du seuil, matrice de confusion
-interactive, seuils et CSV exact, téléchargement des résultats historiques et courbes originales à la demande.
+interactive normalisée par classe, analyse des erreurs, seuils et CSV exact. Les courbes ROC/PR interactives
+sont rejouées sans entraînement et réconciliées avec les résultats livrés. Les courbes originales,
+scores téléchargeables et importance du Random Forest sont consultables à la demande.
 
 **About Project** : données, features, split, algorithmes, sélection, contributions et limites scientifiques.
 
@@ -132,8 +135,8 @@ python -m unittest discover -s tests -v
 python -m pip check
 ```
 
-Résultat observé : **27 tests réussis**, dont les **14 tests d’origine**, les **8 tests d’inférence** et
-les **5 tests AppTest**. Les erreurs simulées produisent intentionnellement des logs techniques dans les tests négatifs.
+Résultat observé : **31 tests réussis**, dont les **14 tests d’origine**, les **8 tests d’inférence**,
+les **5 tests AppTest** et **4 tests analytiques**. Les erreurs simulées produisent intentionnellement des logs techniques dans les tests négatifs.
 Les tests vérifient API réelles RF/SVM/MLP, seuils dynamiques, transformation unique, saisies invalides,
 scores invalides, dimensions, absence/corruption d’artefacts, désaccord réel, pages, formulaire, reset,
 extrapolation, indisponibilité partielle et sources CSV manquantes.
@@ -142,7 +145,7 @@ La suite d’origine entraîne seulement sa petite sonde de reproductibilité te
 ## Vérification Playwright réelle
 
 ```powershell
-python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8502
+python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8503
 ```
 
 Avec le Playwright MCP disponible dans Codex, exécuter `browser_run_code_unsafe`
@@ -153,9 +156,9 @@ valeur zéro rejetée, extrapolation, reset et sélection de la matrice au clavi
 Le cas de désaccord correspond à une observation réelle du test partagé :
 L / 300.8 K / 311.8 K / 1417 rpm / 43.4 Nm / 223 min ; aucune prédiction fictive n’est injectée.
 
-Formats effectivement exécutés : **1440×900, 1280×800, 390×844 et 375×812**.
+Formats de la refonte effectivement exécutés : **1440×1000, 768×1024, 390×844 et 320×800**.
 La campagne principale a réussi sans erreur console, requête échouée pertinente ni débordement horizontal.
-La page Performance a été revérifiée aux quatre formats après le dernier ajustement de légende.
+Les quatre pages ont été revérifiées après la correction des légendes et du comportement de capture de sidebar.
 Les premiers essais du scénario nécessitaient des attentes adaptées au rendu asynchrone ; ils ne sont pas
 présentés comme des passes. Le parcours final est celui décrit ci-dessus.
 
@@ -166,7 +169,8 @@ Ce comportement du bootstrap n’a pas été masqué par un serveur ou middlewar
 
 ## Captures réelles et revue visuelle
 
-Les six fichiers ci-dessous sont des captures du navigateur exécutant l’application, pas des mockups.
+Les captures actuelles et le détail des vérifications figurent dans le [rapport de refonte](redesign/REDESIGN_REPORT.md).
+Les six fichiers ci-dessous conservent l'interface initiale, avant refonte : captures du navigateur, pas des mockups.
 Les images ont été inspectées : légende et cadrage des résultats corrigés avant livraison.
 Les captures sont des vues du viewport ; les pages peuvent défiler.
 

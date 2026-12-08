@@ -1,0 +1,27 @@
+MachineGuard AI Streamlit redesign — 2026-12-08
+
+Python: .work/dl-venv/Scripts/python.exe -m unittest discover -s tests
+Ran 31 tests in 43.303s
+OK
+
+14 original scientific tests + 8 inference + 5 AppTest + 4 dashboard analytics
+pip check: No broken requirements found.
+Python source compilation: passed.
+
+Playwright MCP: 4 pages x 4 viewports = 16 passed page states.
+1440x1000, 768x1024, 390x844, 320x800
+Console errors: 0 in final campaigns.
+Relevant failed browser requests: 0 in final campaigns.
+Horizontal page/chart overflow: 0 in checked states.
+Real predictions, invalid input, disagreement, extrapolation, reset and state persistence passed.
+Confusion selector keyboard interaction, ROC/PR controls and importance disclosure passed.
+Downloaded CSVs: 3 metrics rows; 4500 source-score rows.
+Downloaded AP, ROC-AUC and confusion counts reconcile with existing source CSVs.
+Observation download: 10000 rows, 7 columns, 339 failures; exact original-source match.
+Final class-annotation adjustment: Overview rechecked at all 4 widths; no overflow.
+Native keyboard increment on numerical input: passed; reduced-motion media emulated.
+Full WCAG/screen-reader review and browser zoom: not performed.
+
+Scientific files: 32 SHA-256 fingerprints unchanged.
+Dependencies added: none.
+Push/public deployment: none.
