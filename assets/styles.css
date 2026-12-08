@@ -1,7 +1,12 @@
-.mg-eyebrow { color: #42618a; font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; margin-bottom: .65rem; }
-.mg-lead { color: #4b607a; font-size: 1.1rem; line-height: 1.7; max-width: 55rem; }
-.mg-flow { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; padding: 1.2rem 0; color: #344f73; font-size: .95rem; }
-.mg-flow span { padding: .65rem 1rem; background: #eaf0f8; border: 1px solid #cdd9ea; border-radius: .5rem; }
-.mg-footer { color: #526781; border-top: 1px solid #cdd9ea; margin-top: 2rem; padding-top: 1rem; font-size: .82rem; }
-@media (max-width: 600px) { .mg-lead { font-size: 1rem; } .mg-flow { gap: .4rem; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto; animation: none; transition: none; } }
+/* Application-owned selectors only. Native controls retain their focus and semantics. */
+:root { --mg-ink: #172b40; --mg-muted: #4b6074; --mg-accent: #176b87; --mg-line: #ccd5de; --mg-radius: .6rem; }
+.mg-eyebrow { color: var(--mg-accent); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 .15rem; }
+.mg-lead { color: var(--mg-muted); font-size: 1rem; line-height: 1.55; max-width: 62rem; margin: 0 0 .35rem; }
+.mg-context { border-left: 3px solid var(--mg-accent); padding: .6rem .85rem; background: #e7eff4; color: #29475b; font-size: .86rem; line-height: 1.5; border-radius: 0 .35rem .35rem 0; }
+.mg-flow { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .65rem; margin: .4rem 0 1rem; }
+.mg-flow span { padding: .8rem; background: #fff; border: 1px solid var(--mg-line); border-top: 3px solid var(--mg-accent); border-radius: var(--mg-radius); color: var(--mg-ink); font-size: .9rem; }
+.mg-flow b { display: block; color: var(--mg-accent); font-size: .7rem; margin-bottom: .3rem; letter-spacing: .08em; }
+.mg-footer { color: var(--mg-muted); border-top: 1px solid var(--mg-line); margin-top: 1.3rem; padding-top: .75rem; font-size: .76rem; }
+.st-key-summary { background: #e7eff4; border-radius: var(--mg-radius); padding: 1rem; }
+@media (max-width: 640px) { .mg-flow { grid-template-columns: repeat(2, minmax(0,1fr)); } .mg-lead { font-size: .95rem; } }
+@media (prefers-reduced-motion: reduce) { .mg-flow, .mg-context { animation: none; transition: none; scroll-behavior: auto; } }

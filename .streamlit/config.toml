@@ -1,21 +1,35 @@
 [server]
 address = "127.0.0.1"
 headless = true
-folderWatchBlacklist = [".work", "docs/screenshots"]
+folderWatchBlacklist = [".work", "docs/screenshots", "docs/redesign"]
 
 [browser]
 gatherUsageStats = false
 
 [theme]
 base = "light"
-primaryColor = "#245AE8"
-backgroundColor = "#F5F7FB"
-secondaryBackgroundColor = "#EAF0F8"
-textColor = "#14243A"
+primaryColor = "#176B87"
+backgroundColor = "#F4F6F8"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#172B40"
 font = "sans serif"
+borderColor = "#CCD5DE"
+baseRadius = "0.6rem"
+buttonRadius = "0.4rem"
+headingFontSizes = ["2rem", "1.45rem", "1.15rem", "1rem", "1rem", "1rem"]
+metricValueFontSize = "2rem"
+metricValueFontWeight = 650
+paddingTop = "1.4rem"
+paddingBottom = "1.4rem"
+dataframeHeaderBackgroundColor = "#E8EEF3"
+dataframeHeaderTextColor = "#172B40"
+chartCategoricalColors = ["#176B87", "#80539B", "#AB5815"]
 
 [theme.sidebar]
-backgroundColor = "#102035"
-secondaryBackgroundColor = "#1B304A"
+backgroundColor = "#11263A"
+secondaryBackgroundColor = "#213C52"
 textColor = "#F4F7FC"
-primaryColor = "#85AEFF"
+primaryColor = "#96D5E8"
+borderColor = "#426078"
+paddingTop = "1rem"
+paddingBottom = "1rem"

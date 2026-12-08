@@ -25,7 +25,8 @@ class ApplicationTests(unittest.TestCase):
 
     def test_all_pages_and_historical_kpis(self):
         app = self.start()
-        self.assertEqual([m.value for m in app.metric], ['10,000', '9,661', '339', '3.39%'])
+        self.assertEqual([m.value for m in app.metric], ['3.39%'])
+        self.assertTrue(any('339 failures' in m.value for m in app.markdown))
         for page in ['pages/2_Predict_Machine_Failure.py', 'pages/3_Model_Performance.py', 'pages/4_About_Project.py']:
             app.switch_page(page).run()
             self.assertFalse(app.exception)
