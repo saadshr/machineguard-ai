@@ -1,0 +1,255 @@
+{
+  "baseCommit": "d109d7a",
+  "sources": [
+    {
+      "id": "E001",
+      "path": "data/raw/ai4i2020.csv",
+      "sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E002",
+      "path": "data/processed/dataset_splits.npz",
+      "sha256": "e0e8325a1bb8e1cc17a179806c625d3d6e40ab08db2bffab4a9882d48265a02b",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E003",
+      "path": "results/metadata.json",
+      "sha256": "4e72abe0e72d8c215ae495117ac0a5e9bae2d5026a533541300a07b996aab893",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E004",
+      "path": "results/feature_names.json",
+      "sha256": "ffb34c84cf4806388bf601bbf5cfb4acdaf96eaf99b476ade3c6f946e13f5185",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E005",
+      "path": "results/ml_metrics.csv",
+      "sha256": "635819f5b9e4122d88109fdb4f9fc473c92201f107da6644c64525830a1ea161",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E006",
+      "path": "results/ml_vs_dl_comparison.csv",
+      "sha256": "5f4cc26757bffb5c8f3500e2048d1e0859cfc1e24671058ae003b36cc103cf55",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E007",
+      "path": "results/FINAL_ML_DL_AUDIT_REPORT.md",
+      "sha256": "b480450b501427e42b12596444db0fb52591ae5539c90ba9cd56c335fcc8525e",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E008",
+      "path": "results/DEEP_LEARNING_INTEGRATION_REPORT.md",
+      "sha256": "d9e0f225ec2c2d506da7532ff887243c3660b64ee7c58164c289185229812213",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E009",
+      "path": "README.md",
+      "sha256": "ffc00bb0a620fee27d425ef81b573434392a629bca57ddea56fbc3184aacbada",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E010",
+      "path": "README_DL.md",
+      "sha256": "2645c4ba78dedf993aeac1a874a2689efa4ef39ac77b6aab9b6b31c321cc6a9d",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E011",
+      "path": "docs/STREAMLIT_INTEGRATION_CONTRACT.md",
+      "sha256": "b2ba553061e7fbbe25acbe9ae1556ccd9ad84a9c27e3e67d788b96a746eff2ba",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E012",
+      "path": "docs/STREAMLIT_APPLICATION_GUIDE.md",
+      "sha256": "ec7ceb77281623c425a01738a98a83fe0a1c7c8103eec0a36b9654479a29524d",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E013",
+      "path": "docs/premium/browser-results.json",
+      "sha256": "5c62bd0b14d356ea4ef5ab033c6078f6eedca761217d2000bea90aab138836b2",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E014",
+      "path": "notebooks/01_eda.ipynb",
+      "sha256": "165d050931095b9d20bda812693dc42032de1e87ae1bd67d207e35127b565f35",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E015",
+      "path": "notebooks/02_preprocessing.ipynb",
+      "sha256": "ea209a17d054fb87f949e40eb2010f7eb3ae0cdf6712d58d19d85e04bcb16f5f",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E016",
+      "path": "notebooks/03_machine_learning.ipynb",
+      "sha256": "c68ac4d40c659d264362c7f23217332d243754a899515032d36438de2d3e8b65",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E017",
+      "path": "notebooks/04_deep_learning.ipynb",
+      "sha256": "b33a2fd88fa310b13e39aec4978ec788f8daf837c19cc4eafe792bb8dc852707",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E018",
+      "path": "app_src/analytics.py",
+      "sha256": "de24403ca2c600d4e006994b625792a16667644eb6e9f26416e1c85fdcc0f94a",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E019",
+      "path": "app_src/artifacts.py",
+      "sha256": "0a31c99af0d414f23f158cff11df756450c5f8e9742043d45c37608135491948",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E020",
+      "path": "app_src/config.py",
+      "sha256": "2ec6f21c8c784d2e7754b2a8ead44460205d8cc8cbedc63ac5e4ab5a73aa3d44",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E021",
+      "path": "app_src/inference.py",
+      "sha256": "c76b3c0251cf3b4ca84781380078f00480cb731b3e883c0c872a9f224c2be3ab",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E022",
+      "path": "app_src/ui_components.py",
+      "sha256": "2f9ae03b6e990d2f70027b3145a683667fe79c79506ba03379c7ab2e2c4caa77",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E023",
+      "path": "app_src/validation.py",
+      "sha256": "35f3e6bf4a90578b85767a432db8b1fc20117a6ad52cb67f9814a4b5f7403045",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E024",
+      "path": "app_src/views.py",
+      "sha256": "bdbc5759712219fe46e530b81f4e77d65e13dc4063cc846c489f0e55f6f2109f",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E025",
+      "path": "app_src/__init__.py",
+      "sha256": "7b808b8b5cc03113589ca9c551155e9140f69362d08006b24323924f38a6e5a9",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E026",
+      "path": "tests/test_application.py",
+      "sha256": "4d0acb6be41bb6b202b93e5bcf774acea1a7e6acbad39926008cbad19fbfc5c7",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E027",
+      "path": "tests/test_application_contract.py",
+      "sha256": "1372c63399100f8221a5843ac7af628107424b24a4b80ab56e8dbab62ccafb61",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E028",
+      "path": "tests/test_dashboard_analytics.py",
+      "sha256": "78d3d9798cb5e75ab8d8b67edcd593622e27c86e373e09d3467e46ffa221c083",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E029",
+      "path": "tests/test_deep_learning.py",
+      "sha256": "ebc17d2ad9b63702774fb6889b5e7483a9828ccf69590aaf161ac742b39bc553",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E030",
+      "path": "tests/test_inference.py",
+      "sha256": "6471dbea103c9ea45d37440d0b742f32b282d7cfea6148a3e0270f127e0cec22",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E031",
+      "path": "models/best_mlp_model.keras",
+      "sha256": "23f84acb1dc5e22642ce416faefe688578488a0f768ed3b013c858db8e38900c",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E032",
+      "path": "models/preprocessor.joblib",
+      "sha256": "58e3c95e2df682bfd4e59a3213da798cf8d1b70d17d1958baf5bcae6b9a99bce",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E033",
+      "path": "models/random_forest.joblib",
+      "sha256": "71e344434e2b348374db129e4fc12f04ec6e2fa85b98e153050e16df23687ab1",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    },
+    {
+      "id": "E034",
+      "path": "models/svm.joblib",
+      "sha256": "807dbaf49ccce9939e79f6143e8e5af5979535358d68f8fb3fb1e1b2cd83919d",
+      "technicalReview": "Codex, 2026-12-09",
+      "humanVerification": "pending authors review; not claimed complete"
+    }
+  ],
+  "externalSourceRecords": "bibliography_verification.json",
+  "authorshipConfirmation": {
+    "date": "2026-12-09",
+    "authors": [
+      "Saad Sahraoui",
+      "Hamid Belhous",
+      "Hassan Elhajjam"
+    ],
+    "supervisor": "Pr Lasri",
+    "source": "Explicit user confirmation in this report task"
+  },
+  "submissionReady": false
+}

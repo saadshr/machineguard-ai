@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-09",
+  "sourceCommit": "d109d7a",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "errors": [],
+  "failedRequests": [],
+  "shots": [
+    {
+      "file": "overview_4k.png",
+      "width": 3840,
+      "height": 2160,
+      "dpr": 2.0000000596046448,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "url": "http://127.0.0.1:8503/",
+      "scope": "Viewport réel ; la page peut défiler ; aucune modification des pixels",
+      "sha256": "0aad54857cb4e2953d567251a3ad2199882d6e996f710d9e027e1d340c0b78a2"
+    },
+    {
+      "file": "overview_statistics_4k.png",
+      "width": 3840,
+      "height": 2160,
+      "dpr": 2.0000000596046448,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "url": "http://127.0.0.1:8503/",
+      "scope": "Viewport réel ; la page peut défiler ; aucune modification des pixels",
+      "sha256": "fc4eb85b6bc37805c5303c677807860f6af7f29f80693170e74ef681ff8d22b1"
+    },
+    {
+      "file": "operating_envelope_4k.png",
+      "width": 3840,
+      "height": 2160,
+      "dpr": 2.0000000596046448,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "url": "http://127.0.0.1:8503/",
+      "scope": "Viewport réel ; la page peut défiler ; aucune modification des pixels",
+      "sha256": "332a493d2fc510f4a03121f5952fb4f1835d4b89ecba1afc8c5a3395d9c11125"
+    },
+    {
+      "file": "prediction_initial_4k.png",
+      "width": 3840,
+      "height": 2160,
+      "dpr": 2.0000000596046448,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "url": "http://127.0.0.1:8503/Predict_Machine_Failure",
+      "scope": "Viewport réel ; la page peut défiler ; aucune modification des pixels",
+      "sha256": "c3a4e1c74c397ba8a1f831bc1407abde931bbda4f61e0ccf3fc545ded68cfae0"
+    },
+    {
+      "file": "prediction_filled_4k.png",
+      "width": 3840,
+      "height": 2160,
+      "dpr": 2.0000000596046448,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "url": "http://127.0.0.1:8503/Predict_Machine_Failure",
+      "scope": "Viewport réel ; la page peut défiler ; aucune modification des pixels",
+      "sha256": "3cd22410772c5c986dad809933b3d0fbe68239ae07cae190d27f5ed4616acc17"
+    },
+    {
+      "file": "prediction_results_4k.png",
+      "width": 3840,
+      "height": 2160,
+      "dpr": 2.0000000596046448,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "url": "http://127.0.0.1:8503/Predict_Machine_Failure",
+      "scope": "Viewport réel ; la page peut défiler ; aucune modification des pixels",
+      "sha256": "dca0dfc0d1637d110ed37d0549f95ee53341102addf14fecf754d1a148d4a3d3"
+    },
+    {
+      "file": "performance_4k.png",
+      "width": 3840,
+      "height": 2160,
+      "dpr": 2.0000000596046448,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "url": "http://127.0.0.1:8503/Model_Performance",
+      "scope": "Viewport réel ; la page peut défiler ; aucune modification des pixels",
+      "sha256": "7d3c3ff3adccced7e4d13b51d6288c294ece3da1d9001af037aa8c84c3d1ec5e"
+    },
+    {
+      "file": "confusion_4k.png",
+      "width": 3840,
+      "height": 2160,
+      "dpr": 2.0000000596046448,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "url": "http://127.0.0.1:8503/Model_Performance",
+      "scope": "Viewport réel ; la page peut défiler ; aucune modification des pixels",
+      "sha256": "28f0efc37c58b1f366cf8f7c25479255fe2a9221b60dfe64bb12169f326e2b12"
+    },
+    {
+      "file": "roc_4k.png",
+      "width": 3840,
+      "height": 2160,
+      "dpr": 2.0000000596046448,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "url": "http://127.0.0.1:8503/Model_Performance",
+      "scope": "Viewport réel ; la page peut défiler ; aucune modification des pixels",
+      "sha256": "e9427d4255a125fdfa0d64c2919719f4049e1749ea8c1e17af8a14c0b1333cad"
+    },
+    {
+      "file": "pr_4k.png",
+      "width": 3840,
+      "height": 2160,
+      "dpr": 2.0000000596046448,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "url": "http://127.0.0.1:8503/Model_Performance",
+      "scope": "Viewport réel ; la page peut défiler ; aucune modification des pixels",
+      "sha256": "d591f04bff9d4affed1d530d92a274b33367c476519afc0670540009f3b3992c"
+    },
+    {
+      "file": "importance_4k.png",
+      "width": 3840,
+      "height": 2160,
+      "dpr": 2.0000000596046448,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "url": "http://127.0.0.1:8503/Model_Performance",
+      "scope": "Viewport réel ; la page peut défiler ; aucune modification des pixels",
+      "sha256": "508a43b43b2ba94bf0279617d259cdff749b7015f0eeea1821bc692141917e13"
+    },
+    {
+      "file": "about_4k.png",
+      "width": 3840,
+      "height": 2160,
+      "dpr": 2.0000000596046448,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "url": "http://127.0.0.1:8503/About_Project",
+      "scope": "Viewport réel ; la page peut défiler ; aucune modification des pixels",
+      "sha256": "28d5bf8ed9e1253182e6dc518377777e4a9275501ad10774e848379f25649c95"
+    },
+    {
+      "file": "about_provenance_4k.png",
+      "width": 3840,
+      "height": 2160,
+      "dpr": 2.0000000596046448,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "url": "http://127.0.0.1:8503/About_Project",
+      "scope": "Viewport réel ; la page peut défiler ; aucune modification des pixels",
+      "sha256": "c2e8b97ac71a110ec1d8c7366f26debdbb75dfac1a1262057a8b0811b0124c9d"
+    },
+    {
+      "file": "about_training_4k.png",
+      "width": 3840,
+      "height": 2160,
+      "dpr": 2.0000000596046448,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "url": "http://127.0.0.1:8503/About_Project",
+      "scope": "Viewport réel ; la page peut défiler ; aucune modification des pixels",
+      "sha256": "a97494c4cd53bdd851c5f16fb0dd9d7f9ba3f8fac264d52bce390b10e0e7f9d1"
+    }
+  ]
+}

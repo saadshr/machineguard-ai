@@ -1,0 +1,1817 @@
+{
+  "scope": "LaTeX prose paragraph mapping, numeric facts bound to statistics.json and generated tables; not a scientific certification",
+  "claims": [
+    {
+      "id": "C001",
+      "sourceFile": "chapters/00_introduction.tex",
+      "line": 2,
+      "textSha256": "ef2cf8f01880140efe14889fd16a3aeff490b8c279074d8c2aacca7db7afab0b",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "results/metadata.json",
+        "app_src/inference.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C002",
+      "sourceFile": "chapters/00_introduction.tex",
+      "line": 4,
+      "textSha256": "c8ed1bbbb8b5a9bb922b1354224a6128d98c812fc09e2f0d3320629d08282979",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "results/metadata.json",
+        "app_src/inference.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C003",
+      "sourceFile": "chapters/00_introduction.tex",
+      "line": 6,
+      "textSha256": "fd3637ab46f2eb04ecc1b3f5b15720944c7845d7cb2fb770df50535e1e85d562",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "results/metadata.json",
+        "app_src/inference.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C004",
+      "sourceFile": "chapters/00_introduction.tex",
+      "line": 8,
+      "textSha256": "463947555031ada15002f7af22126ac8c75ac8115a6439a2bef75c49f09bf362",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "results/metadata.json",
+        "app_src/inference.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C005",
+      "sourceFile": "chapters/00_introduction.tex",
+      "line": 11,
+      "textSha256": "80864adbccd3b110f000ba6c86311e4119174351f01b4cd7bee3403a7bd5169c",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "results/metadata.json",
+        "app_src/inference.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C006",
+      "sourceFile": "chapters/00_introduction.tex",
+      "line": 13,
+      "textSha256": "5f4a87416815a99e4ea79b1ee8dc69ff0df6a305a0793c0e7432a80ff6368037",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "results/metadata.json",
+        "app_src/inference.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C007",
+      "sourceFile": "chapters/00_introduction.tex",
+      "line": 15,
+      "textSha256": "1b2bc52e4a1660bad8d428bd2da0655002b8cea49970ee24e8e817ed80783fd8",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "results/metadata.json",
+        "app_src/inference.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C008",
+      "sourceFile": "chapters/01_industrial_context.tex",
+      "line": 3,
+      "textSha256": "89a2aecce2ff6c845730942753962e62fab70fa07f274f4d964ea28c1f883af7",
+      "evidencePaths": [
+        "app_src/config.py",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [
+        "carvalho"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C009",
+      "sourceFile": "chapters/01_industrial_context.tex",
+      "line": 6,
+      "textSha256": "509e7efbb1fd0d7237ea2ec0b0302d30220ae9fd36ca1f01d5bb4cfd3efad673",
+      "evidencePaths": [
+        "app_src/config.py",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C010",
+      "sourceFile": "chapters/01_industrial_context.tex",
+      "line": 8,
+      "textSha256": "f2ce2e10301566fb15a36c1445541d57073453e5b7e3f1026baae10d3937b965",
+      "evidencePaths": [
+        "app_src/config.py",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C011",
+      "sourceFile": "chapters/01_industrial_context.tex",
+      "line": 11,
+      "textSha256": "b0828b7fda70bf0fcf30a33ce6173e379e21a30623e9cb831067bbca1d44ae36",
+      "evidencePaths": [
+        "app_src/config.py",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C012",
+      "sourceFile": "chapters/01_industrial_context.tex",
+      "line": 13,
+      "textSha256": "cac980d949490259ee2ac6c18a4d298a1651e332e3dc567d86f3fc31d0f367f1",
+      "evidencePaths": [
+        "app_src/config.py",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C013",
+      "sourceFile": "chapters/01_industrial_context.tex",
+      "line": 20,
+      "textSha256": "74da1eddcd3c45331d81081d6d1d1ca8030a6b5e655f92138168ea401d25b1a2",
+      "evidencePaths": [
+        "app_src/config.py",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C014",
+      "sourceFile": "chapters/01_industrial_context.tex",
+      "line": 25,
+      "textSha256": "f40f8fb87a6e5c6d1d04eed779dc1c6bf62c51003cb90e30298ff2e6b0bfa918",
+      "evidencePaths": [
+        "app_src/config.py",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C015",
+      "sourceFile": "chapters/01_industrial_context.tex",
+      "line": 28,
+      "textSha256": "deac24c32971ea5f78dd0aeda75be7e39eeb36e16f236f0d340d679f6396f3fb",
+      "evidencePaths": [
+        "app_src/config.py",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C016",
+      "sourceFile": "chapters/01_industrial_context.tex",
+      "line": 30,
+      "textSha256": "8dae2d4853cd1a553ece6bf80429bff2b3431ce67ff89a771237d4585b0ed724",
+      "evidencePaths": [
+        "app_src/config.py",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [
+        "saito"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C017",
+      "sourceFile": "chapters/01_industrial_context.tex",
+      "line": 33,
+      "textSha256": "9dc78db83ac77799ed2f30bc6593eeb8f95a6f4060e1219208f42eda9d8e9d10",
+      "evidencePaths": [
+        "app_src/config.py",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C018",
+      "sourceFile": "chapters/01_industrial_context.tex",
+      "line": 36,
+      "textSha256": "063f7f699cdff390c0083e30c7bd289b6ff13f85fd5c3bd7fcd8af0a395736fc",
+      "evidencePaths": [
+        "app_src/config.py",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C019",
+      "sourceFile": "chapters/01_industrial_context.tex",
+      "line": 39,
+      "textSha256": "fd175de55717df0eac8f46c404de84337ff62bbf7c3a157a6055168e5d6fb3e0",
+      "evidencePaths": [
+        "app_src/config.py",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C020",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 3,
+      "textSha256": "deaa5d0a11a82fe7fabebad5cfd4a42b7b03e4b09406b5992937db9c2840cea2",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C021",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 6,
+      "textSha256": "4c8d84cbee0b970360327d5c3ceb8c591db5e9156da54b4bdbfe340561daae0d",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [
+        "uci"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C022",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 8,
+      "textSha256": "fd714369ba3668a73607f78a1d8c18178a65eb1a98a5ef77b20b2e37d5d3d180",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C023",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 10,
+      "textSha256": "d94470830c2ffce9df2f0cd4b0e56c984795b68a3ddcd5914cf1c90137521495",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C024",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 35,
+      "textSha256": "142eafbd8b3997aeb2392d5ef9c52d0f9ba4c598878d6242a1b8d61fefb220ac",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C025",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 38,
+      "textSha256": "1d11e3ac720b539e65f7a1894b2c364b81ee82656f9f88df9fa4ca75581f442f",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C026",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 40,
+      "textSha256": "75389c5c454a01cd241a3699648af514dbb18062bd93a7c0299e43e55fe8aff5",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C027",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 45,
+      "textSha256": "43291e7d0ad00af4b499922d09adf0cd79859778ab1d0a08143f82f1f8a96579",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C028",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 48,
+      "textSha256": "a7b6eb45a1bf01fc8cf97059863b929183c08e18ed08fbfeaac20d91e45d8ba0",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C029",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 50,
+      "textSha256": "f963b9ae74a28630931beb2e2be4d41df5fe62e9ea392ab145f75df353d5adbd",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C030",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 53,
+      "textSha256": "780c6b4dd3b40d486cbabdf1eecb1b8b527ee4d5f332d6be4c2c977125a511d1",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C031",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 56,
+      "textSha256": "3889bee584bc681070b140265965277887a9a06debdb1923d3a4ce21d66c799f",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C032",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 59,
+      "textSha256": "ae42f41d44953db2ad95244441fd15981a0f0e49feaf3b15648c927687b7af2b",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C033",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 62,
+      "textSha256": "8994a7c4de7600866c4416b8fef672a327adf97e7b2ac371921487fc4bb36e0c",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C034",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 65,
+      "textSha256": "91e8062ce2a93ca4dad433e68c6255693204559d00e3da595c1d471ff558b17f",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C035",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 68,
+      "textSha256": "f73a137a296f3c9af89427505c8144221de587211f7e512093d5cbd93b3ffe58",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C036",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 75,
+      "textSha256": "ca96b741a332ad124fec9775693bb192f22559013ef2f17e804bc18d4afb36c8",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C037",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 78,
+      "textSha256": "78f286624dd17864481e51e1a400f2c7c4ab4c8843a28b763cb7c67928067516",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C038",
+      "sourceFile": "chapters/02_dataset_eda.tex",
+      "line": 82,
+      "textSha256": "9fef1f15fbe9150a8f010a1fb263c66b4bcce0b33da88ecf87e14b5a758274f8",
+      "evidencePaths": [
+        "data/raw/ai4i2020.csv",
+        "notebooks/01_eda.ipynb",
+        "notebooks/02_preprocessing.ipynb"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C039",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 3,
+      "textSha256": "eb4d35ea7e4349bd42345f9d6d7ae2a8c67afedf37bf8d7bc01cf596909832a2",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C040",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 6,
+      "textSha256": "861c5ef24f9a8c799dcae84284a20216da5dd9efa71cc448ad39904878608d22",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C041",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 8,
+      "textSha256": "d096cec1cd2e9b139e0378e345a5cad51ea715dbf7b9a6732687b26f3cbf9052",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C042",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 11,
+      "textSha256": "add6bf094dfa0d18ab9842a3b009a0dcc2a1a18b5deaa1533b12dc3bdc1a1821",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C043",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 20,
+      "textSha256": "a003cc24fab23bb0a56e95a40f7b61400661b976b137e21664a1c22c166ca685",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [
+        "scaler"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C044",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 22,
+      "textSha256": "7ec5a9db570a3b936f25d4106e46bdd0bdef7194ca77d1203104b4d38012f10d",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C045",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 25,
+      "textSha256": "98828e7b17d3c04a3ecfe5e993f3214c8788a68d390a85a273c39cfe2131eaa1",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C046",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 27,
+      "textSha256": "2c20e9a70bfb76278dddf57108813bf726e6d81db46e4ab5181dbfcd1912ead4",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [
+        "columntransformer"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C047",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 30,
+      "textSha256": "6c6277c5ae04d7a9f52fd97de26d914a0a7f4752151c43343ec70bd531bb4d96",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C048",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 37,
+      "textSha256": "de1817b3a911b682d621df96f4540de406f08e079ec165b6406e258c6444e139",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C049",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 40,
+      "textSha256": "71af2db57738f149576716fc1d6d710b0b6369d70ab26be6ccc34091544f5738",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [
+        "breiman"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C050",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 44,
+      "textSha256": "18b362826fa53d7296fcb55952cea8b966927ee3df9be1cbfb5822b60aefd991",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C051",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 48,
+      "textSha256": "a9e5dc163212d072f20b46a650691553eedf3cffcafb1161375b973d9c14be59",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C052",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 51,
+      "textSha256": "dc1882aca65afbc19b9c55b383265c0c6342365457a1a5a783ea6146791db6b7",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [
+        "rfdocs"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C053",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 53,
+      "textSha256": "a75d997ddea7da3a9fcba9583e1f4a831964b5a7e9f93adbd1307b36334b8e6f",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C054",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 56,
+      "textSha256": "4b29a4cc1a08006283032897a1dc48d4a97c3ebf2022f572de875b875e28633d",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [
+        "cortes"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C055",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 61,
+      "textSha256": "b18554d3ed89888606fddb6c592bef82a45ff89b9193deeb1eabe527a682e9ee",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C056",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 65,
+      "textSha256": "ff4564826f8617f700fb511fa5b8cb74aa034bed7c64b58fb6cd85199871ff63",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C057",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 67,
+      "textSha256": "ba96e60270677e2d580950914ade3f299d2e49f82c55513a44d82ba7dc92928a",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [
+        "svcdocs"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C058",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 71,
+      "textSha256": "4df51872c8043a7baa1ac12f31b4db0682db2039a550f164a020fa1622961083",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C059",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 75,
+      "textSha256": "ba9ea1bedfb31d608fb2feb8bd9786aac667cdb30d901203ddd48f72ef170d4e",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C060",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 78,
+      "textSha256": "0629ae8e9c1325c67f844bcb2d42243c4ee025e730c8bccf368cfa1e1a894052",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C061",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 80,
+      "textSha256": "7075dba3cf202cfbe6f927b300b000da429c36720cb4ec4ac58a683a93a683d2",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C062",
+      "sourceFile": "chapters/03_preprocessing_ml.tex",
+      "line": 83,
+      "textSha256": "8cbad0dade8b5dfcef2bc0ce47f708e4f80f5b9b00dc30a114250782b75e71c0",
+      "evidencePaths": [
+        "notebooks/02_preprocessing.ipynb",
+        "notebooks/03_machine_learning.ipynb",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C063",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 3,
+      "textSha256": "2a724d376525662c38a6d7f37666995698f76be17900bc7d8e92bf9ada0a1632",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C064",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 6,
+      "textSha256": "2e3dfe03b8b10a67f8aa73c1619ca597f5474a387a2423e96ee95056901ea425",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C065",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 10,
+      "textSha256": "cffe9f4114fece60a72b415a1ef73ccd87b5b9a2d1e9c2e4c41c841c4bc029c1",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [
+        "goodfellowmlp"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C066",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 12,
+      "textSha256": "6106e2a0669ddd255a801e7715fcf758c4294bdf5477b4b4c371c4ddcf3c2e74",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C067",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 16,
+      "textSha256": "c04a31c0f92d84d39586b0d06a7a87c34eb44f5c03cc518ec5a6c9677b66a574",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C068",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 23,
+      "textSha256": "02700c7a18812be57748d223e7c9416e86164bb4d06f5f65dcbe061f35ec1601",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C069",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 30,
+      "textSha256": "946168f695cb0bb87f72fd3882e044537f262144b96ea4c813504ff9e82ffd3c",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C070",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 32,
+      "textSha256": "5f3189942ce4629f5494920e45e39e2de0ff031e18a1d67231ac606476a9f13e",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [
+        "adam"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C071",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 38,
+      "textSha256": "f2ab8c0695efade235effdb9acfa7eea5a3f99a2c17826f419fd4a605e7edffe",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C072",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 41,
+      "textSha256": "8694933dfcab7bd8c11b9843935ce5e4bf6771852a9ca09b9519ac973ebc0ff6",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [
+        "dropout"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C073",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 43,
+      "textSha256": "e7590a82a68aadef35ad4a9938265c01f24619cd7459186e738a522ba26d30a2",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [
+        "earlystopping"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C074",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 47,
+      "textSha256": "6697a740bec203460338a79f852f7bfce131d0377f96b908faa63057873d6056",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C075",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 51,
+      "textSha256": "243181128be66b2efae4badb29428152b594054d35aa3ece5becdd783485fe79",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C076",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 55,
+      "textSha256": "2a4131415e028962eef91e8a41439c16024e19209445ce7effbb38f02783669e",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C077",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 59,
+      "textSha256": "7ed7eea0bcdff90be3d0238dfbe9600fd3edc5d4a009558c5638d37cccb49fee",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C078",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 61,
+      "textSha256": "70cba9eeb0aea9ee8a6f56be1637ec45078494fe673cb75de714034d35fda558",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [
+        "determinism"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C079",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 64,
+      "textSha256": "e35fa834aeda3dec387dc13c6b49ab74abf1763c2f2f6294c0ea702c46b92488",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C080",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 69,
+      "textSha256": "e47ed85e2b58a78a7b52c04cf51aa063bf21d6322fc88918909373c0d2286adc",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C081",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 73,
+      "textSha256": "c5fd1deeca0285c0f25489da5471de5ae032568de1e2de9f9a6d9bd248639c97",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C082",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 76,
+      "textSha256": "a0ebe9766608f69e7aa0387c06c90f0932f93f256ccd42792350b21941c22021",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C083",
+      "sourceFile": "chapters/04_deep_learning.tex",
+      "line": 79,
+      "textSha256": "4600313cfdf9b0b4c51f3bc6a7e1ddb2eee9e5aca452bd04ed51e91ad2161699",
+      "evidencePaths": [
+        "notebooks/04_deep_learning.ipynb",
+        "results/metadata.json",
+        "models/best_mlp_model.keras"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C084",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 3,
+      "textSha256": "c666166d09a6203680633a43f0f87c7db9c1c36583df5b06ed14f1e33f756d6a",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C085",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 6,
+      "textSha256": "a9d822e3cf2fba4493e495e22ec09dade00655a9b7dd04f0eccf64dc51b1dd54",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C086",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 9,
+      "textSha256": "707ddd1bcd75b44d359bf62297567bc13af2622f505c85f530bd38dfe21d4946",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C087",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 12,
+      "textSha256": "8a84973b1c5ab6f8997842640a08f7aeaf6bc166bddf2c9900cb9a8ced5a3f19",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C088",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 19,
+      "textSha256": "1ea7e3a41da164dec4d3a296ea8cdb82b977bdf9c8a54593a9ae682e47eb9410",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C089",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 22,
+      "textSha256": "329f33d0efdf9db7c11d07d55611818926220d8498c36877fd7cbfb834ea302a",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [
+        "rocdocs"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C090",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 24,
+      "textSha256": "ec87f663fbc8fcdb46a7c898d32ff22e46b85b324538a19a4e73e60d23e4ac9b",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [
+        "saito"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C091",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 28,
+      "textSha256": "f35c2575bd9b729c064a84427def4ed43d6e0a0c5487a51d237cbe89e3950cb3",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [
+        "apdocs"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C092",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 34,
+      "textSha256": "f603e1c0ff60ca5dff7401977633f58a299243412fac8ba67bc5789bc54e32c0",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C093",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 40,
+      "textSha256": "3c165e7027936d2d7b13888a209c7b0c95c0285ee989b9b92d8dd42f65e67c5c",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C094",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 44,
+      "textSha256": "527c5ceba8d22765bb20abf76bd400f09fbd544d77aa588e4b91c08520ee6be1",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C095",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 46,
+      "textSha256": "b359afda7726b3203caeb03e9cf79fe694adfe85376b4abca0947f18b47fde54",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C096",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 48,
+      "textSha256": "dcb6b7e862558dcfba5348cb5e980362ffee5ec1701af43892996597e3579200",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C097",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 50,
+      "textSha256": "609de9d7cf9928e905df60e54fab0960842bdaf8a35f1b27397b9a7efc77153d",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C098",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 53,
+      "textSha256": "a9a8537607d05e8e732648b8aa8d6e8b9a654d3baf87d93b4410b9cb4afc575e",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C099",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 57,
+      "textSha256": "e40a217e8154c18fa720b22b239e9ecebfa7e6a9c5c891ddb8b6e49d9577a8ad",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C100",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 60,
+      "textSha256": "f5cf93ac46ff956f72b1e9b80dd1a0c1f75ceed1fb0b137591db0e2091f43716",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C101",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 63,
+      "textSha256": "97b41d85a93978cf07afdbb64b653bc47eba01ef43d17f5dd9b2d4ff3091f589",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C102",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 66,
+      "textSha256": "0a4aeaf2f0bac9ebe513b58afc7bd652d091c490eff2d403e79460f8c51baf00",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C103",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 68,
+      "textSha256": "4cbb709cf74d88874cb2ab9c7b197e3d919fa3e63c3bbb2c8775a8ee489e3216",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C104",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 71,
+      "textSha256": "e127b66d3bf29667193b560e7eff7106b3826de16e157d7d040e86fb8022ce5c",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C105",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 73,
+      "textSha256": "8d3bd19feb288767b793e4e7d3af2edab388651dd6012f6559e392e79d951945",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C106",
+      "sourceFile": "chapters/05_evaluation.tex",
+      "line": 76,
+      "textSha256": "1f1f59dfd6194af01b3713e9e4c19661c87c0e0fc7d2368907ab4209f1da2636",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json",
+        "results/FINAL_ML_DL_AUDIT_REPORT.md"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C107",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 3,
+      "textSha256": "65cacaa982e654ad1ec5724a4634adbd80b27510240fcb5bde8fb7eec439df49",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C108",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 6,
+      "textSha256": "97f49afadf37bcb02256aa08e3c2a613d0784dbde1dbcd690a0507f912e2586f",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C109",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 8,
+      "textSha256": "adf15ddd89db6c7c72dad80bce61fcb17961f375fc113e7dfdfc84a420b59e52",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C110",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 11,
+      "textSha256": "96e3b35b972ab790408abc325a497e0ba60b7d2aaa8f1da85faf75b466b9437f",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C111",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 13,
+      "textSha256": "596a6aded2e08930db29b526d457c73e0f92ff1d662a26db6e66325eb7098c6b",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [
+        "streamlit"
+      ],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C112",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 28,
+      "textSha256": "11d1abb657923f8654547ab25dac076652cb49d9faeefa5852f6889ac4183196",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C113",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 32,
+      "textSha256": "0abe4e9c860023ae407f8041d202b689edb9c52b1c8df6bd8e5445c3b19d4fb2",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C114",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 34,
+      "textSha256": "c176bf26462819895f95a4d2651ea11fb5b1b15b933c02d5f190e0d0a4229d89",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C115",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 36,
+      "textSha256": "96e4c5e2a5b67fcd65e726cd04b54667107d1523c94aafca4a4faedcad8fec56",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C116",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 39,
+      "textSha256": "ae2accb4d09e9cd655d4d7ce623e48a9e4516ec534fc6a13e59724a4ceb06db7",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C117",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 41,
+      "textSha256": "4f0b239cee0e8ac79f44eb61a5749cd9f0c0b8cabfc124b87b48b45540ec05aa",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C118",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 43,
+      "textSha256": "f914ced372b5776c9aad36df3d4b41af69437cee475d4cbb0311d660b96002db",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C119",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 46,
+      "textSha256": "566cbd62d87eb7e23ce5c3b519d32856d175595c5551e886038a55802c64377d",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C120",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 48,
+      "textSha256": "374f99c87c1464ffb36d54846c8ed6caf3b24f8d81ef4726f9c24d993187317a",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C121",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 51,
+      "textSha256": "cc5e53e999ae390a52e832e54cad3b750fd3fbaa94ffd0726c6fdddf2e0f2213",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C122",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 54,
+      "textSha256": "96baaea8765b801a1d7dba05f803d4875f79abe6989b8a8d3f6b2902e6270044",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C123",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 58,
+      "textSha256": "f36c5463f8eb3f17cc0467ea28ffd801707d0a6bac964f615024d1d8247d9004",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C124",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 61,
+      "textSha256": "5aa6f61c5378fbba92b383f549aad63352cbcb9bd8d64f33f107bd7f7af1167a",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C125",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 64,
+      "textSha256": "8050d7eb896ca94f4afa6e16041e79d8cdaa87de394b04442865476809156324",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C126",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 68,
+      "textSha256": "4e1255838c007da3145adb8120655d461cb9d8134d3205cd3b8718a75434d9db",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C127",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 70,
+      "textSha256": "c0048b58bce83bbc34e4ba12a9fb064cb2c83db0a08bd0e676285c9ac449a998",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C128",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 72,
+      "textSha256": "150133eaa4ddcd481c6f053947dfdfc96b31931cb124638f4efb55f33bfe7cd4",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C129",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 75,
+      "textSha256": "e2c4485e4f2ddd7b6854ae348586638ca1f29e63382127550633bd8d98d5745f",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C130",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 77,
+      "textSha256": "86d2a91102a1f857b58fec84d7edc171f2c0e014496695609e7a0719b8383010",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C131",
+      "sourceFile": "chapters/06_streamlit.tex",
+      "line": 80,
+      "textSha256": "8ad13141ac6fc120621fc4eb45df853d1a0ce89fe910bfa4a492f874cc86f930",
+      "evidencePaths": [
+        "app_src/views.py",
+        "app_src/artifacts.py",
+        "app_src/inference.py",
+        "tests/test_application.py"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C132",
+      "sourceFile": "chapters/07_conclusion.tex",
+      "line": 2,
+      "textSha256": "ce4a299bfabc3906c9a18c7a61da9f40229e4da2cbbf05d203b4c68e53ded0a7",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C133",
+      "sourceFile": "chapters/07_conclusion.tex",
+      "line": 4,
+      "textSha256": "935c41263a9dfed78dbb6b10f45b342aec18d8a0c06bc96bdec49c420c9cbf2b",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C134",
+      "sourceFile": "chapters/07_conclusion.tex",
+      "line": 6,
+      "textSha256": "2709ae22f408d9e66a922635a3077500e739fe4f4b028b8b266e6638568cb3a4",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C135",
+      "sourceFile": "chapters/07_conclusion.tex",
+      "line": 8,
+      "textSha256": "8543baa5fbab9277138abf89622266b5041423151093d70c9ad91f6f7baa7d29",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    },
+    {
+      "id": "C136",
+      "sourceFile": "chapters/07_conclusion.tex",
+      "line": 10,
+      "textSha256": "542bb9e58bedc9013ccdc3d13d45f7ecd8b07ca1244cd5dc72936600960af11e",
+      "evidencePaths": [
+        "results/ml_vs_dl_comparison.csv",
+        "results/metadata.json"
+      ],
+      "externalCitationKeys": [],
+      "review": "Machine-supported paragraph mapping; human validation pending"
+    }
+  ]
+}

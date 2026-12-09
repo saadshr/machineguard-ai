@@ -1,0 +1,37 @@
+{
+  "dataset": [
+    10000,
+    14
+  ],
+  "classes": {
+    "normal": 9661,
+    "failure": 339
+  },
+  "disagreements": 27,
+  "rawInputs": 6,
+  "transformedFeatures": 8,
+  "partitions": {
+    "train": [
+      7000,
+      237
+    ],
+    "val": [
+      1500,
+      51
+    ],
+    "test": [
+      1500,
+      51
+    ]
+  },
+  "tests": {
+    "count": 31,
+    "seconds": 46.547,
+    "result": "OK",
+    "newRun": "2026-12-09",
+    "note": "Includes existing temporary reproducibility probe; delivered models unchanged"
+  },
+  "evidence": "statistics.json + models, source_manifest.json, screenshots.json",
+  "retrainingOfDeliveredModels": false,
+  "humanScientificApproval": "pending"
+}

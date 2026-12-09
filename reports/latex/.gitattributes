@@ -1,0 +1,4 @@
+# Preserve the supplied institutional sources byte for byte, including CRLF.
+rapport.cls -text -whitespace
+template_reference/* -text -whitespace
+*.pdf binary

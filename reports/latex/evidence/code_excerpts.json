@@ -1,0 +1,14 @@
+{
+  "inference_excerpt.py": {
+    "source": "app_src\\inference.py",
+    "sha256": "c76b3c0251cf3b4ca84781380078f00480cb731b3e883c0c872a9f224c2be3ab",
+    "firstLine": 14,
+    "lastLine": 18
+  },
+  "threshold_excerpt.py": {
+    "source": "app_src\\inference.py",
+    "sha256": "c76b3c0251cf3b4ca84781380078f00480cb731b3e883c0c872a9f224c2be3ab",
+    "firstLine": 34,
+    "lastLine": 39
+  }
+}

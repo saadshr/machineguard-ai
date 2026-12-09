@@ -1,0 +1,277 @@
+{
+  "references": [
+    {
+      "key": "uci",
+      "recordUrls": [
+        "https://doi.org/10.24432/C5HS5C"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Official primary page/record opened",
+      "humanVerification": "pending authors review"
+    },
+    {
+      "key": "breiman",
+      "recordUrls": [
+        "https://doi.org/10.1023/A:1010933404324"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Official primary page/record opened",
+      "humanVerification": "pending authors review"
+    },
+    {
+      "key": "cortes",
+      "recordUrls": [
+        "https://doi.org/10.1007/BF00994018"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Official primary page/record opened",
+      "humanVerification": "pending authors review"
+    },
+    {
+      "key": "carvalho",
+      "recordUrls": [
+        "https://doi.org/10.1016/j.cie.2019.106024"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Institutional author abstract opened; publisher metadata visible in search, full publisher text fetch unavailable",
+      "humanVerification": "pending authors review"
+    },
+    {
+      "key": "saito",
+      "recordUrls": [
+        "https://doi.org/10.1371/journal.pone.0118432"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Official primary page/record opened",
+      "humanVerification": "pending authors review"
+    },
+    {
+      "key": "goodfellowmlp",
+      "recordUrls": [
+        "https://www.deeplearningbook.org/"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Official primary page/record opened",
+      "humanVerification": "pending authors review"
+    },
+    {
+      "key": "scaler",
+      "recordUrls": [
+        "https://scikit-learn.org/1.8/modules/generated/sklearn.preprocessing.StandardScaler.html"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Official primary page/record opened",
+      "humanVerification": "pending authors review"
+    },
+    {
+      "key": "columntransformer",
+      "recordUrls": [
+        "https://scikit-learn.org/1.8/modules/generated/sklearn.compose.ColumnTransformer.html"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Official primary page/record opened",
+      "humanVerification": "pending authors review"
+    },
+    {
+      "key": "rfdocs",
+      "recordUrls": [
+        "https://scikit-learn.org/1.8/modules/generated/sklearn.ensemble.RandomForestClassifier.html"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Official primary page/record opened",
+      "humanVerification": "pending authors review"
+    },
+    {
+      "key": "svcdocs",
+      "recordUrls": [
+        "https://scikit-learn.org/1.8/modules/generated/sklearn.svm.SVC.html"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Official primary page/record opened",
+      "humanVerification": "pending authors review"
+    },
+    {
+      "key": "apdocs",
+      "recordUrls": [
+        "https://scikit-learn.org/1.8/modules/generated/sklearn.metrics.average_precision_score.html"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Official primary page/record opened",
+      "humanVerification": "pending authors review"
+    },
+    {
+      "key": "rocdocs",
+      "recordUrls": [
+        "https://scikit-learn.org/1.8/modules/generated/sklearn.metrics.roc_auc_score.html"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Official primary page/record opened",
+      "humanVerification": "pending authors review"
+    },
+    {
+      "key": "adam",
+      "recordUrls": [
+        "https://keras.io/api/optimizers/adam/"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Official primary page/record opened",
+      "humanVerification": "pending authors review"
+    },
+    {
+      "key": "dropout",
+      "recordUrls": [
+        "https://keras.io/api/layers/regularization_layers/dropout/"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Official primary page/record opened",
+      "humanVerification": "pending authors review"
+    },
+    {
+      "key": "earlystopping",
+      "recordUrls": [
+        "https://keras.io/api/callbacks/early_stopping/"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Official primary page/record opened",
+      "humanVerification": "pending authors review"
+    },
+    {
+      "key": "determinism",
+      "recordUrls": [
+        "https://www.tensorflow.org/api_docs/python/tf/config/experimental/enable_op_determinism"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Official primary page/record opened",
+      "humanVerification": "pending authors review"
+    },
+    {
+      "key": "streamlit",
+      "recordUrls": [
+        "https://docs.streamlit.io/develop/concepts/multipage-apps/page-and-navigation"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Official primary page/record opened",
+      "humanVerification": "pending authors review"
+    },
+    {
+      "key": "skills",
+      "recordUrls": [
+        "https://doi.org/10.48550/arXiv.2609.00065"
+      ],
+      "technicalCheckDate": "2026-12-09",
+      "checkedBy": "Codex",
+      "checks": [
+        "Title and author/organization matched to public records",
+        "Year and DOI matched where supplied",
+        "Citation used for the stated proposition, no fabricated publication data"
+      ],
+      "accessScope": "Official primary page/record opened",
+      "humanVerification": "pending authors review"
+    }
+  ],
+  "count": 18,
+  "purpose": "Technical bibliography verification; not an accountable human sign-off",
+  "notCited": "Unopened or inaccessible references without sufficient supporting primary records were omitted"
+}

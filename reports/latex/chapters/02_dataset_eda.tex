@@ -1,0 +1,82 @@
+\chapter{Jeu AI4I 2020 et analyse exploratoire}
+\section{Introduction}
+La qualité d'un résultat dépend d'abord de la définition des données qui le produisent. Ce chapitre décrit le fichier réellement livré, distingue ses identifiants, ses prédicteurs et ses labels, puis analyse les distributions sans modifier les observations. Les statistiques du rapport sont recalculées à partir du CSV original ; les données d'entraînement et les modèles restent inchangés.
+
+\section{Origine et portée du jeu}
+AI4I 2020 est un jeu synthétique mis à disposition dans le dépôt UCI. Sa fiche donne une tâche de maintenance, un effectif de 10\,000 observations et six variables prédictives ; elle renvoie à un travail introductif de S. Matzka. Le DOI du jeu est \texttt{10.24432/C5HS5C} et sa licence est CC BY 4.0\cite{uci}. Cette licence de données ne définit pas, à elle seule, la licence de tout le code MachineGuard AI.
+
+Un jeu synthétique facilite l'accès à un problème reproductible lorsqu'un historique industriel partageable manque. Sa contrepartie est que les relations observées reflètent un mécanisme de génération. Même une bonne séparation des classes peut donc caractériser ce mécanisme davantage qu'une diversité de machines réelles. Le rapport n'assimile pas les observations à des mesures collectées dans une entreprise.
+
+Le fichier local contient 14 colonnes, et non 14 prédicteurs. La figure~\ref{fig:schema} répartit ces colonnes. La fiche UCI affiche l'identifiant sous le nom \texttt{UID} ; l'en-tête effectif du CSV est \texttt{UDI}. Les scripts et les contrôles utilisent ce dernier nom. Cette distinction évite une erreur de lecture lors d'une reproduction.
+\reportfigure{dataset/schema.pdf}{Structure effective du CSV : deux identifiants, six prédicteurs, une cible et cinq indicateurs de modes. Source : en-tête du fichier original.}{schema}
+
+\section{Dictionnaire des variables}
+\begin{longtable}{p{.36\textwidth}p{.54\textwidth}}
+\caption{Les 14 colonnes du CSV et leur rôle dans le projet. Source : CSV et contrat de caractéristiques.}\label{tab:dictionary}\\
+\toprule Champ exact & Définition et utilisation \\\midrule\endfirsthead
+\toprule Champ exact & Définition et utilisation \\\midrule\endhead
+\texttt{UDI} & Identifiant unique de ligne ; contrôle des partitions, exclu de l'apprentissage.\\
+\texttt{Product ID} & Identifiant de produit ; exclu des entrées.\\
+\texttt{Type} & Variante de qualité L, M ou H ; variable catégorielle admise.\\
+\texttt{Air temperature [K]} & Température de l'air en kelvin ; entrée numérique.\\
+\texttt{Process temperature [K]} & Température du procédé en kelvin ; entrée numérique.\\
+\texttt{Rotational speed [rpm]} & Vitesse de rotation en tours par minute ; entrée numérique.\\
+\texttt{Torque [Nm]} & Couple en newton-mètre ; entrée numérique.\\
+\texttt{Tool wear [min]} & Indicateur d'usure en minutes ; entrée numérique.\\
+\texttt{Machine failure} & Cible binaire : zéro normal, un panne courante.\\
+\texttt{TWF} & Mode relatif à l'usure de l'outil ; label auxiliaire exclu.\\
+\texttt{HDF} & Mode relatif à la dissipation thermique ; exclu.\\
+\texttt{PWF} & Mode relatif à la puissance ; exclu.\\
+\texttt{OSF} & Mode relatif à la surcharge ; exclu.\\
+\texttt{RNF} & Mode de panne aléatoire ; exclu.\\
+\bottomrule
+\end{longtable}
+
+Les modes sont des informations sur les défaillances, non des mesures supposées disponibles avant la décision. Les inclure dans $X$ révélerait directement une partie de la cible et créerait une fuite d'information. Les identifiants pourraient, quant à eux, encoder une séquence ou une convention du générateur. Leur exclusion empêche le modèle de s'appuyer sur un numéro arbitraire pour apprendre un raccourci.
+
+\section{Les six entrées et leur sens physique}
+Le type L/M/H représente une catégorie de qualité de produit, pas un identifiant de machine ni une échelle numérique équidistante. Il est donc encodé par indicatrices. La température de l'air décrit le contexte thermique, tandis que celle du procédé concerne le fonctionnement. Leur différence peut aider à lire un régime, mais aucun nouveau prédicteur de différence n'est ajouté au contrat livré.
+
+La vitesse de rotation renseigne le régime mécanique. Le couple mesure l'effort de torsion et possède une unité distincte. L'usure en minutes constitue ici une variable descriptive du générateur ; elle ne fournit pas une durée restante avant intervention. Ces interprétations physiques ne démontrent pas une causalité des associations observées. Aucune règle de remplacement d'outil n'est déduite d'un intervalle du dataset.
+
+\begin{table}[htbp]\centering
+\caption{Plages et statistiques descriptives des cinq mesures. Écart-type d'échantillon, $n=10\,000$. Source : recalcul sur le CSV.}\label{tab:descriptive}
+\small\input{generated/descriptive}\end{table}
+Le tableau~\ref{tab:descriptive} montre notamment une plage de 1\,168 à 2\,886 tr/min et de 0 à 253 minutes d'usure. Ces bornes servent de repères de saisie dans l'interface. Elles ne constituent pas des limites de sécurité. Une observation hors plage mais finie et physiquement admissible déclenche un avertissement d'extrapolation, pas une suppression automatique.
+
+\section{Qualité, doublons et cohérence des labels}
+Les contrôles indépendants retrouvent zéro cellule manquante, zéro ligne complète dupliquée et des identifiants uniques. Les mesures numériques sont finies ; les températures, vitesses et couples sont positifs, l'usure est non négative. Aucune imputation, suppression de valeurs extrêmes, génération SMOTE ou correction manuelle de label n'est appliquée.
+
+La comparaison entre la cible et le maximum des cinq indicateurs de modes révèle 27 désaccords : neuf observations ont une cible panne sans mode positif, et dix-huit ont au moins un mode positif alors que la cible vaut zéro. Le notebook 02 affiche les identifiants concernés. Ces cas sont conservés. Le label \texttt{Machine failure} continue de définir la tâche et les modes ne servent pas à réétiqueter les données. Cette décision protège la comparabilité avec les artefacts livrés tout en rendant l'incohérence visible.
+
+\section{Prévalence et difficulté de la classe rare}
+La figure~\ref{fig:classes} présente 9\,661 observations normales et 339 pannes, soit 3,39\,\%. Sur l'ensemble du jeu, prédire toujours la classe normale donne 96,61\,\% d'exactitude et un rappel de panne nul. Sur le test partagé, la même référence atteint 1\,449/1\,500, soit 96,6\,\%. Les dénominateurs sont proches mais différents ; ils ne doivent pas être intervertis.
+\reportfigure{dataset/classes.pdf}{Distribution réelle de la cible sur le CSV complet. Les effectifs et proportions sont affichés ; l'origine de l'axe est zéro. Source : CSV AI4I livré.}{classes}
+
+Cette référence explique pourquoi les trois modèles peuvent avoir une exactitude inférieure à celle du prédicteur toujours normal tout en détectant des pannes. Ils acceptent davantage de fausses alertes pour réduire les faux négatifs. Le choix d'un compromis exige une lecture conjointe des erreurs ; le chapitre d'évaluation le quantifie sans inventer de coûts économiques.
+
+\section{Distributions, valeurs atypiques et relations}
+La figure~\ref{fig:histograms} utilise trente classes de largeur égale par mesure. Les bornes sont enregistrées dans le fichier de statistiques du rapport. L'usure couvre une plage large ; les températures sont plus concentrées relativement à leur niveau moyen. Les unités diffèrent : la forme d'un histogramme ne doit pas être comparée directement à la hauteur d'un autre pour conclure à l'importance d'une variable.
+\reportfigure{eda/distributions.pdf}{Histogrammes des cinq mesures, sans filtrage. Source : 10\,000 observations ; trente classes par variable, bornes conservées.}{histograms}
+
+Les boîtes de la figure~\ref{fig:boxplots} comparent les classes. Le trait central est la médiane, la boîte couvre les quartiles et les moustaches suivent la règle de 1,5 IQR. Les points au-delà ne sont pas déclarés erronés : une valeur rare peut précisément caractériser un état intéressant. Le chevauchement des distributions empêche de présenter une seule mesure comme un séparateur parfait.
+\reportfigure{eda/boxplots.pdf}{Distributions conditionnelles aux labels. Les effectifs sont très déséquilibrés ; les boîtes décrivent la dispersion et non une incertitude sur une moyenne. Source : CSV complet.}{boxplots}
+
+La corrélation de Pearson air/procédé vaut environ 0,876 et celle vitesse/couple environ $-0,875$. La figure~\ref{fig:correlations} exclut les identifiants, la cible et les modes. Elle décrit des associations linéaires, sans constituer un classement de pertinence prédictive. La standardisation ne supprime pas ces dépendances.
+\reportfigure{eda/correlations.pdf}{Corrélations des seuls prédicteurs numériques ; échelle symétrique de $-1$ à $1$. Source : CSV original.}{correlations}
+
+La figure~\ref{fig:relations} montre toutes les observations dans deux projections utiles : couple/vitesse et températures. Les pannes sont distinguées par une croix en plus de la couleur. Aucune régression ni lissage n'est ajouté. Les regroupements visibles restent des propriétés du jeu et ne prouvent pas qu'un changement isolé de couple ou de température causerait une panne.
+\reportfigure{eda/relations.pdf}{Relations bivariées, toutes les lignes conservées. Points normaux translucides et pannes en croix ; le nuage est rasterisé à 300 dpi dans un cadre vectoriel. Source : CSV.}{relations}
+
+\section{Types de produit et modes de panne}
+\begin{table}[htbp]\centering
+\caption{Effectifs et prévalence par type, recalculés sur le CSV.}\label{tab:types}
+\input{generated/types}\end{table}
+Le tableau~\ref{tab:types} et la figure~\ref{fig:types} distinguent effectif et fréquence de panne. L est plus fréquent et possède ici une prévalence supérieure. Il ne s'agit pas d'un effet causal mesuré du niveau de qualité. Les proportions observées sont 60\,\%, 29,97\,\% et 10,03\,\% ; ce sont les comptes du fichier, sans imposer les proportions textuelles d'un générateur théorique.
+\reportfigure{eda/types.pdf}{Effectifs et taux de panne par catégorie L/M/H. Source : agrégation du CSV, dénominateurs dans le tableau associé.}{types}
+
+Les indicateurs de modes de la figure~\ref{fig:modes} ne sont pas mutuellement exclusifs. Leur somme ne représente donc pas le nombre de lignes en panne. Ils aident à comprendre l'organisation du jeu et à contrôler les labels, tout en restant exclus du modèle.
+\reportfigure{eda/modes.pdf}{Nombre d'indicateurs positifs par mode ; les cooccurrences et les désaccords cible/modes sont conservés. Source : cinq colonnes de labels du CSV.}{modes}
+
+\section{Conclusion}
+L'analyse confirme un jeu complet, fortement déséquilibré et structuré par des associations synthétiques. Elle ne justifie aucune suppression opportuniste de ligne. L'EDA porte sur l'ensemble du jeu à des fins descriptives ; cette exposition globale, ainsi que la consultation historique du test, empêche de qualifier l'étude de confirmatoire entièrement aveugle. Le chapitre suivant précise les barrières techniques qui limitent les fuites lors de l'ajustement des modèles.

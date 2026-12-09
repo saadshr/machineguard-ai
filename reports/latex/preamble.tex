@@ -1,0 +1,36 @@
+% Adaptations separated from the immutable institutional class.
+\providecommand{\listoflistingscaption}{Liste des codes}
+\usepackage{polyglossia}
+\setdefaultlanguage{french}
+\setotherlanguage{english}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=MatchLowercase]
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{setspace}
+\onehalfspacing
+\renewcommand{\cftchappresnum}{Chapitre }
+\setlength{\cftchapnumwidth}{6.2em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{.25em}
+\definecolor{mgblue}{HTML}{176B87}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,
+ keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{gray},
+ captionpos=b,tabsize=4,aboveskip=1em,belowskip=1em}
+\hypersetup{pdftitle={MachineGuard AI — Rapport d'ingénierie},
+ pdfauthor={Saad Sahraoui; Hamid Belhous; Hassan Elhajjam},
+ pdfsubject={Classification de pannes sur AI4I 2020 et démonstrateur Streamlit},
+ pdfkeywords={maintenance, Random Forest, SVM, MLP, Streamlit, ENSAM Rabat},
+ bookmarksnumbered=true}
+\newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source : #1.}}}
+\newcommand{\reportfigure}[4][.98]{%
+ \begin{figure}[htbp]\centering
+ \includegraphics[width=#1\linewidth, height=.70\textheight,keepaspectratio]{figures/#2}
+ \caption{#3}\label{fig:#4}\end{figure}}
+\newcommand{\codepath}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\unnumchapter}[1]{\chapter*{#1}\markboth{#1}{}\addcontentsline{toc}{chapter}{#1}}

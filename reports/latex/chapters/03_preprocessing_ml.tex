@@ -1,0 +1,83 @@
+\chapter[Prétraitement et modèles de Machine Learning]{Prétraitement et modèles\\de Machine Learning}
+\section{Introduction}
+La contribution de Saad Sahraoui établit le contrat de données partagé. Son objectif n'est pas seulement d'entraîner deux modèles : il faut garantir qu'un exemple possède le même sens dans les notebooks, les fichiers sauvegardés et l'application. Le notebook 02 fixe les partitions et le prétraitement ; le notebook 03 compare les candidats Random Forest et SVM.
+
+\section{Sélection des variables et séparation des rôles}
+La matrice brute $X$ contient exactement Type et les cinq mesures numériques ; $y$ reprend \texttt{Machine failure}. Les identifiants et les indicateurs de modes sont exclus avant l'apprentissage. Les contrôles vérifient explicitement l'absence d'intersection entre les colonnes autorisées et interdites. Aucune information de panne n'est réintroduite par un encodage ou une statistique de groupe.
+
+Le partage est réalisé en deux étapes stratifiées avec la graine 42 : 70\,\% pour le train, puis une séparation égale des 30\,\% restants. La stratification conserve approximativement la prévalence dans chaque ensemble. La figure~\ref{fig:split} précise les effectifs et les responsabilités. Les listes d'UDI ordonnées sont stockées dans les metadata et permettent de vérifier à la fois l'appartenance des lignes et leur ordre dans les arrays.
+\reportfigure{preprocessing/split.pdf}{Partitions communes et rôles distincts. Source : NPZ livré et metadata ; aucun nouveau découpage n'est créé pour ce rapport.}{split}
+
+Les 7\,000 lignes de train contiennent 237 pannes et 6\,763 normaux. Validation et test contiennent chacun 51 pannes et 1\,449 normaux. Les trois ensembles sont disjoints et leur union couvre le fichier. Le train sert à ajuster les transformations, les paramètres et les poids de classes. La validation sert aux choix de configuration et de seuil. Le test sert à comparer les modèles figés. Comme ce dernier a été consulté historiquement, son rôle demeure descriptif et comparatif, sans statut de validation externe inédite.
+
+\section{Standardisation ajustée uniquement sur le train}
+Pour une mesure numérique $x_j$, la transformation est
+\begin{equation}
+z_j=\frac{x_j-\mu_{j,\mathrm{train}}}{\sigma_{j,\mathrm{train}}},\qquad
+\sigma^2_{j,\mathrm{train}}=\frac{1}{n_{\mathrm{train}}}\sum_i(x_{ij}-\mu_{j,\mathrm{train}})^2.
+\label{eq:scaler}
+\end{equation}
+Le dénominateur de la variance correspond à la convention de \texttt{StandardScaler}, sans correction d'échantillon\cite{scaler}. Il diffère donc de l'écart-type descriptif du tableau~\ref{tab:descriptive}. Les paramètres sont estimés une seule fois sur le train, puis appliqués à validation, test et nouvelles saisies. Une estimation sur le fichier complet incorporerait des informations sur les ensembles réservés.
+
+Le contrôle du rapport compare \texttt{mean\_}, \texttt{var\_} et \texttt{n\_samples\_seen\_} au train identifié dans les metadata. Le nombre vu est bien 7\,000. Les matrices sauvegardées sont ensuite comparées aux transformations du préprocesseur rechargé. Ce contrôle ne réajuste rien et vérifie une propriété plus forte que la seule présence d'un fichier.
+
+\section{Encodage catégoriel et espace partagé}
+Le \texttt{OneHotEncoder} définit explicitement l'ordre L, M, H. Une observation de type M devient $(0,1,0)$ dans ce sous-espace, et non la valeur ordinale deux. Le paramètre \texttt{handle\_unknown} est réglé sur \texttt{'ignore'} dans l'artefact ; l'application impose néanmoins une catégorie connue et rejette une autre valeur au niveau de son contrat de saisie.
+
+Le \texttt{ColumnTransformer} assemble les deux groupes de variables\cite{columntransformer}. La figure~\ref{fig:preprocessing} expose le passage de six entrées à huit sorties : cinq numériques standardisées et trois indicatrices. Ces sorties sont denses, finies et converties en \texttt{float32}. Leur ordre exact figure dans l'annexe. Les labels sont sauvegardés en entiers et ne font pas partie de cette transformation.
+\reportfigure{preprocessing/pipeline.pdf}{Contrat six-vers-huit partagé par les trois familles de modèles. Source : préprocesseur sauvegardé et notebook 02.}{preprocessing}
+
+La centralisation du prétraitement évite une divergence entre équipes. Le réseau charge les arrays déjà transformés ; il ne leur applique pas un second scaler. L'application reçoit les six valeurs brutes, applique \texttt{transform} une seule fois, puis transmet le même array aux modèles. Les formats de stockage sont \texttt{joblib} pour le transformer et \texttt{npz} pour les six arrays train/validation/test.
+
+\section{Pondération du déséquilibre}
+La pondération équilibrée dépend uniquement des labels de train. Pour la classe $c$,
+\begin{equation}
+w_c=\frac{n_{\mathrm{train}}}{2n_{c,\mathrm{train}}}.
+\end{equation}
+Avec les effectifs livrés, les poids sont environ 0,517522 pour la classe normale et 14,767932 pour la panne. Cela augmente l'influence relative de la classe rare pendant l'ajustement sans créer de nouvelles lignes. Les distributions de validation et test restent intactes. Un poids de classe ne garantit ni la calibration d'une probabilité ni un niveau de rappel futur.
+
+\section{Forêt aléatoire : fondements et configuration réelle}
+Une forêt aléatoire combine des arbres construits à partir d'aléas d'échantillonnage et de choix de variables\cite{breiman}. Dans un arbre de classification, les séparations successives découpent l'espace des caractéristiques. L'impureté de Gini d'un nœud à proportions $p_0,p_1$ s'écrit
+\begin{equation}
+G=1-p_0^2-p_1^2.
+\end{equation}
+Une séparation cherche à diminuer l'impureté pondérée des descendants. Dans la forêt, la diversité entre arbres réduit leur dépendance par rapport à un arbre unique. Le score positif est une moyenne des estimations des arbres :
+\begin{equation}
+s_{\mathrm{RF}}(x)=\frac{1}{B}\sum_{b=1}^{B}p_b(y=1\mid x).
+\end{equation}
+Il ne s'agit pas, dans le code d'inférence, d'un vote fusionnant RF, SVM et MLP. La figure~\ref{fig:forest} décrit uniquement l'agrégation interne à la forêt.
+\reportfigure{machine_learning/forest.pdf}{Principe du modèle RF réellement livré : 200 arbres et moyenne des probabilités positives. Source : paramètres de l'artefact.}{forest}
+
+La configuration retenue possède 200 arbres, une profondeur non limitée, une taille minimale de feuille de un, \texttt{class\_weight='balanced'}, \texttt{random\_state=42} et \texttt{n\_jobs=1}. Le critère est Gini, le bootstrap est actif et \texttt{max\_features='sqrt'} selon les paramètres de l'artefact\cite{rfdocs}. La forêt peut représenter des interactions non linéaires et n'exige pas une séparation linéaire des classes. En contrepartie, les petites feuilles et la grande profondeur peuvent apprendre des particularités du train ; la validation reste nécessaire.
+
+La standardisation n'est pas une condition géométrique indispensable aux arbres. Elle est conservée pour le contrat commun avec SVM et MLP. Le partage des caractéristiques facilite la comparaison et empêche qu'un modèle bénéficie d'une information supplémentaire non déclarée.
+
+\section{SVM à noyau RBF}
+Le principe des machines à vecteurs de support est de construire une surface de séparation avec contrôle de la marge et des erreurs\cite{cortes}. Dans une formulation à marge souple, pour des labels $\widetilde y_i\in\{-1,1\}$,
+\begin{align}
+\min_{w,b,\xi}\quad &\frac{1}{2}\lVert w\rVert^2+C\sum_i w_{y_i}\xi_i,\\
+\text{sous contraintes}\quad &\widetilde y_i\bigl(w^\top\phi(x_i)+b\bigr)\geq1-\xi_i,\quad \xi_i\geq0.
+\end{align}
+Les variables $\xi_i$ autorisent des violations de marge. $C$ règle la pénalisation et $\phi$ représente une transformation implicite. Le noyau RBF effectivement utilisé est
+\begin{equation}
+K(x,x')=\exp\bigl(-\gamma\lVert x-x'\rVert^2\bigr).
+\end{equation}
+Les distances expliquent la nécessité de traiter les échelles numériques. Une unité en tours/minute ne doit pas dominer arbitrairement une unité en kelvin dans la distance.
+
+Le modèle retenu est un \texttt{SVC} avec $C=10$, un noyau RBF et \texttt{gamma} réglé sur \texttt{'scale'}. La pondération est \texttt{balanced}, l'estimation probabiliste est activée et la graine est 42. Le réglage de gamma dépend de la dimension et de la variance de l'entrée. Le score utilisé par l'application est \texttt{predict\_proba[:,1]}, issu de l'estimation probabiliste interne activée à l'entraînement\cite{svcdocs}. Il ne faut pas lui substituer \texttt{decision\_function} : l'échelle changerait et le seuil livré ne correspondrait plus au score.
+\reportfigure{machine_learning/svm.pdf}{Chaîne conceptuelle du SVM : noyau RBF, score probabiliste interne et seuil de validation. Aucune frontière fictive ajustée sur les données n'est dessinée.}{svm}
+
+\section{Recherche limitée et sélection sur validation}
+Le tableau~\ref{tab:candidates} reprend les six essais, et non une recherche exhaustive. RF explore trois réglages de profondeur/feuille à 200 arbres ; SVM explore trois valeurs de $C$. L'AP de validation est le critère principal. Les égalités ML sont départagées par rappel à 0,5, F1 à 0,5, nombre de faux négatifs plus faible, puis ordre du candidat.
+\begin{table}[htbp]\centering\small
+\caption{Candidats ML et AP de validation. Source : metadata historiques ; aucun essai rejoué pour ce rapport.}\label{tab:candidates}
+\input{generated/candidates}\end{table}
+Le SVM retenu atteint une AP de validation de 0,679824 contre 0,672926 pour la forêt retenue. Le champ \texttt{best\_baseline} vaut donc \texttt{svm}. Ce choix ne doit pas être réécrit à partir du classement ultérieur du test. L'écart observé ne suffit pas non plus à démontrer une différence statistique entre familles.
+
+\section{Seuils, gel et sauvegarde}
+Après le choix du candidat, le seuil maximise le F1 de validation sous rappel au moins égal à 0,80. Cette contrainte est illustrative, pas un engagement industriel. À égalité, le code préfère le rappel, la précision, puis le seuil le plus élevé. Un repli sur le F1 sans contrainte est prévu, mais les metadata indiquent qu'aucun repli n'a été nécessaire.
+
+La forêt utilise $t=0,125$ et le SVM $t=0,119896445084597$. Le rappel de validation correspondant vaut respectivement 0,803922 et 0,823529. Aucune étape de fit ne suit la sélection des seuils, aucun refit n'utilise validation et aucun seuil n'est choisi sur test. Les deux modèles sont sérialisés avec leurs paramètres, et les résultats conservent le lien entre le candidat, le score et le seuil. Les limites du test historique restent toutefois inchangées.
+
+\section{Conclusion}
+Cette contribution fixe les partitions, le prétraitement et les baselines sauvegardées. Les contrats et empreintes complètent la graine pour assurer la traçabilité. Le réseau utilise les mêmes huit caractéristiques sans régénérer les données.

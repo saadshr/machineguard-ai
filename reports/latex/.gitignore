@@ -1,0 +1,19 @@
+# Build products stay local. The reviewed final PDF is an intentional deliverable.
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+*.nav
+*.snm
+_minted*/
+build/
+output/*
+!output/MachineGuard_AI_Rapport_Final.pdf

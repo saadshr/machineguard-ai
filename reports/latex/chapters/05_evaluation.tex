@@ -1,0 +1,76 @@
+\chapter[Évaluation commune et analyse des résultats]{Évaluation commune\\et analyse des résultats}
+\section{Introduction}
+Les trois familles ne sont comparables que si elles consomment les mêmes lignes, les mêmes caractéristiques et la même cible. Ce chapitre distingue les mesures de classement, calculées sur les scores continus, des mesures de décision, calculées après application du seuil. Les valeurs présentées sont celles du CSV final, réconciliées avec une inférence en lecture seule des modèles sauvegardés.
+
+\section{Protocole et populations}
+Le test historique comporte 1\,500 lignes, dont 51 pannes. La figure~\ref{fig:evaluationworkflow} précise l'ordre des calculs. Les configurations et seuils sont figés avant la comparaison finale du protocole corrigé. Le rapport ne recrée ni partition ni recherche de seuil pour améliorer un résultat. La forêt et le SVM utilisent la probabilité positive ; le MLP utilise sa sortie sigmoid.
+\reportfigure{evaluation/workflow.pdf}{Évaluation commune : scores continus pour ROC/AP, décisions à seuil propre pour les confusions. Source : notebook 04 et réconciliation du rapport.}{evaluationworkflow}
+
+Il convient de distinguer ce protocole corrigé de l'historique du développement. Le test était déjà visible dans les travaux ML et dans la première contribution DL. Une nouvelle correction du code ne rend pas ces observations inédites. Les chiffres décrivent donc une comparaison historique sur un benchmark synthétique partagé, sans preuve confirmatoire externe.
+
+\section{Matrice de confusion et métriques de décision}
+Pour la classe positive panne, VP désigne les pannes détectées, FN les pannes manquées, FP les normaux signalés en panne et VN les normaux correctement classés. Avec $N=\mathrm{VP}+\mathrm{VN}+\mathrm{FP}+\mathrm{FN}$,
+\begin{align}
+\mathrm{Exactitude}&=\frac{\mathrm{VP}+\mathrm{VN}}{N},\\
+\mathrm{Précision}&=\frac{\mathrm{VP}}{\mathrm{VP}+\mathrm{FP}},\\
+\mathrm{Rappel}&=\frac{\mathrm{VP}}{\mathrm{VP}+\mathrm{FN}},\\
+F_1&=\frac{2\,\mathrm{Précision}\,\mathrm{Rappel}}{\mathrm{Précision}+\mathrm{Rappel}}.
+\end{align}
+La précision répond à « quelle part des alertes correspond à une panne ? », et le rappel à « quelle part des pannes est détectée ? ». Le F1 combine ces deux ratios sans exprimer un coût industriel. En cas de dénominateur nul, les appels de calcul du projet fixent explicitement la valeur de repli à zéro. Aucun modèle du tableau final ne présente ce cas.
+
+\section{Mesures de classement}
+La courbe ROC décrit le rappel en fonction du taux de faux positifs $\mathrm{FP}/(\mathrm{FP}+\mathrm{VN})$ lorsque le seuil varie. La ROC-AUC résume la séparation des scores et ne doit pas être calculée à partir des seules classes prédites\cite{rocdocs}. La diagonale représente un classement sans information. Une AUC élevée ne garantit pas qu'un seuil particulier produit peu de fausses alertes.
+
+La courbe précision-rappel conserve le point de vue de la classe rare\cite{saito}. La référence horizontale du test est sa prévalence, $51/1500=0,034$. L'Average Precision utilisée dans le projet est
+\begin{equation}
+\mathrm{AP}=\sum_k (R_k-R_{k-1})P_k,
+\end{equation}
+où les incréments positifs de rappel pondèrent les précisions correspondantes\cite{apdocs}. Dans le CSV, la colonne \texttt{pr\_auc} désigne cette AP. Elle ne désigne pas une intégrale trapézoïdale arbitraire de PR. La métrique Keras de suivi \texttt{AUC(curve='PR')} reste distincte de la métrique finale scikit-learn ; elles ne sont pas mélangées dans la comparaison.
+
+\section{Résultats numériques réconciliés}
+\begin{table}[htbp]\centering
+\caption{Résultats sur le test historique commun : 1\,500 observations, 51 pannes. Les quatre premières mesures utilisent les seuils de validation. Source : CSV final et modèles sauvegardés.}\label{tab:metrics}
+\input{generated/metrics}\end{table}
+Le tableau~\ref{tab:metrics} compare les six métriques. La figure~\ref{fig:metriccomparison} représente chaque mesure sur une échelle commençant à zéro, sans tronquer les axes pour amplifier les écarts. Les résultats plus précis sont conservés dans le CSV et les fichiers d'audit ; l'arrondi du tableau n'est pas la donnée utilisée pour l'inférence.
+\reportfigure{evaluation/metrics.pdf}{Comparaison des six métriques finales. Pas d'intervalle de confiance ajouté : un seul split historique est disponible. Source : CSV réconcilié.}{metriccomparison}
+
+\begin{table}[htbp]\centering\small
+\caption{Comptes de confusion et seuils, classe positive panne. Source : CSV et metadata ; les seuils non arrondis sont lus à l'exécution.}\label{tab:counts}
+\input{generated/counts}\end{table}
+La figure~\ref{fig:confusions} reprend les comptes du tableau~\ref{tab:counts}. La couleur est normalisée séparément dans chaque ligne de classe réelle, afin de rendre lisibles les 51 pannes à côté des 1\,449 normaux. Les nombres restent des effectifs bruts. Cette normalisation ne modifie ni les comptes ni les dénominateurs des métriques.
+\reportfigure{evaluation/confusions.pdf}{Trois matrices de confusion : effectif et pourcentage de la classe réelle dans chaque cellule. Source : prédictions des modèles et CSV identiques.}{confusions}
+
+\section{Lecture par modèle et compromis de détection}
+Random Forest détecte 43 pannes sur 51 et en manque huit. Ses 109 alertes comprennent 43 vraies pannes et 66 faux positifs, d'où une précision de 0,394495. Son rappel de 0,843137 n'implique donc pas que 84\,\% des alertes sont correctes. Cette confusion entre rappel et précision serait particulièrement trompeuse dans une démonstration de maintenance.
+
+Le SVM détecte 40 pannes et en manque onze. Il émet 121 alertes, dont 81 concernent des normaux. Le rappel de test, 0,784314, est inférieur à la contrainte de validation de 0,80. Cela n'est pas une incohérence de calcul : une contrainte respectée sur validation n'est pas une garantie sur une autre population. Il serait incorrect d'ajuster le seuil après lecture de ce test pour faire disparaître l'écart.
+
+MLP V1 détecte également 43 pannes, mais avec 68 faux positifs, donc 111 alertes et une précision de 0,387387. Le même nombre total de pannes détectées par RF et MLP ne prouve pas que ce sont exactement les mêmes lignes. Le léger écart de précision et de F1 vient des dénominateurs d'alertes. Il ne démontre pas à lui seul une différence stable de performance sur une population future.
+
+Les taux de fausses alertes parmi les normaux sont respectivement $66/1449$, $81/1449$ et $68/1449$, soit environ 4,55\,\%, 5,59\,\% et 4,69\,\%. Ces ratios utilisent les normaux réels comme dénominateur, contrairement à la précision. Les trois modèles restent moins exacts que le prédicteur toujours normal à 96,6\,\% sur ce test ; leur intérêt descriptif est la récupération d'une partie des pannes.
+
+\section{Courbes ROC et précision-rappel}
+La figure~\ref{fig:roc} montre les courbes calculées sur les scores des modèles livrés. RF obtient la plus grande ROC-AUC, suivi du MLP puis du SVM sur ce split. La figure~\ref{fig:pr} présente les courbes PR en escalier, sans lissage. L'AP de RF est 0,749902, celle de MLP 0,669424 et celle de SVM 0,620821.
+\reportfigure{evaluation/roc.pdf}{ROC sur le test historique commun ; styles de ligne distincts et diagonale de référence. Source : inférence sans apprentissage des trois artefacts.}{roc}
+\reportfigure{evaluation/pr.pdf}{Précision-rappel et prévalence de 3,4\,\%. L'AP est calculée par scikit-learn et non par intégration trapézoïdale. Source : scores continus réconciliés.}{pr}
+
+La supériorité numérique de RF en AP signifie que ses scores classent ici les pannes de manière plus favorable au sens de cette mesure. Elle n'identifie pas la cause de cette différence. Des interactions tabulaires, la capacité des modèles ou le mécanisme synthétique constituent des hypothèses, sans expérience d'ablation permettant de les départager. Le classement de test ne remplace pas le choix de SVM sur validation ML ni le choix de V1 sur validation DL.
+
+\section{Seuils et interprétation des scores}
+La figure~\ref{fig:thresholds} compare les trois seuils pour en rendre la différence explicite. Une valeur plus élevée ne signifie pas un modèle plus prudent de façon universelle : les distributions et échelles des scores diffèrent. Le seuil MLP proche de 0,617 n'est pas comparable à celui de RF proche de 0,125 comme indice de qualité ou de risque réel.
+\reportfigure{evaluation/thresholds.pdf}{Seuils spécifiques sélectionnés sur validation. Leur hauteur n'est pas un classement de qualité ou une probabilité industrielle. Source : metadata liées aux modèles.}{thresholds}
+
+Les scores sont bornés et utilisés pour classer, mais aucune étude externe de calibration n'a été fournie. L'interface évite de les présenter comme un pourcentage de probabilité de panne future. Un système réel devrait distinguer discrimination, calibration et règle de décision fondée sur des coûts documentés.
+
+\section{Importance de la forêt et limites d'explication}
+La figure~\ref{fig:importance} reprend l'importance par diminution d'impureté de la forêt sauvegardée. Les trois indicatrices de Type sont additionnées pour présenter six variables brutes. Couple et vitesse portent les plus grandes parts, environ 30,1\,\% et 28,8\,\%, suivis de l'usure, environ 20,2\,\%.
+\reportfigure{machine_learning/importance.pdf}{Importance globale issue de l'entraînement RF ; regroupement des trois indicatrices Type. Source : attribut sauvegardé de la forêt.}{importance}
+Cette mesure est liée aux séparations de l'entraînement, pas à une intervention causale. Les variables continues et corrélées peuvent affecter sa répartition. Elle n'explique pas une observation individuelle, ne constitue pas une analyse SHAP et ne fournit pas une importance équivalente pour SVM ou MLP. Le rapport n'invente pas ces explications absentes.
+
+\section{Validité et limites scientifiques}
+Les 51 pannes rendent les estimations sensibles à quelques cas : une panne supplémentaire détectée change le rappel de $1/51$, soit environ 1,96 point de pourcentage. Aucun intervalle de confiance, test de significativité ou répétition de splits n'est revendiqué. Le benchmark est synthétique, le découpage par lignes est aléatoire et le test a été consulté historiquement.
+
+Une validation temporelle exigerait des instants et un horizon définis ; une validation sur des machines inédites exigerait des identifiants de groupes fiables. Ces deux garanties ne découlent pas des identifiants de produit de ce CSV. L'absence de données externes, de mesure de dérive et de calibration réelle limite toute extrapolation industrielle. Les résultats ne démontrent aucune économie de maintenance, réduction d'arrêt ou conformité à un système de sécurité.
+
+\section{Conclusion}
+Le protocole permet une comparaison interne cohérente : RF présente la meilleure AP de test ; RF et MLP partagent le même rappel avec des nombres de fausses alertes différents. La conclusion reste bornée au jeu et au split. La valeur d'ingénierie suivante consiste à restituer ces décisions et ces réserves de façon fidèle dans une application contrôlée.

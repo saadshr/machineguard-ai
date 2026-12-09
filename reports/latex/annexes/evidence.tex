@@ -1,0 +1,26 @@
+\chapter{Vues complémentaires et contrôles}
+\section{Statistiques et domaine de fonctionnement}
+La figure~\ref{fig:ui-statistics} isole la zone de prévalence et sa distribution. La figure~\ref{fig:ui-envelope} montre l'exploration des paramètres. Ces vues sont des positions différentes dans la même page, pas des données ou expériences supplémentaires.
+\reportfigure{streamlit/overview_statistics_4k.png}{Zone de statistiques du dataset, application réelle. Source : capture native 3840 × 2160, 9 décembre 2026.}{ui-statistics}
+\reportfigure{streamlit/operating_envelope_4k.png}{Exploration couple/vitesse et types, sans sélection artificielle de points. Source : page Overview, capture native 3840 × 2160.}{ui-envelope}
+
+\section{Formulaire avant soumission}
+La figure~\ref{fig:ui-initial} conserve l'état initial, avant la saisie du cas présenté au chapitre 6. Les valeurs par défaut constituent un exemple de formulaire et non une observation industrielle mesurée. La présence d'un formulaire valide ne signifie pas qu'une prédiction a déjà été soumise.
+\reportfigure{streamlit/prediction_initial_4k.png}{Page initiale de prédiction, sans résultats soumis. Source : application locale, capture native 3840 × 2160.}{ui-initial}
+
+\section{Comparaison, courbes et importance}
+La figure~\ref{fig:ui-performance} montre les comparaisons de classement et de décision. Les figures~\ref{fig:ui-roc} et~\ref{fig:ui-pr} conservent les deux positions du sélecteur de courbe. Elles correspondent aux figures scientifiques vectorielles du chapitre 5. La figure~\ref{fig:ui-importance} documente l'expander d'importance et ses réserves méthodologiques.
+\reportfigure{streamlit/performance_4k.png}{Première vue de Model Performance. Source : résultats historiques chargés par l'application ; capture native 3840 × 2160.}{ui-performance}
+\reportfigure{streamlit/roc_4k.png}{Sélecteur ROC activé et courbes réellement rendues. Source : navigateur local, capture native 3840 × 2160.}{ui-roc}
+\reportfigure{streamlit/pr_4k.png}{Sélecteur précision-rappel activé ; aucune courbe reconstruite graphiquement. Source : navigateur local, capture native 3840 × 2160.}{ui-pr}
+\reportfigure{streamlit/importance_4k.png}{Expander d'importance RF ouvert avec valeurs et limites. Source : application locale ; capture native 3840 × 2160.}{ui-importance}
+
+\section{Provenance et partitions dans l'interface}
+Les figures~\ref{fig:ui-provenance} et~\ref{fig:ui-training} détaillent la provenance et la répartition des données affichées dans About Project. Les textes rappellent le test historiquement consulté et l'absence de validation externe. Les captures préservent les libellés de l'application ; elles ne constituent pas des traductions françaises retouchées.
+\reportfigure{streamlit/about_provenance_4k.png}{Provenance et prétraitement dans About Project. Source : capture native 3840 × 2160 de l'application exécutée.}{ui-provenance}
+\reportfigure{streamlit/about_training_4k.png}{Partitions, algorithmes et limites affichés. Source : capture native 3840 × 2160 ; ancienne attribution de contribution conservée à l'écran et signalée dans le rapport.}{ui-training}
+
+\section{Dossier de vérification}
+Les résultats machine du rapport sont regroupés dans \codepath{evidence/}. Le fichier de statistiques réconcilie effectifs, distributions, modèles et CSV. Le manifeste des figures associe chaque image à sa source et à sa transformation. Le manifeste de captures conserve les dimensions, le DPR et le navigateur. Les empreintes du template et des artefacts servent à vérifier leur non-modification.
+
+Le contrôle final porte sur les références et citations, les images, les débordements LaTeX, les liens internes, les polices, le texte extrait et le rendu des pages. Les résultats détaillés et les réserves sont conservés dans \codepath{FINAL_REPORT_AUDIT.md}. Un contrôle technique positif n'est pas une certification WCAG, une validation industrielle ou un accord de soutenance.

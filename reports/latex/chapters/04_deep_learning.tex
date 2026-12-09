@@ -1,0 +1,79 @@
+\chapter{Conception et entraînement des réseaux MLP}
+\section{Introduction}
+La contribution de Hamid Belhous étudie trois réseaux denses sur les mêmes données préparées. Le notebook 04 charge les six arrays partagés, vérifie leur provenance, ajuste les trois variantes sur le train, puis choisit une architecture sur validation. Les variantes originales sont conservées ; seule MLP V1 devient l'artefact neuronal final. Cette démarche ne suppose pas que le Deep Learning surpasse systématiquement les modèles tabulaires classiques.
+
+\section{Du neurone au réseau multicouche}
+Un neurone reçoit un vecteur $a$, calcule une combinaison affine $z=w^\top a+b$, puis une activation $f(z)$. Pour une couche dense $\ell$,
+\begin{equation}
+z^{(\ell)}=W^{(\ell)}a^{(\ell-1)}+b^{(\ell)},\qquad a^{(\ell)}=f_\ell(z^{(\ell)}).
+\end{equation}
+Les poids relient les composantes de deux couches et les biais décalent les activations. Sans non-linéarité, une succession de couches affines se réduirait à une seule transformation affine. Les MLP du projet composent plusieurs transformations pour représenter des relations non linéaires\cite{goodfellowmlp}.
+
+Les couches cachées utilisent ReLU, $f(z)=\max(0,z)$. La couche de sortie possède une seule unité sigmoid,
+\begin{equation}
+\sigma(z)=\frac{1}{1+e^{-z}},\qquad s_{\mathrm{MLP}}(x)\in(0,1).
+\end{equation}
+Cette borne permet de produire un score de classe positive, sans garantir une probabilité calibrée dans une usine. Le seuil de décision reste une opération séparée, conformément à l'équation~\ref{eq:decision}.
+
+\section{Fonction de coût et optimisation}
+Le code utilise l'entropie croisée binaire. Pour une observation de cible $y$ et de score $s$,
+\begin{equation}
+\ell(y,s)=-\bigl[y\log(s)+(1-y)\log(1-s)\bigr].
+\end{equation}
+Une erreur confiante reçoit une forte pénalité. Les poids de classe calculés sur le train pondèrent les contributions des exemples pendant l'ajustement. La fonction de coût suivie à l'entraînement ne se confond pas avec le F1 ou l'AP utilisés pour choisir des décisions.
+
+La rétropropagation calcule les dérivées par la règle de chaîne. Schématiquement,
+\begin{equation}
+\frac{\partial L}{\partial W^{(\ell)}}=
+\frac{\partial L}{\partial z^{(\ell)}}\bigl(a^{(\ell-1)}\bigr)^\top.
+\end{equation}
+Les gradients indiquent comment modifier les paramètres pour réduire la perte. Le calcul se fait sur des lots et s'accumule sur des époques, une époque correspondant ici à un parcours des données d'entraînement. Ce mécanisme relève de l'apprentissage ; l'inférence applicative ne réalise aucune mise à jour.
+
+Adam adapte les pas à partir de moyennes des gradients et de leurs carrés\cite{adam}. Avec $g_t$ le gradient, les accumulateurs peuvent s'écrire
+\begin{align}
+m_t&=\beta_1m_{t-1}+(1-\beta_1)g_t,\\
+v_t&=\beta_2v_{t-1}+(1-\beta_2)g_t^2,\\
+\theta_t&=\theta_{t-1}-\alpha\frac{\widehat m_t}{\sqrt{\widehat v_t}+\varepsilon}.
+\end{align}
+Les chapeaux désignent les corrections du biais d'initialisation. Le projet fixe explicitement le taux $\alpha$ par variante, et conserve les autres paramètres par défaut de l'optimiseur Keras installé. Cette description mathématique ne prétend pas que les hyperparamètres Adam ont fait l'objet d'une recherche.
+
+\section{Régularisation et arrêt anticipé}
+Le dropout masque aléatoirement une partie des activations pendant l'entraînement\cite{dropout}. Il se situe après la première couche cachée. À l'inférence, l'appel \texttt{training=False} désactive ce masque : l'utilisateur ne reçoit pas une prédiction stochastique due au dropout. Les taux sont de 0,2 pour V1 et 0,3 pour V2/V3. Aucun réseau convolutionnel, récurrent ou mécanisme temporel n'est présent.
+
+L'arrêt anticipé surveille \texttt{val\_loss}, avec patience dix et restauration des meilleurs poids\cite{earlystopping}. Le nombre d'époques exécutées peut donc dépasser l'époque des poids retenus. Pour V1, 57 époques sont parcourues, mais les poids de l'époque 47 sont restaurés. Pour V2, ces nombres sont 44 et 34. V3 atteint sa limite de 50 époques et restaure l'époque 46. Atteindre la limite ne prouve ni convergence complète ni insuffisance du réseau.
+
+\section{Architectures effectivement implémentées}
+\subsection{MLP V1 : référence compacte}
+V1 possède huit entrées, 32 unités ReLU, dropout 0,2, 16 unités ReLU et une sortie sigmoid. Adam utilise 0,001, des lots de 32 et au maximum 100 époques. La figure~\ref{fig:mlpv1} représente cet ordre exact. Les paramètres des couches denses sont $(8+1)32=288$, $(32+1)16=528$ et $(16+1)1=17$, soit 833 paramètres entraînables. L'artefact Keras rechargé confirme ce total.
+\reportfigure{deep_learning/mlp_v1.pdf}{Architecture MLP V1 livrée : 8--32--16--1, dropout après la première couche. Source : notebook 04 et modèle Keras.}{mlpv1}
+
+\subsection{MLP V2 : variante plus large}
+V2 augmente les couches cachées à 64 puis 32 unités et conserve une sortie sigmoid. Le dropout passe à 0,3, Adam reste à 0,001, les lots sont de 64 et la limite est de 100 époques. La figure~\ref{fig:mlpv2} montre cette variante. Les couches comptent 576, 2\,080 et 33 paramètres, soit 2\,689. Une capacité plus grande accroît la flexibilité mais ne garantit pas une meilleure AP de validation.
+\reportfigure{deep_learning/mlp_v2.pdf}{Architecture MLP V2 : 8--64--32--1. Source : définition conservée dans le notebook 04 ; aucun artefact final V2 n'est utilisé par l'application.}{mlpv2}
+
+\subsection{MLP V3 : variante plus profonde}
+V3 utilise trois couches cachées de 32, 16 et 8 unités, ReLU, puis une sortie sigmoid. Le dropout de 0,3 suit la première couche ; Adam utilise 0,0005, des lots de 16 et une limite de 50 époques. Les paramètres totalisent $288+528+136+9=961$. La figure~\ref{fig:mlpv3} précise l'ajout de la couche de huit unités. La profondeur supplémentaire n'introduit pas de mémoire temporelle.
+\reportfigure{deep_learning/mlp_v3.pdf}{Architecture MLP V3 : 8--32--16--8--1. Source : définition du notebook 04 ; schéma des couches, sans invention de connexions ou de neurones supplémentaires.}{mlpv3}
+
+\section{Procédure d'entraînement et reproductibilité}
+Les trois variantes consomment \texttt{X\_train} et \texttt{y\_train}. Les poids de classe sont identiques à ceux du chapitre précédent et ne sont pas estimés sur validation. Le générateur de lots mélange les exemples de manière déterministe avec la graine 42. Les options TensorFlow fixent l'exécution CPU, désactivent oneDNN et limitent les pools de calcul à un thread. La graine est réinitialisée avant chaque variante.
+
+TensorFlow documente ce mode déterministe et ses conditions\cite{determinism}. Ici, la reproductibilité a été vérifiée historiquement sur Windows CPU avec les versions épinglées. Elle ne constitue pas une garantie entre GPU, matériels, systèmes et versions. Les temps de fit proviennent d'exécutions mesurées et varient avec l'environnement ; ils ne sont pas des latences d'inférence ni une comparaison contrôlée de coûts de calcul.
+
+\section{Sélection de l'architecture et courbes historiques}
+Le critère principal est l'AP de validation. Les égalités DL sont départagées par F1 à 0,5, rappel à 0,5, puis ordre V1/V2/V3. Ce départage diffère légèrement de celui des candidats ML et doit rester décrit tel qu'il est codé. Le tableau~\ref{tab:dlselection} reprend les résultats conservés. V1 obtient 0,659169, V2 0,651235 et V3 0,617917. Le choix de V1 résulte donc de validation, pas d'un classement des variantes sur le test.
+\begin{table}[htbp]\centering\small
+\caption{Sélection des réseaux sur validation. Temps historiques du fit de chaque variante ; les poids restaurés correspondent à la meilleure époque de perte. Source : metadata DL.}\label{tab:dlselection}
+\input{generated/dl_selection}\end{table}
+
+La figure~\ref{fig:traininghistory} est une copie native de la figure d'entraînement sauvegardée. Elle présente perte et exactitude train/validation. Les séries numériques complètes ne sont pas exportées dans les metadata ; le rapport ne les reconstruit pas en inventant des points. La perte pondérée d'entraînement et la perte de validation ne doivent pas être interprétées comme deux estimateurs strictement identiques. L'exactitude y est un suivi descriptif, pas le critère de sélection.
+\reportfigure[.90]{deep_learning/training_history_original.png}{Courbes historiques des trois MLP, reprises sans retouche. Source : figure 13 produite par le notebook 04 ; texte interne original en anglais et résolution native préservés.}{traininghistory}
+
+\section{Gel du réseau, seuil et sérialisation}
+La figure~\ref{fig:dlselection} explicite l'ordre des décisions. Les poids restaurés de V1 sont conservés. Le seuil est ensuite choisi sur les scores de validation selon la règle commune de F1 sous rappel minimal 0,80. Il vaut 0,6173216700553894, avec rappel de validation 0,843137. Aucun quatrième réseau n'est initialisé après cette sélection : un nouveau fit rendrait invalide le lien entre le seuil et les scores de l'ancien modèle.
+\reportfigure{deep_learning/selection.pdf}{Sélection, restauration, seuil puis sauvegarde, sans réentraînement après le choix du seuil. Source : protocole corrigé du notebook 04.}{dlselection}
+
+Le fichier \codepath{models/best_mlp_model.keras} contient V1 et se recharge sans couche personnalisée. Son entrée est $(N,8)$, sa sortie $(N,1)$. Les metadata lient son empreinte SHA-256 à son seuil et à ses métriques. Le rapport vérifie le chargement et les scores, sans resauvegarder l'artefact. L'application ne charge que V1, tandis que V2 et V3 restent des variantes expérimentales documentées.
+
+\section{Conclusion}
+L'apport DL est une comparaison explicite de trois architectures, intégrée au même protocole que les baselines. La traçabilité du réseau sélectionné, du seuil et du modèle sérialisé importe davantage qu'une affirmation générale de supériorité. Le chapitre suivant compare le seul réseau retenu aux deux modèles ML sur le test historique commun.

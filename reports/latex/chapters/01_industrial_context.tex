@@ -1,0 +1,39 @@
+\chapter[Contexte industriel et formulation du problème]{Contexte industriel\\et formulation du problème}
+\section{Introduction}
+Ce chapitre situe le problème de maintenance, puis le transforme en une tâche d'apprentissage mesurable. Cette étape est nécessaire pour éviter un glissement entre une démonstration de classification et une promesse de maintenance autonome. La revue de Carvalho et ses coauteurs situe le Machine Learning parmi les approches étudiées pour exploiter les données de fonctionnement en maintenance\cite{carvalho}.
+
+\section{Stratégies de maintenance}
+La maintenance corrective intervient après la constatation d'une défaillance. Elle convient à certains équipements peu critiques ou facilement remplaçables, mais peut imposer une interruption non planifiée. La maintenance préventive repose sur des échéances ou des usages prédéfinis. Elle facilite l'organisation des interventions, tout en pouvant conduire à remplacer un composant encore fonctionnel. La maintenance conditionnelle utilise l'état observé pour décider d'un contrôle ou d'une intervention. Une démarche prédictive ajoute une anticipation fondée sur un modèle de l'évolution ou de la défaillance.
+
+Ces stratégies ne sont pas exclusives. Leur combinaison dépend de la criticité, de la disponibilité des pièces, des contraintes de sécurité et de la qualité des informations. Dans ce rapport, ces distinctions fournissent un cadre de lecture ; elles ne décrivent pas des procédures effectivement déployées dans une usine partenaire. Le projet ne dispose ni d'historique d'interventions ni d'estimations financières permettant de mesurer un retour sur investissement.
+
+\section{Mesures industrielles et chaîne de données}
+Dans un système instrumenté, des capteurs peuvent mesurer température, vitesse, couple, vibration ou courant. L'intérêt analytique d'une mesure dépend de son unité, de son étalonnage, de sa fréquence et de son contexte d'acquisition. Une variation peut provenir de l'usure, mais aussi d'un changement de charge, d'environnement ou de recette de production. Un classifieur doit donc être évalué sur une population correspondant à son usage futur.
+
+L'Industrie 4.0 sert ici de contexte général à l'articulation entre instrumentation, données et outils numériques. MachineGuard AI réalise seulement la partie hors ligne de cette chaîne. Les six valeurs sont saisies dans un formulaire ou lues depuis un jeu synthétique ; aucun bus industriel, serveur OPC, flux MQTT ou stockage de séries temporelles n'est présent dans le code. Une architecture de collecte réelle resterait un travail distinct.
+
+\section{De la mesure à la classification}
+Chaque observation brute est représentée par
+\begin{equation}
+x=(q,T_a,T_p,n,C,u),\qquad y\in\{0,1\},
+\end{equation}
+où $q$ est le type de qualité, $T_a$ et $T_p$ les températures d'air et de procédé, $n$ la vitesse, $C$ le couple et $u$ l'usure. La cible $y=1$ signifie une panne courante dans le générateur AI4I. Elle n'indique pas qu'une panne se produira dans un délai donné. Le modèle $m$ produit un score $s_m(x)$ puis une classe
+\begin{equation}
+\widehat y_m(x)=\mathbf{1}\{s_m(x)\geq t_m\}.
+\label{eq:decision}
+\end{equation}
+L'indicatrice vaut un lorsque le seuil est atteint. Les trois modèles possèdent chacun leur seuil $t_m$. L'application montre leurs sorties séparément : aucun vote majoritaire ou score fusionné n'est calculé.
+
+\section{Erreurs et déséquilibre}
+Un faux négatif est une panne étiquetée normale par le modèle ; un faux positif est une observation normale signalée en panne. Les deux erreurs répondent à des préoccupations différentes. Une panne manquée peut retarder une inspection ; une fausse alerte peut mobiliser inutilement un opérateur. Le projet compte ces erreurs sans leur attribuer un coût monétaire ou une gravité certifiée.
+
+Le déséquilibre impose également de distinguer la capacité de classement et la qualité d'une décision à seuil fixé. Un système qui classe toutes les observations comme normales possède une exactitude élevée lorsqu'il y a peu de pannes, mais aucun pouvoir de détection de la classe recherchée. Le rappel, la précision, les matrices de confusion et l'Average Precision complètent donc l'exactitude. Les courbes précision-rappel sont particulièrement utiles pour lire le compromis sur la classe rare\cite{saito}.
+
+\section{Objectifs, livrables et responsabilités}
+Le projet vise une chaîne cohérente : mêmes données préparées, mêmes lignes de test, seuils sélectionnés sur validation et artefacts rechargeables. La figure~\ref{fig:team} représente les trois contributions confirmées. Les interfaces entre contributions constituent un livrable à part entière : huit caractéristiques dans un ordre fixé, des noms de fichiers stables et un schéma de métriques commun.
+\reportfigure{architecture/team.pdf}{Répartition des trois contributions, confirmée par l'équipe ; elle ne découle pas automatiquement des auteurs des commits.}{team}
+
+L'évaluation logicielle porte sur la fidélité de l'inférence, la validation des entrées, les défaillances partielles et la lisibilité des résultats. Elle complète l'évaluation des modèles, sans transformer cette dernière en validation industrielle. Un test applicatif réussi prouve qu'un cas contrôlé suit le contrat ; il ne prouve pas qu'une classe prédite sur un équipement réel est correcte.
+
+\section{Conclusion}
+La question opérationnelle est ramenée à une classification supervisée d'observations statiques. Cette formulation rend les résultats vérifiables, mais limite leur portée. L'enjeu est de construire une démonstration traçable et prudente, puis d'identifier les données et validations supplémentaires qu'exigerait un véritable usage industriel.

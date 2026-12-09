@@ -1,0 +1,268 @@
+[
+  {
+    "file": "figures/dataset/classes.pdf",
+    "source": "CSV original, 10 000 lignes",
+    "transform": "Effectifs et proportions, cible inchangée",
+    "size_inches": [
+      6.2,
+      2.8
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/eda/distributions.pdf",
+    "source": "CSV original",
+    "transform": "30 classes de largeur égale par variable, bornes dans statistics.json",
+    "size_inches": [
+      6.2,
+      4.6
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/eda/boxplots.pdf",
+    "source": "CSV original",
+    "transform": "Médiane, Q1/Q3, moustaches 1,5 IQR ; valeurs extrêmes conservées",
+    "size_inches": [
+      6.2,
+      4.7
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/eda/correlations.pdf",
+    "source": "CSV original",
+    "transform": "Pearson sur les cinq prédicteurs numériques uniquement",
+    "size_inches": [
+      6.2,
+      4.2
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/eda/relations.pdf",
+    "source": "CSV original, toutes les observations",
+    "transform": "Deux projections sans ajustement ni sous-échantillonnage ; points rasterisés à 300 dpi",
+    "size_inches": [
+      6.2,
+      3.0
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/eda/types.pdf",
+    "source": "CSV original",
+    "transform": "Effectifs et panne/catégorie ; aucun intervalle estimé",
+    "size_inches": [
+      6.2,
+      2.8
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/eda/modes.pdf",
+    "source": "CSV original",
+    "transform": "Sommes par mode ; modes non exclusifs, ne pas additionner comme nombre de pannes",
+    "size_inches": [
+      6.2,
+      2.8
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/evaluation/metrics.pdf",
+    "source": "CSV comparatif réconcilié avec les modèles",
+    "transform": "Six métriques, échelle commune commençant à zéro ; test historique n=1 500",
+    "size_inches": [
+      6.2,
+      4.7
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/evaluation/confusions.pdf",
+    "source": "CSV et inférence réconciliés",
+    "transform": "Couleur normalisée par classe réelle ; cellules effectif et proportion de la ligne",
+    "size_inches": [
+      6.2,
+      2.7
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/evaluation/roc.pdf",
+    "source": "Scores continus des trois modèles sauvegardés sur le test historique",
+    "transform": "Aucun lissage ; courbe PR en escalier et référence explicite",
+    "size_inches": [
+      6.2,
+      3.8
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/evaluation/pr.pdf",
+    "source": "Scores continus des trois modèles sauvegardés sur le test historique",
+    "transform": "Aucun lissage ; courbe PR en escalier et référence explicite",
+    "size_inches": [
+      6.2,
+      3.8
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/machine_learning/importance.pdf",
+    "source": "Attribut feature_importances_ de la forêt sauvegardée",
+    "transform": "Somme des trois indicatrices Type ; importance non causale, non locale",
+    "size_inches": [
+      6.2,
+      2.9
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/evaluation/thresholds.pdf",
+    "source": "Metadata et CSV réconciliés",
+    "transform": "Seuils de validation ; valeurs non comparables comme qualité de modèle",
+    "size_inches": [
+      6.2,
+      2.5
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/architecture/project.pdf",
+    "source": "Notebooks 01–04 et modules app_src",
+    "transform": "Schéma original des contrats et opérations réellement présents ; pas de nouveaux résultats",
+    "size_inches": [
+      6.2,
+      3.3000000000000003
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/dataset/schema.pdf",
+    "source": "En-tête du CSV : 14 colonnes",
+    "transform": "Schéma original des contrats et opérations réellement présents ; pas de nouveaux résultats",
+    "size_inches": [
+      6.2,
+      1.5
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/preprocessing/pipeline.pdf",
+    "source": "Préprocesseur sauvegardé et notebook 02",
+    "transform": "Schéma original des contrats et opérations réellement présents ; pas de nouveaux résultats",
+    "size_inches": [
+      6.2,
+      3.3000000000000003
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/preprocessing/split.pdf",
+    "source": "NPZ et listes UDI des metadata",
+    "transform": "Schéma original des contrats et opérations réellement présents ; pas de nouveaux résultats",
+    "size_inches": [
+      6.2,
+      2.2
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/machine_learning/forest.pdf",
+    "source": "Paramètres du RandomForestClassifier sauvegardé",
+    "transform": "Schéma original des contrats et opérations réellement présents ; pas de nouveaux résultats",
+    "size_inches": [
+      6.2,
+      2.2
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/machine_learning/svm.pdf",
+    "source": "SVC sauvegardé, notebook 03 ; schéma conceptuel sans frontière inventée",
+    "transform": "Schéma original des contrats et opérations réellement présents ; pas de nouveaux résultats",
+    "size_inches": [
+      6.2,
+      2.2
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/deep_learning/mlp_v1.pdf",
+    "source": "Définition MLP_V1 du notebook 04",
+    "transform": "Schéma original des contrats et opérations réellement présents ; pas de nouveaux résultats",
+    "size_inches": [
+      6.2,
+      1.5
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/deep_learning/mlp_v2.pdf",
+    "source": "Définition MLP_V2 du notebook 04",
+    "transform": "Schéma original des contrats et opérations réellement présents ; pas de nouveaux résultats",
+    "size_inches": [
+      6.2,
+      1.5
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/deep_learning/mlp_v3.pdf",
+    "source": "Définition MLP_V3 du notebook 04",
+    "transform": "Schéma original des contrats et opérations réellement présents ; pas de nouveaux résultats",
+    "size_inches": [
+      6.2,
+      1.5
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/deep_learning/selection.pdf",
+    "source": "Notebook 04 et metadata deep_learning",
+    "transform": "Schéma original des contrats et opérations réellement présents ; pas de nouveaux résultats",
+    "size_inches": [
+      6.2,
+      2.2
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/evaluation/workflow.pdf",
+    "source": "Notebook 04 et vérification indépendante du rapport",
+    "transform": "Schéma original des contrats et opérations réellement présents ; pas de nouveaux résultats",
+    "size_inches": [
+      6.2,
+      2.2
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/architecture/application.pdf",
+    "source": "app_src/validation.py, inference.py, artifacts.py et views.py",
+    "transform": "Schéma original des contrats et opérations réellement présents ; pas de nouveaux résultats",
+    "size_inches": [
+      6.2,
+      2.2
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/architecture/team.pdf",
+    "source": "Attribution confirmée par l’utilisateur le 9 décembre 2026 ; trois contributions, sans inférence depuis les seuls auteurs Git",
+    "transform": "Schéma original des contrats et opérations réellement présents ; pas de nouveaux résultats",
+    "size_inches": [
+      6.2,
+      1.5
+    ],
+    "raster_dpi": 300
+  },
+  {
+    "file": "figures/deep_learning/training_history_original.png",
+    "source": "results/figures/13_dl_training_curves.png",
+    "sha256": "70bb7396219a39385ed5c80d096d3aa8a925352db547041359c078b4b160e13f",
+    "transform": "Copie native inchangée de la figure historique ; séries numériques non sauvegardées, aucune courbe reconstruite"
+  }
+]

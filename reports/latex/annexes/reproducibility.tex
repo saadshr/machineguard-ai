@@ -1,0 +1,55 @@
+\chapter[Reproduction, contrats et extraits techniques]{Reproduction et contrats\\Extraits techniques}
+\section{Installation de l'application}
+Les commandes suivantes s'exécutent dans PowerShell depuis le dossier choisi pour les projets. Elles installent l'environnement du démonstrateur ; elles ne déclenchent pas d'entraînement des notebooks. La dépendance aux versions des artefacts doit être respectée.
+\begin{lstlisting}
+git clone https://github.com/saadshr/machineguard-ai.git
+cd machineguard-ai
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements-app.txt
+.venv\Scripts\python.exe -m pip check
+.venv\Scripts\python.exe -m streamlit run app.py
+\end{lstlisting}
+L'usage direct du Python de l'environnement évite de modifier la politique d'exécution PowerShell. Pour un clone existant, conserver ses changements avant une mise à jour en avance rapide. Les notebooks ne sont pas requis pour une simple consultation ou inférence. Relancer le notebook 02 régénère les metadata de base et demande de coordonner les étapes suivantes ; cette opération ne doit pas être utilisée comme dépannage automatique de l'interface.
+
+\section{Ordre exact des caractéristiques}
+Les six entrées brutes et leurs unités figurent au tableau~\ref{tab:dictionary}. Le préprocesseur fournit les huit colonnes suivantes, dans cet ordre :
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize\setstretch{1}]
+numeric__Air temperature [K]
+numeric__Process temperature [K]
+numeric__Rotational speed [rpm]
+numeric__Torque [Nm]
+numeric__Tool wear [min]
+type__Type_L
+type__Type_M
+type__Type_H
+\end{lstlisting}
+Les arrays NPZ contiennent déjà cette représentation. Les retransformer conduirait à un double prétraitement. Une seule observation brute produit un array de taille $(1,8)$ ; le réseau renvoie $(1,1)$ et les modèles ML $(1,2)$ pour leurs probabilités.
+
+\section{Extraits du code réellement exécuté}
+L'extrait~\ref{lst:transform} montre le contrôle d'ordre, la transformation unique et le contrôle de dimension. Il est inclus depuis une copie d'un court passage réel de \codepath{app_src/inference.py}, dont l'empreinte et les lignes sont enregistrées dans les preuves du rapport. Le listing utilise un rendu LaTeX local ; il ne s'agit pas d'une capture d'éditeur.
+\lstinputlisting[language=Python,caption={Transformation unique et contrôle du contrat d'entrée. Source : inference.py, extrait réel.},label=lst:transform]{generated/inference_excerpt.py}
+
+La comparaison avec le seuil reste propre à chaque modèle. Les types de scores, les seuils et les classes sont transmis ensemble. Cette association empêche de remplacer une classe par le résultat du \texttt{predict()} par défaut, dont le seuil peut différer.
+\lstinputlisting[language=Python,caption={Seuil dynamique et résultat indépendant. Source : inference.py, extrait réel.},label=lst:threshold]{generated/threshold_excerpt.py}
+
+\section{Reproduire les figures du rapport}
+Depuis la racine, le script \codepath{reports/latex/scripts/build_figures.py} lit le CSV, les partitions et les modèles existants. Il vérifie les empreintes et recalcule les statistiques descriptives et les scores nécessaires aux figures. Il n'appelle ni fit, ni fit\_transform, ni une recherche d'hyperparamètres. Les écritures sont limitées au dossier du rapport.
+\begin{lstlisting}
+.venv\Scripts\python.exe -X utf8 reports/latex/scripts/build_figures.py
+\end{lstlisting}
+Les figures scientifiques sont livrées en PDF vectoriel et en PNG 300 dpi. Les nuages rasterisés dans les PDF sont exportés à 300 dpi. Les graphiques ne comportent ni lissage arbitraire ni intervalle d'incertitude inventé. La figure d'apprentissage existante est copiée à sa résolution native, sans reconstitution des séries absentes.
+
+\section{Captures haute résolution}
+Le scénario \codepath{scripts/capture_streamlit.js} s'exécute dans le Playwright MCP, avec l'application démarrée sur le port 8503. Il crée un contexte Chromium à viewport 1920 × 1080 et DPR 2, attend les données, les graphiques et les reruns, puis capture à l'échelle du périphérique. La dimension PNG est vérifiée sur le buffer, pas déduite du seul réglage demandé. Quatorze vues 3840 × 2160 sont conservées.
+
+Le rapport utilise ces captures à une taille d'impression réduite en conservant les proportions. Cela ne signifie pas que l'écran entier devient lisible sur un téléphone ou à toute échelle. Les figures scientifiques vectorielles et tableaux du corps fournissent les valeurs importantes à une taille de lecture adaptée. Les captures prouvent l'exécution et la composition visuelle ; elles ne remplacent pas les résultats numériques.
+
+\section{Compilation du document}
+Le moteur est XeLaTeX et la bibliographie utilise BibTeX/\texttt{ieeetr}. Times New Roman doit être installée. Les chemins du document sont relatifs au dossier LaTeX. Une compilation reproductible est proposée par \codepath{scripts/compile_report.ps1}. L'option shell-escape n'est pas nécessaire : les extraits sont rendus avec listings et la classe institutionnelle est inchangée.
+
+La première compilation crée les références auxiliaires ; BibTeX construit la bibliographie, puis deux passages XeLaTeX résolvent les renvois et listes. Le PDF final et les contrôles de compilation sont distincts des fichiers de travail. Une adaptation Overleaf reste possible en sélectionnant XeLaTeX et en assurant la disponibilité légale des polices Microsoft ; aucune substitution silencieuse de police n'est faite ici.
+
+\section{Provenance et divergences documentaires}
+Le rapport s'appuie sur la version \texttt{\sourcecommit}. Le commit \texttt{7319dce} mentionné dans le cahier des charges est un jalon antérieur à l'application actuelle. Les rapports d'intégration conservent à juste titre des constats historiques où Streamlit n'était pas encore livré. En revanche, certaines phrases des README restent obsolètes : référence à des fichiers applicatifs futurs, ancienne taille de suite à 27 tests et ancien crédit de la troisième contribution. Le rapport privilégie le code courant, les 31 tests présents et la répartition confirmée par l'équipe, sans réécrire les rapports historiques ni retoucher les captures.
+
+Les auteurs et l'encadrant sont confirmés. La date de soutenance et la composition d'un éventuel jury ne sont pas fournies ; elles ne sont pas inventées et ne figurent pas sur cette couverture de projet académique. La validation finale du contenu par les trois auteurs et la conformité aux attentes pédagogiques de Pr Lasri restent une étape humaine avant remise.

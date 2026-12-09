@@ -1,0 +1,31 @@
+\chapter*{Note de lecture et traçabilité}
+Ce rapport décrit un projet académique de classification de pannes, et non un dispositif de sécurité ou un déploiement industriel. La version technique étudiée est le commit \texttt{\sourcecommit} du dépôt MachineGuard AI. Les analyses documentaires et les captures de ce rapport datent du 9 décembre 2026. Les entraînements et leurs résultats ont été réalisés antérieurement ; aucun modèle livré n'a été réentraîné pour rédiger ce document.
+
+Les identités, la répartition des trois contributions et l'encadrant ont été confirmés par l'équipe : Saad Sahraoui pour les données et le Machine Learning, Hamid Belhous pour le Deep Learning, Hassan Elhajjam pour l'application. Certaines anciennes pages du dépôt attribuent encore la troisième contribution à Saad. Cette incohérence documentaire est signalée plutôt que transformée en preuve d'une contribution différente. Les auteurs Git identifient des opérations de versionnement ; ils ne remplacent pas une validation de la répartition du travail.
+
+La mise en forme repose sur la classe \texttt{rapport.cls} et les logos du dossier ENSAM fourni. Ces fichiers sont conservés sans modification. Les adaptations françaises, l'année, le titre du projet et l'encadrement unique sont séparés de la classe. Le document ne revendique pas un statut de PFE, de délivrance de diplôme, d'entreprise partenaire ou de jury qui n'aurait pas été confirmé.
+
+La préparation documentaire, les scripts de vérification et l'organisation des figures ont bénéficié de l'assistance de Codex et des procédures de rédaction et de visualisation \textit{Scientific Agent Skills}\cite{skills}. La responsabilité scientifique, l'approbation des noms, des contributions et du contenu avant remise demeurent celles des auteurs humains. La vérification technique automatisée ne constitue ni une approbation institutionnelle ni une certification scientifique indépendante.
+
+\chapter*{Remerciements}
+Nous remercions Pr Lasri pour l'encadrement académique de ce projet. Nous remercions également les responsables de la mise à disposition du jeu AI4I 2020 et les communautés qui développent les bibliothèques scientifiques utilisées. Aucune affiliation industrielle ni contribution extérieure non confirmée n'est présumée.
+
+\chapter*{Résumé}
+La maintenance fondée sur les données demande une chaîne cohérente reliant les mesures, l'apprentissage, l'évaluation et la présentation des décisions. MachineGuard AI étudie cette chaîne sur AI4I 2020, un jeu synthétique de 10\,000 observations, dont 339 étiquetées en panne. Six entrées brutes sont transformées en huit caractéristiques partagées. Le prétraitement est ajusté sur 7\,000 observations ; 1\,500 servent à la validation et 1\,500 à une comparaison historique commune.
+
+Une forêt aléatoire, un SVM à noyau RBF et trois variantes de perceptron multicouche sont examinés. Les configurations et les seuils sont sélectionnés sur validation. MLP V1 est retenu parmi les réseaux, puis comparé aux modèles ML. Sur le test historique contenant 51 pannes, Random Forest atteint une Average Precision de 0,7499 ; RF et MLP V1 détectent chacun 43 pannes, avec respectivement 66 et 68 fausses alertes. Le SVM détecte 40 pannes avec 81 fausses alertes. Une application Streamlit expose les trois décisions indépendantes et leurs limites.
+
+Le rapport documente les données, les fondements mathématiques, les artefacts, les contrôles et l'interface réelle. Les limites essentielles sont la nature synthétique des données, le test déjà consulté pendant le développement, le faible nombre de pannes et l'absence de validation externe. Les scores ne prédisent ni une date de panne ni une durée de vie restante.
+
+\noindent\textbf{Mots-clés :} maintenance prédictive ; classification déséquilibrée ; forêt aléatoire ; SVM ; perceptron multicouche ; Streamlit ; reproductibilité.
+
+\chapter*{Abstract}
+\begin{english}
+MachineGuard AI studies an end-to-end academic failure-classification pipeline on the synthetic AI4I 2020 dataset. Its 10,000 observations contain 339 failure labels. Six raw inputs become eight shared features through a training-only preprocessing contract. The split contains 7,000 training, 1,500 validation and 1,500 historical test observations.
+
+Random Forest, an RBF SVM and three multilayer perceptron variants are investigated. Configuration and decision thresholds are selected on validation data; MLP V1 is retained among the neural models. On the common historical test containing 51 failures, Random Forest achieves Average Precision 0.7499. Random Forest and MLP V1 each detect 43 failures, with 66 and 68 false alarms, respectively. The SVM detects 40 failures with 81 false alarms. A four-page Streamlit application exposes independent inference, historical model evidence and methodological limitations.
+
+The report documents mathematical principles, actual implementations, reproducible artifacts, verification and genuine high-resolution application captures. Synthetic generation, prior exposure to the shared test, few positive cases and lack of external validation limit generalization. The system estimates a current failure label; it provides no failure date, remaining useful life or validated industrial safety decision.
+
+\noindent\textbf{Keywords:} predictive maintenance; imbalanced classification; Random Forest; SVM; multilayer perceptron; Streamlit; reproducibility.
+\end{english}

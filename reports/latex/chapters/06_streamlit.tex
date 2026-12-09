@@ -1,0 +1,80 @@
+\chapter[Architecture logicielle et application MachineGuard AI]{Architecture logicielle\\et application MachineGuard AI}
+\section{Introduction}
+La troisième contribution, attribuée à Hassan Elhajjam par confirmation de l'équipe, transforme les artefacts en un démonstrateur interactif. La valeur attendue est la fidélité : respecter les entrées, la transformation, les seuils et les limites du benchmark. Ce chapitre documente l'application actuelle, sans lui attribuer de service industriel absent.
+
+\section{Besoins fonctionnels et qualités attendues}
+L'utilisateur doit pouvoir comprendre les données, saisir une observation, consulter les décisions RF/SVM/MLP, puis examiner les preuves historiques. L'interface doit afficher les unités, distinguer score et classe, conserver les résultats soumis, avertir de l'extrapolation et signaler les erreurs. Les décisions indépendantes ne doivent pas disparaître derrière un vote artificiel.
+
+Les besoins de qualité portent sur la portabilité du clone, la cohérence des artefacts, la séparation des responsabilités et la vérifiabilité hors interface. La dégradation partielle est également prévue : un modèle indisponible n'impose pas un résultat normal par défaut. La confidentialité se limite au fonctionnement local et à l'absence de télémétrie applicative déclarée ; aucun mécanisme complet d'authentification, de gestion d'utilisateurs ou de sécurité industrielle n'est implémenté.
+
+\section{Pile technique et structure des modules}
+L'environnement validé utilise Python 3.12.1, scikit-learn 1.8.0, TensorFlow 2.22.0, Keras 3.16.0, Streamlit 1.68.0 et Plotly 7.2.0. Les fichiers de dépendances sont organisés par niveau : base scientifique, DL puis application. Ces versions accompagnent les artefacts ; remplacer scikit-learn sans validation peut compromettre le chargement des fichiers sérialisés.
+
+Le point d'entrée \codepath{app.py} configure le thème et les pages. Streamlit fournit le routage par \texttt{st.Page} et \texttt{st.navigation}\cite{streamlit}. Les scripts de \codepath{pages/} sont minces et délèguent à \codepath{app_src/views.py}. La navigation masquée native est affichée par des liens \texttt{st.page\_link} dans la sidebar. Le thème, les logos SVG locaux et le CSS sont séparés du code scientifique.
+
+\begin{table}[htbp]\centering\small
+\caption{Responsabilités des modules applicatifs. Source : code actuel.}\label{tab:modules}
+\begin{tabularx}{\linewidth}{lX}\toprule
+Module & Responsabilité \\\midrule
+\texttt{config.py} & Racine portable, schémas, chemins, plages et valeurs initiales.\\
+\texttt{artifacts.py} & Chargement, empreintes, cohérence, caches et disponibilité des modèles.\\
+\texttt{validation.py} & Validation stricte des six entrées et alertes d'extrapolation.\\
+\texttt{inference.py} & Transformation unique, scores contrôlés et décisions séparées.\\
+\texttt{analytics.py} & Lectures contrôlées, métriques et figures interactives.\\
+\texttt{ui\_components.py} & En-têtes, notes, panneaux, figures et schémas communs.\\
+\texttt{views.py} & Composition des quatre pages et état du formulaire.\\
+\bottomrule\end{tabularx}\end{table}
+
+Cette organisation permet de tester les contrats métier sans cliquer dans un navigateur. Les fonctions d'inférence ne dépendent pas d'une copie du modèle dans chaque page. Le code ne migre pas vers React et n'ajoute pas de serveur API distinct. La figure~\ref{fig:application} décrit le chemin réellement exécuté.
+\reportfigure{architecture/application.pdf}{Architecture d'inférence : validation, préprocesseur sauvegardé, trois modèles et résultats indépendants. Source : modules applicatifs.}{application}
+
+\section{Chargement, caches et intégrité}
+Les lectures du CSV, des metadata et des schémas utilisent une racine résolue depuis le projet. Le préprocesseur et les modèles sont chargés avec \texttt{st.cache\_resource}. Les données et calculs déterministes d'analyse utilisent \texttt{st.cache\_data}. Les saisies de l'utilisateur ne deviennent pas une clé de cache de prédictions partagée entre sessions.
+
+Le chargement vérifie les empreintes du préprocesseur, des modèles et du CSV. Il contrôle les noms bruts et transformés, la classe positive et les dimensions. Les seuils doivent être finis et compris entre zéro et un. Les métriques historiques doivent concerner le test, contenir trois modèles et totaliser 1\,449 normaux et 51 pannes. Les lignes RF/SVM sont réconciliées avec le CSV ML.
+
+Un défaut du préprocesseur bloque toute inférence brute. Un défaut d'un modèle limite seulement sa disponibilité si le contrat partagé reste valide. Les détails techniques sont journalisés et l'interface affiche un message explicite. Le bouton de rechargement vide le cache de ressources après restauration des artefacts. Les fichiers joblib doivent provenir d'une source de confiance ; une empreinte contrôle l'identité, pas l'innocuité intrinsèque d'un pickle inconnu.
+
+\section{Validation et exécution d'une observation}
+L'entrée doit être un dictionnaire contenant exactement les six clés autorisées. Le type doit être L, M ou H. Les valeurs numériques doivent être réelles et finies ; booléens, chaînes, NaN et infinis sont rejetés. Températures, vitesse et couple doivent être strictement positifs ; l'usure peut être nulle mais pas négative. Une valeur plausible hors de la plage du CSV est acceptée avec avertissement.
+
+Une saisie valide devient un DataFrame $(1,6)$ dans l'ordre contractuel. Le préprocesseur produit $(1,8)$ en \texttt{float32}. RF et SVM doivent fournir deux probabilités finies, bornées, normalisées et dans l'ordre des classes $[0,1]$. Le MLP doit fournir une sortie $(1,1)$. Le score positif est comparé au seuil lu dans les metadata. Les erreurs restent propres aux modèles et aucune valeur de substitution n'est inventée.
+
+Le formulaire distingue un brouillon de la dernière observation soumise. Modifier un champ sans soumettre ne recalcule pas les résultats. Les valeurs associées aux résultats sont consultables dans un expander. Une soumission invalide supprime les anciens résultats pour éviter qu'ils paraissent correspondre à la saisie erronée. Le reset restaure les valeurs initiales et l'état de prédiction.
+
+\section{Overview : contexte et exploration}
+La figure~\ref{fig:ui-overview} montre le premier écran, capturé dans le navigateur. La prévalence, la distribution des classes et les analyses de couple/vitesse sont issues des 10\,000 observations. Les types et leurs taux sont accessibles avec leurs dénominateurs. L'AP historique est présentée comme une preuve de benchmark, pas comme un indicateur d'une flotte en production.
+\reportfigure{streamlit/overview_4k.png}{Page Overview exécutée, viewport 1920 × 1080, DPR 2, PNG 3840 × 2160. Source : application locale, capture native du 9 décembre 2026.}{ui-overview}
+Le monogramme MG, la palette marine/menthe et les panneaux différencient contexte, mesures et analyses. Les textes rappellent la nature synthétique et statique des observations. Une capture de viewport ne montre pas toute la page déroulante ; les vues complémentaires sont inventoriées dans les annexes.
+
+\section{Prédiction : formulaire, soumission et désaccord}
+La figure~\ref{fig:ui-form} présente une saisie remplie. Les températures sont regroupées avec leurs unités, puis les variables mécaniques. Les plages observées apparaissent comme aide, sans prescription de maintenance. Le bouton lance une inférence indépendante ; aucun fit ni accès à un notebook n'est nécessaire.
+\reportfigure{streamlit/prediction_filled_4k.png}{Formulaire rempli avec une observation du test partagé : L, 300,8 K, 311,8 K, 1\,417 tr/min, 43,4 N·m, 223 min. Capture native 3840 × 2160, sans agrandissement.}{ui-form}
+
+Le cas retenu est une observation réelle du benchmark et non une mesure d'usine inventée. La figure~\ref{fig:ui-results} montre les cartes, les classes et les scores effectivement calculés. Un désaccord est annoncé et les trois sorties restent visibles. Le graphique place chaque score face à son propre seuil ; les positions ne doivent pas être interprétées comme trois probabilités calibrées sur une même échelle de risque.
+\reportfigure{streamlit/prediction_results_4k.png}{Résultats réels après soumission de l'observation précédente. Trois sorties indépendantes et seuils associés ; aucune décision de fusion. Source : navigateur local, capture 3840 × 2160.}{ui-results}
+
+\section{Model Performance : centre de preuves}
+La page sépare classement et décision. L'utilisateur peut choisir la matrice d'un modèle, lire les pannes manquées et les fausses alertes, puis basculer entre ROC et PR. Les courbes ne sont affichées qu'après réconciliation de l'AP, de l'AUC et des comptes avec les résultats livrés. La figure~\ref{fig:ui-confusion} illustre cette articulation.
+\reportfigure{streamlit/confusion_4k.png}{Matrice et coûts exprimés en nombre de lignes, pas en montant financier. Source : page Model Performance réelle ; capture native 3840 × 2160.}{ui-confusion}
+
+Les fichiers CSV exportables contiennent les métriques historiques ou les scores sources. L'importance RF sauvegardée est présentée avec ses limites. Aucun équivalent SVM ou MLP n'est inventé. L'annexe conserve les vues ROC, PR et importance réelles ; les figures vectorielles du chapitre précédent assurent une lecture scientifique adaptée à l'impression.
+
+\section{About Project : provenance et méthode}
+La page méthodologique rappelle les six entrées, les huit caractéristiques, les partitions, la sélection et les limites. La figure~\ref{fig:ui-about} montre son rendu réel. L'application contient encore l'ancienne attribution « Saad · Person 3 » au bas de cette page ; la couverture et le présent rapport retiennent Hassan Elhajjam conformément à la confirmation de l'équipe. Les captures ne sont pas retouchées pour masquer cette divergence.
+\reportfigure{streamlit/about_4k.png}{Page méthodologique réelle : pipeline, provenance et prétraitement. Capture native 3840 × 2160 ; les crédits historiques de l'interface restent documentés comme divergence à corriger ultérieurement.}{ui-about}
+
+\section{Tests et vérifications}
+La suite existante comporte 31 tests : quatorze contrôles historiques, huit tests d'inférence, cinq AppTest et quatre tests analytiques. Sa nouvelle exécution pour le rapport réussit en 46,547 secondes. Elle vérifie chargement, dimensions, empreintes, ordre, métriques, erreurs, valeurs invalides, reset et indisponibilités. Sa petite sonde déterministe entraîne deux réseaux temporaires sur un sous-ensemble ; elle ne réentraîne ni ne remplace les modèles livrés. Les entraînements complets des notebooks 02--04 ne sont pas relancés pour ce rapport.
+
+Les preuves navigateur de la finition précédente couvrent les quatre pages aux largeurs 1440, 768, 390 et 320 pixels. Elles restent des preuves historiques séparées des nouvelles captures 4K. Le parcours haute résolution du rapport vérifie les pages, la saisie, la soumission, les résultats, la matrice, les courbes et l'importance. Son manifeste enregistre le navigateur, le viewport, le DPR, la dimension de chaque PNG et les erreurs observées.
+
+Les liens et widgets restent natifs. Des styles de focus sont présents et la préférence de réduction des mouvements est respectée. Une limite connue de Streamlit 1.68.0 est l'absence d'attribut \texttt{aria-current} sur les liens de page : l'état visuel courant n'est pas exposé par cet attribut. Aucun test de lecteur d'écran ni certification WCAG n'est revendiqué. Chromium sur Windows CPU est le contexte vérifié ; les autres plateformes ne sont pas présumées équivalentes.
+
+\section{Guide d'utilisation et limites}
+Après clonage, installer les dépendances applicatives dans un environnement Python, vérifier leur cohérence et lancer \texttt{streamlit run app.py} depuis la racine. Ouvrir l'URL locale racine, choisir une page, saisir les six paramètres, soumettre et lire chaque classe avec son score, son seuil et ses avertissements. Le démarrage par la racine évite les sondages de bootstrap spécifiques aux URL profondes observés sur cette version de Streamlit.
+
+Le démonstrateur ne dispose pas d'un historique de production, d'une connexion machine ou d'un service hébergé validé. Il n'est pas une prescription médicale, une décision de sécurité ou un ordre d'intervention automatique. Sa limite centrale reste la relation entre la population synthétique apprise et une éventuelle population réelle. Le code seul ne résout pas ce changement de domaine.
+
+\section{Conclusion}
+L'application rend les artefacts utilisables tout en conservant leur signification : une transformation partagée, trois décisions propres et une comparaison historique contextualisée. La qualité de l'interface et les tests renforcent la fiabilité logicielle du démonstrateur ; ils ne remplacent pas une validation des modèles sur des équipements indépendants.

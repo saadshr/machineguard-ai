@@ -1,0 +1,46 @@
+% XeLaTeX + BibTeX. The supplied rapport.cls is preserved byte for byte.
+\documentclass{rapport}
+\input{preamble}
+\input{metadata}
+\begin{document}
+\input{chapters/cover}
+\pagenumbering{roman}
+\input{chapters/frontmatter}
+\clearpage
+\begingroup\singlespacing
+\tableofcontents
+\endgroup
+\clearpage
+\begingroup\singlespacing
+\listoffigures
+\endgroup
+\addcontentsline{toc}{chapter}{Liste des figures}
+\clearpage
+\listoftables
+\addcontentsline{toc}{chapter}{Liste des tableaux}
+\clearpage
+\input{glossary}
+\clearpage
+\pagenumbering{arabic}
+\fairemarges
+\fancyfoot[R]{2026--2027}
+\fancyfoot[L]{\parbox[b]{.72\textwidth}{\footnotesize\nouppercase{\rightmark}}}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\input{chapters/00_introduction}
+\input{chapters/01_industrial_context}
+\input{chapters/02_dataset_eda}
+\input{chapters/03_preprocessing_ml}
+\input{chapters/04_deep_learning}
+\input{chapters/05_evaluation}
+\input{chapters/06_streamlit}
+\input{chapters/07_conclusion}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliographie}
+\bibliographystyle{ieeetr}
+\bibliography{references}
+\appendix
+\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{Annexe }}
+\input{annexes/reproducibility}
+\input{annexes/evidence}
+\end{document}
