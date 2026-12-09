@@ -1,0 +1,16 @@
+{
+  "source": "performance_4k.png",
+  "source_sha256": "7d3c3ff3adccced7e4d13b51d6288c294ece3da1d9001af037aa8c84c3d1ec5e",
+  "output": "performance-browser.png",
+  "output_size": [
+    4480,
+    2520
+  ],
+  "source_size": [
+    3840,
+    2160
+  ],
+  "scale": 1,
+  "style": "dark",
+  "interior_pixels_preserved": true
+}

@@ -20,7 +20,7 @@
 
 **Étudiant 1 : terminé et vérifié · Étudiant 2 : Deep Learning intégré · Étudiant 3 : application Streamlit livrée**
 
-[Démarrer](#demarrer) · [Étudiant 2 — MLP](#etudiant-2) · [Étudiant 3 — Streamlit](#etudiant-3) · [Contribuer](#contribuer) · [Résultats](#resultats)
+[Galerie 4K](#galerie-streamlit-4k) · [Démarrer](#demarrer) · [Étudiant 2 — MLP](#etudiant-2) · [Étudiant 3 — Streamlit](#etudiant-3) · [Contribuer](#contribuer) · [Résultats](#resultats)
 
 </div>
 
@@ -224,16 +224,39 @@ une sidebar rétractable, des panneaux analytiques et des états de focus/mouvem
 Les captures et contrôles actuels sont décrits dans le **[rapport visuel](docs/premium/README.md)**.
 Le [rapport de refonte précédent](docs/redesign/REDESIGN_REPORT.md) conserve les décisions analytiques.
 
-![Vue d’ensemble réelle](docs/premium/overview-desktop.png)
+<a id="galerie-streamlit-4k"></a>
+### L’application en images — captures 4K et mockups
+
+Quatre vues réelles de l’application, présentées dans des **mockups de navigateur**.
+Les captures originales mesurent **3840 × 2160 px** (DPR 2) ; les compositions mesurent
+**4480 × 2520 px** et conservent le contenu à son échelle native, sans agrandissement.
+Cliquer sur chaque image pour ouvrir la capture 4K originale.
+
+**Overview — contexte des machines et exploration des données**
+
+[![Mockup navigateur : vue Overview de MachineGuard AI](docs/showcase/streamlit-4k/mockups/overview-browser.png)](reports/latex/figures/streamlit/overview_4k.png)
+
+**Prediction — décisions indépendantes de Random Forest, SVM et MLP**
+
+[![Mockup navigateur : résultats des trois modèles et seuils de décision](docs/showcase/streamlit-4k/mockups/prediction-browser.png)](reports/latex/figures/streamlit/prediction_results_4k.png)
+
+**Model Performance — métriques historiques et analyse des erreurs**
+
+[![Mockup navigateur : performances historiques, erreurs et courbes des modèles](docs/showcase/streamlit-4k/mockups/performance-browser.png)](reports/latex/figures/streamlit/performance_4k.png)
+
+**About Project — méthodologie, données et limites**
+
+[![Mockup navigateur : méthodologie et provenance du projet MachineGuard AI](docs/showcase/streamlit-4k/mockups/about-browser.png)](reports/latex/figures/streamlit/about_4k.png)
+
+[Originaux et reproduction des mockups](docs/showcase/streamlit-4k/README.md).
+Les vues montrent un viewport de bureau ; ouvrir les originaux pour lire les détails.
 
 <details>
-<summary>Voir le formulaire, les résultats, les performances et la vue mobile</summary>
+<summary>Voir aussi le formulaire et la vue mobile</summary>
 
-![Formulaire réel](docs/premium/prediction-form-desktop.png)
-![Trois prédictions réelles](docs/premium/prediction-results-desktop.png)
-![Performances historiques](docs/premium/performance-desktop.png)
-![Méthodologie](docs/premium/about-desktop.png)
-![Vue mobile](docs/premium/overview-mobile.png)
+[![Formulaire de prédiction — capture originale 4K](reports/latex/figures/streamlit/prediction_filled_4k.png)](reports/latex/figures/streamlit/prediction_filled_4k.png)
+
+![Vue mobile réelle](docs/premium/overview-mobile.png)
 
 </details>
 

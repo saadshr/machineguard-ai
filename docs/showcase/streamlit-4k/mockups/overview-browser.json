@@ -1,0 +1,16 @@
+{
+  "source": "overview_4k.png",
+  "source_sha256": "0aad54857cb4e2953d567251a3ad2199882d6e996f710d9e027e1d340c0b78a2",
+  "output": "overview-browser.png",
+  "output_size": [
+    4480,
+    2520
+  ],
+  "source_size": [
+    3840,
+    2160
+  ],
+  "scale": 1,
+  "style": "dark",
+  "interior_pixels_preserved": true
+}

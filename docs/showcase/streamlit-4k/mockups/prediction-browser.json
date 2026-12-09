@@ -1,0 +1,16 @@
+{
+  "source": "prediction_results_4k.png",
+  "source_sha256": "dca0dfc0d1637d110ed37d0549f95ee53341102addf14fecf754d1a148d4a3d3",
+  "output": "prediction-browser.png",
+  "output_size": [
+    4480,
+    2520
+  ],
+  "source_size": [
+    3840,
+    2160
+  ],
+  "scale": 1,
+  "style": "dark",
+  "interior_pixels_preserved": true
+}

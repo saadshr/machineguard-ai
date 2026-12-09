@@ -1,0 +1,77 @@
+{
+  "source_commit": "d109d7a",
+  "source_capture_date": "2026-12-09",
+  "capture_evidence": "reports/latex/evidence/screenshots.json",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "dpr": 2
+  },
+  "description": "Existing real application captures; browser framing only. No new app capture or generative reconstruction.",
+  "images": [
+    {
+      "source": "reports/latex/figures/streamlit/overview_4k.png",
+      "source_sha256": "0aad54857cb4e2953d567251a3ad2199882d6e996f710d9e027e1d340c0b78a2",
+      "output": "overview-browser.png",
+      "output_size": [
+        4480,
+        2520
+      ],
+      "source_size": [
+        3840,
+        2160
+      ],
+      "scale": 1,
+      "style": "dark",
+      "interior_pixels_preserved": true
+    },
+    {
+      "source": "reports/latex/figures/streamlit/prediction_results_4k.png",
+      "source_sha256": "dca0dfc0d1637d110ed37d0549f95ee53341102addf14fecf754d1a148d4a3d3",
+      "output": "prediction-browser.png",
+      "output_size": [
+        4480,
+        2520
+      ],
+      "source_size": [
+        3840,
+        2160
+      ],
+      "scale": 1,
+      "style": "dark",
+      "interior_pixels_preserved": true
+    },
+    {
+      "source": "reports/latex/figures/streamlit/performance_4k.png",
+      "source_sha256": "7d3c3ff3adccced7e4d13b51d6288c294ece3da1d9001af037aa8c84c3d1ec5e",
+      "output": "performance-browser.png",
+      "output_size": [
+        4480,
+        2520
+      ],
+      "source_size": [
+        3840,
+        2160
+      ],
+      "scale": 1,
+      "style": "dark",
+      "interior_pixels_preserved": true
+    },
+    {
+      "source": "reports/latex/figures/streamlit/about_4k.png",
+      "source_sha256": "28d5bf8ed9e1253182e6dc518377777e4a9275501ad10774e848379f25649c95",
+      "output": "about-browser.png",
+      "output_size": [
+        4480,
+        2520
+      ],
+      "source_size": [
+        3840,
+        2160
+      ],
+      "scale": 1,
+      "style": "dark",
+      "interior_pixels_preserved": true
+    }
+  ]
+}
