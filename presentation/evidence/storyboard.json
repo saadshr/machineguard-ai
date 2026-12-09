@@ -1,0 +1,277 @@
+[
+  {
+    "slide": 1,
+    "section": "Couverture",
+    "title": "MachineGuard AI"
+  },
+  {
+    "slide": 2,
+    "section": "01   PROBLÈME INDUSTRIEL",
+    "title": "La maintenance se décide à partir d’informations de nature différente",
+    "subtitle": "De la réaction à la panne au suivi de l’état de fonctionnement",
+    "source": "Source : rapport final, chapitre 1",
+    "cues": [
+      "Présenter les stratégies comme des logiques de décision. Le projet classe un état courant. Il ne mesure pas un délai avant panne."
+    ]
+  },
+  {
+    "slide": 3,
+    "section": "01   PROBLÈME INDUSTRIEL",
+    "title": "Comment détecter un événement rare sans masquer les erreurs ?",
+    "subtitle": "Une question de classification binaire à partir de six attributs",
+    "source": "Source : rapport final, introduction et chapitre 1",
+    "cues": [
+      "Faire distinguer le classement des scores et la décision à seuil. Ni date de panne ni RUL."
+    ]
+  },
+  {
+    "slide": 4,
+    "section": "02   DONNÉES",
+    "title": "La classe panne représente seulement 3,39 % du dataset",
+    "subtitle": "AI4I 2020, jeu synthétique UCI de 10 000 observations",
+    "source": "Source : CSV AI4I 2020 et rapport final, chapitre 2",
+    "cues": [
+      "Une prédiction toujours normale atteindrait 96,61 % d’exactitude sur ce jeu complet. Cette référence révèle pourquoi l’accuracy seule est insuffisante."
+    ]
+  },
+  {
+    "slide": 5,
+    "section": "02   DONNÉES",
+    "title": "Six attributs décrivent chaque observation machine",
+    "subtitle": "Représentation physique conceptuelle, sans capteurs connectés au démonstrateur",
+    "source": "Source : dictionnaire AI4I 2020 et rapport final, chapitre 2",
+    "cues": [
+      "Le Type décrit une catégorie de qualité L/M/H. Les cinq mesures conservent leurs unités physiques. Aucun identifiant ou mode de panne ne devient prédicteur."
+    ]
+  },
+  {
+    "slide": 6,
+    "section": "02   DONNÉES",
+    "title": "Les mesures présentent des dépendances et des distributions distinctes",
+    "subtitle": "Les labels et valeurs atypiques restent conservés dans les analyses",
+    "source": "Source : figures authentiques du rapport final, chapitre 2",
+    "cues": [
+      "Les corrélations ne prouvent pas un mécanisme causal. Les 27 incohérences entre cible et modes sont documentées, sans nettoyage implicite."
+    ]
+  },
+  {
+    "slide": 7,
+    "section": "03   PRÉTRAITEMENT",
+    "title": "Le train fixe le prétraitement des six entrées vers huit caractéristiques",
+    "subtitle": "Split stratifié 70 / 15 / 15, graine 42",
+    "source": "Source : notebook 02, metadata et rapport final, chapitre 3",
+    "cues": [
+      "Le scaler voit uniquement les 7 000 observations de train. Le même transformateur s’applique aux trois modèles. Les poids de classe concernent l’apprentissage, sans changer le nombre de colonnes."
+    ]
+  },
+  {
+    "slide": 8,
+    "section": "04   MACHINE LEARNING",
+    "title": "RF et SVM abordent la non-linéarité avec deux mécanismes",
+    "subtitle": "Deux baselines sur les mêmes huit caractéristiques et les mêmes partitions",
+    "source": "Source : notebook 03 et rapport final, chapitre 3",
+    "cues": [
+      "Les points du schéma SVM sont conceptuels et ne représentent pas les observations du dataset. RF moyenne ses arbres, sans fusion avec SVM ou MLP."
+    ]
+  },
+  {
+    "slide": 9,
+    "section": "04   MACHINE LEARNING",
+    "title": "La validation sélectionne les candidats et les seuils",
+    "subtitle": "Trois candidats RF et trois SVM, recherche limitée",
+    "source": "Source : metadata ML et rapport final, chapitre 3",
+    "cues": [
+      "Le SVM gagne la sélection ML selon l’AP de validation. Le classement ultérieur du test ne remplace pas cette décision. La règle de seuil maximise F1 sous rappel de validation ≥ 0,80."
+    ]
+  },
+  {
+    "slide": 10,
+    "section": "05   DEEP LEARNING",
+    "title": "Le MLP explore des interactions apprises entre les caractéristiques",
+    "subtitle": "Une hypothèse de modélisation tabulaire à comparer aux baselines",
+    "source": "Source : notebook 04 et rapport final, chapitre 4",
+    "cues": [
+      "Introduire le MLP comme une famille supplémentaire. Ni mémoire temporelle, ni réseau convolutionnel, ni supériorité générale supposée."
+    ]
+  },
+  {
+    "slide": 11,
+    "section": "05   DEEP LEARNING",
+    "title": "Chaque neurone compose une somme pondérée et une activation",
+    "subtitle": "Les biais déplacent les activations et les non-linéarités enrichissent le réseau",
+    "source": "Source : rapport final, chapitre 4, Goodfellow et al. (2016)",
+    "cues": [
+      "Les connexions représentent des poids entraînables. ReLU vaut max(0,z). La sigmoid produit un score entre 0 et 1, distinct d’une garantie de calibration."
+    ]
+  },
+  {
+    "slide": 12,
+    "section": "05   DEEP LEARNING",
+    "title": "Trois architectures réelles, une référence compacte de 833 paramètres",
+    "subtitle": "Couches cachées ReLU, sortie sigmoid. Les tailles indiquent toutes les unités",
+    "source": "Source : notebook 04 et configuration Keras sauvegardée",
+    "cues": [
+      "Le dropout intervient après la première couche cachée. Les couches cachées utilisent ReLU, la sortie sigmoid. V2 : 2 689 paramètres, Adam 0,001, batch 64, maximum 100 époques. V3 : 961 paramètres, Adam 0,0005, batch 16, maximum 50 époques."
+    ]
+  },
+  {
+    "slide": 13,
+    "section": "05   DEEP LEARNING",
+    "title": "L’apprentissage minimise la BCE, puis restaure les meilleurs poids",
+    "subtitle": "Early Stopping sur val_loss, patience 10",
+    "source": "Source : notebook 04, cellule 5, lignes exactes",
+    "cues": [
+      "Expliquer forward, coût pondéré, rétropropagation, Adam puis validation. Le code affiché est une sélection de lignes exactes, sans réécriture. La sélection d’architecture utilise ensuite l’AP de validation."
+    ]
+  },
+  {
+    "slide": 14,
+    "section": "05   DEEP LEARNING",
+    "title": "V1 obtient la meilleure AP de validation parmi les trois MLP",
+    "subtitle": "Le choix porte sur les scores de validation après restauration des poids",
+    "source": "Source : metadata DL et rapport final, tableau 4.1",
+    "cues": [
+      "Le faible écart entre V1 et V2 ne prouve pas une différence statistique générale. V1 exécute 57 époques et restaure la 47e. V3 atteint son maximum de 50 époques."
+    ]
+  },
+  {
+    "slide": 15,
+    "section": "05   DEEP LEARNING",
+    "title": "Le modèle livré conserve le lien entre poids, seuil et empreinte",
+    "subtitle": "V1 devient le seul réseau chargé par l’application",
+    "source": "Source : modèle Keras, metadata et rapport final, chapitre 4",
+    "cues": [
+      "Le seuil se choisit sur validation après restauration des poids. Aucun nouveau fit après ce choix. L’empreinte associe l’artefact effectivement chargé aux metadata."
+    ]
+  },
+  {
+    "slide": 16,
+    "section": "06   TEST HISTORIQUE",
+    "title": "RF et V1 détectent 43 des 51 pannes avec des fausses alertes proches",
+    "subtitle": "Comparaison sur les mêmes 1 500 observations, seuils de validation figés",
+    "source": "Source : résultats réconciliés et rapport final, tableaux 5.1–5.2",
+    "cues": [
+      "RF et MLP ont 8 faux négatifs. Les dénominateurs sont 51 pannes et 1 449 observations normales. Le SVM en manque 11. Aucune somme monétaire n’est associée aux erreurs."
+    ]
+  },
+  {
+    "slide": 17,
+    "section": "06   TEST HISTORIQUE",
+    "title": "La matrice de confusion relie chaque métrique à des observations",
+    "subtitle": "Classe positive : panne, valeurs brutes, mêmes lignes de test",
+    "source": "Source : rapport final, chapitre 5 et CSV de comparaison",
+    "cues": [
+      "Précision = TP/(TP+FP), rappel = TP/(TP+FN), F1 combine précision et rappel. ROC-AUC et AP utilisent les scores continus. L’AP est celle de scikit-learn, sans intégration trapézoïdale."
+    ]
+  },
+  {
+    "slide": 18,
+    "section": "06   INTERPRÉTATION",
+    "title": "Les résultats décrivent un benchmark, la généralisation reste à établir",
+    "subtitle": "Une démonstration de méthode avec des limites explicites",
+    "source": "Source : rapport final, limites scientifiques et conclusion",
+    "cues": [
+      "Une panne de plus ou de moins modifie le rappel de 1/51, soit environ 1,96 point. Le test a été consulté historiquement. La validation des choix actuels n’efface pas cette exposition passée."
+    ]
+  },
+  {
+    "slide": 19,
+    "section": "07   ARCHITECTURE LOGICIELLE",
+    "title": "L’application transforme une observation une seule fois",
+    "subtitle": "Les artefacts sauvegardés et les contrats encadrent les trois inférences",
+    "source": "Source : app_src et rapport final, chapitre 6",
+    "cues": [
+      "Présenter les couches de validation, transformation et inférence. Le cache charge les ressources, les erreurs restent explicites. La présentation ne modifie aucun code applicatif."
+    ]
+  },
+  {
+    "slide": 20,
+    "section": "07   APPLICATION STREAMLIT",
+    "title": "Quatre pages relient l’exploration aux preuves de performance",
+    "subtitle": "Captures réelles 4K, cadres PowerPoint éditables, contenus non déformés",
+    "source": "Source : captures applicatives vérifiées du 9 décembre 2026",
+    "cues": [
+      "Présenter les quatre rôles, pas chaque détail de chaque capture. Les vues constituent des fenêtres de bureau et la page peut continuer en dessous. Les captures ne prouvent aucun déploiement industriel."
+    ]
+  },
+  {
+    "slide": 21,
+    "section": "07   DÉMONSTRATION",
+    "title": "Les trois modèles peuvent diverger sur une même observation",
+    "subtitle": "Chaque modèle applique son propre score et son propre seuil de validation",
+    "source": "Source : cas du rapport final, chapitre 6, capture réelle",
+    "cues": [
+      "Les scores affichés sont ceux de la capture réelle. Ils ne s’additionnent pas et ne sont pas comparables comme une probabilité calibrée commune. Aucun vote majoritaire n’est produit."
+    ]
+  },
+  {
+    "slide": 22,
+    "section": "08   CONCLUSION",
+    "title": "Une chaîne d’ingénierie complète, avec des limites mesurables",
+    "subtitle": "Des données synthétiques à une aide à la décision interactive",
+    "source": "Source : rapport final, audit de tests et conclusion",
+    "cues": [
+      "Les 31 tests sont ceux de la suite existante documentée dans l’audit, pas une nouvelle exécution pour cette présentation. Les perspectives exigent de nouvelles données et une validation indépendante."
+    ]
+  },
+  {
+    "slide": 23,
+    "section": "DISCUSSION",
+    "title": "Questions et discussion",
+    "subtitle": "Données, architecture MLP, seuils ou mise en application",
+    "source": "Source : synthèse du projet MachineGuard AI",
+    "cues": [
+      "Conclusion orale : MachineGuard AI demonstrates an end-to-end engineering workflow connecting industrial data, machine learning, deep learning and interactive decision support. Inviter le jury à discuter la conception des MLP et les limites du protocole."
+    ]
+  },
+  {
+    "slide": 24,
+    "section": "ANNEXE A   APPRENTISSAGE",
+    "title": "Les courbes historiques complètent la sélection des MLP",
+    "subtitle": "Perte et exactitude train / validation, figure originale du notebook 04",
+    "source": "Source : figure 13 du notebook 04, rapport final, chapitre 4",
+    "cues": [
+      "Les séries brutes ne sont pas exportées. La figure reste une image originale et ne devient pas un graphique reconstruit. Les pertes train pondérée et validation ne sont pas strictement identiques."
+    ]
+  },
+  {
+    "slide": 25,
+    "section": "ANNEXE B   COURBES DE CLASSEMENT",
+    "title": "L’AP complète la ROC-AUC pour une classe positive rare",
+    "subtitle": "Scores réconciliés sur le test historique, aucun lissage artificiel",
+    "source": "Source : rapport final, figures ROC et précision-rappel",
+    "cues": [
+      "L’AP de référence d’un classement aléatoire se rapproche de la prévalence 51/1500 = 3,4 %. ROC-AUC peut rester élevée alors que la précision des alertes est limitée. Les trois valeurs AP restent celles du CSV."
+    ]
+  },
+  {
+    "slide": 26,
+    "section": "ANNEXE C   INTERPRÉTATION",
+    "title": "L’importance RF décrit les variables utilisées par les arbres",
+    "subtitle": "Diminution d’impureté sur l’entraînement, sans interprétation causale",
+    "source": "Source : forêt sauvegardée et rapport final, figure 5.7",
+    "cues": [
+      "Les variables continues et corrélées peuvent être favorisées. Ces importances ne sont pas des contributions SHAP, ni une explication locale du MLP ou du SVM."
+    ]
+  },
+  {
+    "slide": 27,
+    "section": "ANNEXE D   SOURCES",
+    "title": "Les résultats et les ressources restent traçables",
+    "subtitle": "Les notes de chaque diapositive identifient ses preuves",
+    "source": "Source : rapport final, bibliographie, dépôt et crédits photographiques",
+    "cues": [
+      "Les sources du rapport restent la référence principale. Les logos sont les fichiers authentiques du dépôt. La photographie utilisateur guide seulement la structure de couverture et n’est pas intégrée au deck. La capture About ne montre pas l’ancien crédit en bas de page. Attribution confirmée : Hassan Elhajjam, application."
+    ]
+  },
+  {
+    "slide": 28,
+    "section": "ANNEXE E   STRUCTURE DU DATASET",
+    "title": "Les catégories et modes décrivent des populations différentes",
+    "subtitle": "Les modes de panne sont exclus des prédicteurs et ne sont pas mutuellement exclusifs",
+    "source": "Source : CSV AI4I 2020, statistiques du rapport, chapitre 2",
+    "cues": [
+      "L/M/H contient respectivement 6 000, 2 997 et 1 003 observations. La prévalence est 3,92 %, 2,77 % et 2,09 %. Les indicateurs de mode ne se somment pas en 339 pannes. Les incohérences sont conservées. TWF : usure, HDF : dissipation thermique, PWF : puissance, OSF : surcharge, RNF : aléatoire."
+    ]
+  }
+]

@@ -1,0 +1,273 @@
+{
+  "primary_report_pages": 70,
+  "source_commit": "f67545c",
+  "read_only": true,
+  "retraining": false,
+  "files": {
+    "reports/latex/output/MachineGuard_AI_Rapport_Final.pdf": "7cadcf81bbe966dd5362171bcf3eb7d505fe5d944a18d277b274529c9d623f8f",
+    "results/metadata.json": "4e72abe0e72d8c215ae495117ac0a5e9bae2d5026a533541300a07b996aab893",
+    "results/ml_vs_dl_comparison.csv": "5f4cc26757bffb5c8f3500e2048d1e0859cfc1e24671058ae003b36cc103cf55",
+    "reports/latex/evidence/statistics.json": "1a5490ea132d671089d99b63719e1b965b8d3cbdc3059ad168f97c36c1545bac",
+    "models/best_mlp_model.keras": "23f84acb1dc5e22642ce416faefe688578488a0f768ed3b013c858db8e38900c",
+    "data/raw/ai4i2020.csv": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+    "notebooks/01_eda.ipynb": "165d050931095b9d20bda812693dc42032de1e87ae1bd67d207e35127b565f35",
+    "notebooks/02_preprocessing.ipynb": "ea209a17d054fb87f949e40eb2010f7eb3ae0cdf6712d58d19d85e04bcb16f5f",
+    "notebooks/03_machine_learning.ipynb": "c68ac4d40c659d264362c7f23217332d243754a899515032d36438de2d3e8b65",
+    "notebooks/04_deep_learning.ipynb": "b33a2fd88fa310b13e39aec4978ec788f8daf837c19cc4eafe792bb8dc852707",
+    "app_src/__init__.py": "7b808b8b5cc03113589ca9c551155e9140f69362d08006b24323924f38a6e5a9",
+    "app_src/analytics.py": "de24403ca2c600d4e006994b625792a16667644eb6e9f26416e1c85fdcc0f94a",
+    "app_src/artifacts.py": "0a31c99af0d414f23f158cff11df756450c5f8e9742043d45c37608135491948",
+    "app_src/config.py": "2ec6f21c8c784d2e7754b2a8ead44460205d8cc8cbedc63ac5e4ab5a73aa3d44",
+    "app_src/inference.py": "c76b3c0251cf3b4ca84781380078f00480cb731b3e883c0c872a9f224c2be3ab",
+    "app_src/ui_components.py": "2f9ae03b6e990d2f70027b3145a683667fe79c79506ba03379c7ab2e2c4caa77",
+    "app_src/validation.py": "35f3e6bf4a90578b85767a432db8b1fc20117a6ad52cb67f9814a4b5f7403045",
+    "app_src/views.py": "bdbc5759712219fe46e530b81f4e77d65e13dc4063cc846c489f0e55f6f2109f",
+    "reports/latex/figures/streamlit/about_4k.png": "28d5bf8ed9e1253182e6dc518377777e4a9275501ad10774e848379f25649c95",
+    "reports/latex/figures/streamlit/about_provenance_4k.png": "c2e8b97ac71a110ec1d8c7366f26debdbb75dfac1a1262057a8b0811b0124c9d",
+    "reports/latex/figures/streamlit/about_training_4k.png": "a97494c4cd53bdd851c5f16fb0dd9d7f9ba3f8fac264d52bce390b10e0e7f9d1",
+    "reports/latex/figures/streamlit/confusion_4k.png": "28f0efc37c58b1f366cf8f7c25479255fe2a9221b60dfe64bb12169f326e2b12",
+    "reports/latex/figures/streamlit/importance_4k.png": "508a43b43b2ba94bf0279617d259cdff749b7015f0eeea1821bc692141917e13",
+    "reports/latex/figures/streamlit/operating_envelope_4k.png": "332a493d2fc510f4a03121f5952fb4f1835d4b89ecba1afc8c5a3395d9c11125",
+    "reports/latex/figures/streamlit/overview_4k.png": "0aad54857cb4e2953d567251a3ad2199882d6e996f710d9e027e1d340c0b78a2",
+    "reports/latex/figures/streamlit/overview_statistics_4k.png": "fc4eb85b6bc37805c5303c677807860f6af7f29f80693170e74ef681ff8d22b1",
+    "reports/latex/figures/streamlit/performance_4k.png": "7d3c3ff3adccced7e4d13b51d6288c294ece3da1d9001af037aa8c84c3d1ec5e",
+    "reports/latex/figures/streamlit/pr_4k.png": "d591f04bff9d4affed1d530d92a274b33367c476519afc0670540009f3b3992c",
+    "reports/latex/figures/streamlit/prediction_filled_4k.png": "3cd22410772c5c986dad809933b3d0fbe68239ae07cae190d27f5ed4616acc17",
+    "reports/latex/figures/streamlit/prediction_initial_4k.png": "c3a4e1c74c397ba8a1f831bc1407abde931bbda4f61e0ccf3fc545ded68cfae0",
+    "reports/latex/figures/streamlit/prediction_results_4k.png": "dca0dfc0d1637d110ed37d0549f95ee53341102addf14fecf754d1a148d4a3d3",
+    "reports/latex/figures/streamlit/roc_4k.png": "e9427d4255a125fdfa0d64c2919719f4049e1749ea8c1e17af8a14c0b1333cad"
+  },
+  "metric_rows": [
+    {
+      "model": "random_forest",
+      "split": "test",
+      "threshold": "0.125",
+      "accuracy": "0.9506666666666667",
+      "precision": "0.3944954128440367",
+      "recall": "0.8431372549019608",
+      "f1": "0.5375",
+      "roc_auc": "0.9779699319341264",
+      "pr_auc": "0.749902029161515",
+      "tn": "1383",
+      "fp": "66",
+      "fn": "8",
+      "tp": "43",
+      "training_seconds": "2.3676630000118166"
+    },
+    {
+      "model": "svm",
+      "split": "test",
+      "threshold": "0.119896445084597",
+      "accuracy": "0.9386666666666666",
+      "precision": "0.3305785123966942",
+      "recall": "0.7843137254901961",
+      "f1": "0.46511627906976744",
+      "roc_auc": "0.9670834517381832",
+      "pr_auc": "0.6208205168710339",
+      "tn": "1368",
+      "fp": "81",
+      "fn": "11",
+      "tp": "40",
+      "training_seconds": "3.854080899967812"
+    },
+    {
+      "model": "mlp",
+      "split": "test",
+      "threshold": "0.6173216700553894",
+      "accuracy": "0.9493333333333334",
+      "precision": "0.38738738738738737",
+      "recall": "0.8431372549019608",
+      "f1": "0.5308641975308642",
+      "roc_auc": "0.9720564554324145",
+      "pr_auc": "0.6694241372939513",
+      "tn": "1381",
+      "fp": "68",
+      "fn": "8",
+      "tp": "43",
+      "training_seconds": "46.17677679999906"
+    }
+  ],
+  "keras_layers": [
+    {
+      "module": "keras.layers",
+      "class_name": "InputLayer",
+      "config": {
+        "batch_shape": [
+          null,
+          8
+        ],
+        "dtype": "float32",
+        "sparse": false,
+        "ragged": false,
+        "name": "input_layer",
+        "optional": false
+      },
+      "registered_name": null
+    },
+    {
+      "module": "keras.layers",
+      "class_name": "Dense",
+      "config": {
+        "name": "dense",
+        "trainable": true,
+        "dtype": {
+          "module": "keras",
+          "class_name": "DTypePolicy",
+          "config": {
+            "name": "float32"
+          },
+          "registered_name": null
+        },
+        "units": 32,
+        "activation": "relu",
+        "use_bias": true,
+        "kernel_initializer": {
+          "module": "keras.initializers",
+          "class_name": "GlorotUniform",
+          "config": {
+            "seed": null,
+            "input_axes": null,
+            "output_axes": null
+          },
+          "registered_name": null
+        },
+        "bias_initializer": {
+          "module": "keras.initializers",
+          "class_name": "Zeros",
+          "config": {},
+          "registered_name": null
+        },
+        "kernel_regularizer": null,
+        "bias_regularizer": null,
+        "kernel_constraint": null,
+        "bias_constraint": null,
+        "quantization_config": null
+      },
+      "registered_name": null,
+      "build_config": {
+        "input_shape": [
+          null,
+          8
+        ]
+      }
+    },
+    {
+      "module": "keras.layers",
+      "class_name": "Dropout",
+      "config": {
+        "name": "dropout",
+        "trainable": true,
+        "dtype": {
+          "module": "keras",
+          "class_name": "DTypePolicy",
+          "config": {
+            "name": "float32"
+          },
+          "registered_name": null,
+          "shared_object_id": 3069652740592
+        },
+        "rate": 0.2,
+        "seed": null,
+        "noise_shape": null
+      },
+      "registered_name": null
+    },
+    {
+      "module": "keras.layers",
+      "class_name": "Dense",
+      "config": {
+        "name": "dense_1",
+        "trainable": true,
+        "dtype": {
+          "module": "keras",
+          "class_name": "DTypePolicy",
+          "config": {
+            "name": "float32"
+          },
+          "registered_name": null,
+          "shared_object_id": 3069652740592
+        },
+        "units": 16,
+        "activation": "relu",
+        "use_bias": true,
+        "kernel_initializer": {
+          "module": "keras.initializers",
+          "class_name": "GlorotUniform",
+          "config": {
+            "seed": null,
+            "input_axes": null,
+            "output_axes": null
+          },
+          "registered_name": null
+        },
+        "bias_initializer": {
+          "module": "keras.initializers",
+          "class_name": "Zeros",
+          "config": {},
+          "registered_name": null
+        },
+        "kernel_regularizer": null,
+        "bias_regularizer": null,
+        "kernel_constraint": null,
+        "bias_constraint": null,
+        "quantization_config": null
+      },
+      "registered_name": null,
+      "build_config": {
+        "input_shape": [
+          null,
+          32
+        ]
+      }
+    },
+    {
+      "module": "keras.layers",
+      "class_name": "Dense",
+      "config": {
+        "name": "dense_2",
+        "trainable": true,
+        "dtype": {
+          "module": "keras",
+          "class_name": "DTypePolicy",
+          "config": {
+            "name": "float32"
+          },
+          "registered_name": null,
+          "shared_object_id": 3069652740592
+        },
+        "units": 1,
+        "activation": "sigmoid",
+        "use_bias": true,
+        "kernel_initializer": {
+          "module": "keras.initializers",
+          "class_name": "GlorotUniform",
+          "config": {
+            "seed": null,
+            "input_axes": null,
+            "output_axes": null
+          },
+          "registered_name": null
+        },
+        "bias_initializer": {
+          "module": "keras.initializers",
+          "class_name": "Zeros",
+          "config": {},
+          "registered_name": null
+        },
+        "kernel_regularizer": null,
+        "bias_regularizer": null,
+        "kernel_constraint": null,
+        "bias_constraint": null,
+        "quantization_config": null
+      },
+      "registered_name": null,
+      "build_config": {
+        "input_shape": [
+          null,
+          16
+        ]
+      }
+    }
+  ],
+  "known_divergence": "Historical UI assigns contribution 3 to Saad; confirmed author Hassan Elhajjam is used in editable slide text. Original screenshots remain intact."
+}
