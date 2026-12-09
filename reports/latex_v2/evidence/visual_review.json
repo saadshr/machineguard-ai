@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-09",
+  "reviewed_pdf": "output/MachineGuard_AI_Rapport_V2_saad_template.pdf",
+  "pages_reviewed": 67,
+  "method": "All 67 pages rendered at 1150 px and inspected on eight contact sheets; pages 1, 42, 53 and 57 additionally rendered and inspected at 2200 px.",
+  "checks": ["cover metadata and logos", "page boundaries and spacing", "tables and equations", "figures and captions", "application screenshots", "bibliography"],
+  "layout_issues_observed": [],
+  "limitations": "Source screenshots retain their original viewport framing. Visual review is a human-style inspection, not institutional certification."
+}

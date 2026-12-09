@@ -1,0 +1,28 @@
+% Adapt names/layout hooks only; never edit the shared V1 prose or data.
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{xurl}
+\makeatletter
+\def\input@path{{../latex/}}
+\makeatother
+\graphicspath{{../latex/}}
+\lstset{inputpath=../latex/,basicstyle=\ttfamily\footnotesize,
+ breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,
+ frame=single,rulecolor=\color{gold},captionpos=b,tabsize=4,
+ aboveskip=1em,belowskip=1em}
+\newenvironment{english}{\begin{otherlanguage}{english}}{\end{otherlanguage}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source : #1.}}}
+\newcommand{\reportfigure}[4][.94]{%
+ \begin{figure}[H]\centering
+ \includegraphics[width=#1\linewidth,height=.60\textheight,keepaspectratio]{figures/#2}
+ \caption{#3}\label{fig:#4}\end{figure}}
+\newcommand{\codepath}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\unnumchapter}[1]{\chapter*{#1}\markboth{#1}{}\addcontentsline{toc}{chapter}{#1}}
+% Preserve V1 cite calls while rendering readable author-year citations.
+\renewcommand{\cite}[1]{\unskip\nobreakspace\parencite{#1}}
+\hypersetup{pdftitle={MachineGuard AI — Rapport d'ingénierie — V2 saad\_template},
+ pdfsubject={Même contenu que la V1 ; présentation saad\_template},
+ pdfkeywords={maintenance, Random Forest, SVM, MLP, Streamlit, ENSAM Rabat}}

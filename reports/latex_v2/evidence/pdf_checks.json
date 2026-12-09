@@ -1,0 +1,23 @@
+{
+  "pages": 67,
+  "format": "A4",
+  "bytes": 7487288,
+  "sha256": "660573b9b961fcb315f50177a5c340aa15e682fce30102f5a644c5073029bb9d",
+  "metadata": {
+    "/Producer": "MiKTeX pdfTeX-1.40.29",
+    "/Author": "Saad Sahraoui; Hamid Belhous; Hassan Elhajjam",
+    "/Title": "MachineGuard AI — Rapport d'ingénierie — V2 saad_template",
+    "/Subject": "Même contenu que la V1 ; présentation saad_template",
+    "/Creator": "LaTeX with hyperref",
+    "/Keywords": "maintenance, Random Forest, SVM, MLP, Streamlit, ENSAM Rabat",
+    "/CreationDate": "D:20261209025137Z",
+    "/ModDate": "D:20261209025137Z",
+    "/Trapped": "/False",
+    "/PTEX.Fullbanner": "This is MiKTeX-pdfTeX 4.27.0 (1.40.29)"
+  },
+  "internal_links_verified": 306,
+  "named_destinations": 279,
+  "minimum_extracted_characters_per_page": 337,
+  "blocking_latex_warnings": [],
+  "bibliography_keys_verified": 18
+}

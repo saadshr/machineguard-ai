@@ -1,0 +1,24 @@
+{
+  "all_checks_passed": true,
+  "v1_files_unchanged": 122,
+  "external_template_files_unchanged": 70,
+  "protected_scientific_files_unchanged": 32,
+  "installed_skill_files_verified": 13,
+  "shared_inputs_in_order": [
+    "chapters/frontmatter",
+    "glossary",
+    "chapters/00_introduction",
+    "chapters/01_industrial_context",
+    "chapters/02_dataset_eda",
+    "chapters/03_preprocessing_ml",
+    "chapters/04_deep_learning",
+    "chapters/05_evaluation",
+    "chapters/06_streamlit",
+    "chapters/07_conclusion",
+    "annexes/reproducibility",
+    "annexes/evidence"
+  ],
+  "figure_calls": 41,
+  "bibliography_entries": 18,
+  "scope": "Identical shared source bytes and assets; presentation, citations and pagination differ."
+}

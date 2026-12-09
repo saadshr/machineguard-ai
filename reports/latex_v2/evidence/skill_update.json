@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-09",
+  "skill": "ensam-engineering-report",
+  "installedAt": "C:\\Users\\hp\\.codex\\skills\\ensam-engineering-report",
+  "templates": [
+    "ensam_rabat",
+    "saad_template"
+  ],
+  "updates": [
+    {
+      "file": "SKILL.md",
+      "sha256": "9463e2ff7d9fa2a15f08178318356894354b230de70cb671721ae8ac8108d9fc"
+    },
+    {
+      "file": "agents/openai.yaml",
+      "sha256": "981715636b8fa9424a3b3b535659c68ac329bcb8e20a8c50cdf49bae5610fbe6"
+    },
+    {
+      "file": "references/modele_rabat.md",
+      "sha256": "abff0666b8ab6419b9b53e5ccd8f81664fbd71aea45d1e5366851137e13fca07"
+    },
+    {
+      "file": "references/saad_template.md",
+      "sha256": "b89784f111d2bb097912f51cdd93d6ca67252e292cc9f3d644b4b48f2c5de9ce"
+    },
+    {
+      "file": "assets/saad_template/.gitignore",
+      "sha256": "16d2a997ca1aeb5fa9a542f2bd9ac9b51a1960b89632f952280eccc81fa2fd7c"
+    },
+    {
+      "file": "assets/saad_template/content.tex",
+      "sha256": "c9c4ebed02f8452d64f0a7615962f8862d39419993605862a8c019d95c2e43e3"
+    },
+    {
+      "file": "assets/saad_template/cover.tex",
+      "sha256": "d6771e47bbc7f595b3aeeb48141bb941c155422a6538f16eae58a0e92f7c1344"
+    },
+    {
+      "file": "assets/saad_template/main.tex",
+      "sha256": "f428965d3bcb48e830b6de77b9fe57d63a97ea8f781f9986e519f3ecbdb94153"
+    },
+    {
+      "file": "assets/saad_template/metadata.tex",
+      "sha256": "4d4fc8308250ab5e0a04781db2b8d66f2f17b4ddf079bde6156e08534ecae639"
+    },
+    {
+      "file": "assets/saad_template/preamble.tex",
+      "sha256": "0c731e5826f7c4e39ddcbab481cd74b81439e0688476994765cf836971417a87"
+    },
+    {
+      "file": "assets/saad_template/references.bib",
+      "sha256": "332ec90e112a9b6c798f251261dda23a9c190ad1441414ef8e8c7851a52c2434"
+    },
+    {
+      "file": "assets/saad_template/logos/logo_ensam_rabat.png",
+      "sha256": "9a2607c1b7c41a7d9ef486d1ace27d20f9544767db2dcc049214f422cd27349c"
+    },
+    {
+      "file": "assets/saad_template/logos/logo_um5.png",
+      "sha256": "27532435b3a4b467e0b293d08e02126b1e538b7fbed5438fbafd4ff85958780a"
+    }
+  ],
+  "preserved": "Existing unrelated skill files and invocation policy unchanged",
+  "validation": "quick_validate plus real V2 compilation and routing/assets checks",
+  "backup": "Local ignored backup retained in .work/skill-before-saad-template"
+}
