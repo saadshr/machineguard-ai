@@ -1,0 +1,24 @@
+{
+  "checks_passed": true,
+  "slides": 28,
+  "native_charts": 7,
+  "embedded_chart_workbooks": 7,
+  "slides_with_notes": 28,
+  "slides_with_native_fade": 28,
+  "editable_slide_shapes": 549,
+  "native_chart_data_matches_sources": 7,
+  "saved_keras_dense_units": [
+    32,
+    16,
+    1
+  ],
+  "saved_keras_parameters": 833,
+  "protected_scientific_files_unchanged": 32,
+  "audited_source_files_unchanged": 32,
+  "pptx_sha256": "0ef626169228831782cb968a70ce3eb2a340bbbfcc632ec652135d2b34265604",
+  "pdf_sha256": "0459594e167d97209e9bf7782bce253eb76cf0b2647463c8026ad9c18a1a09f4",
+  "pdf_pages": 28,
+  "visual_review": "See presentation_audit.md",
+  "native_powerpoint_application_opened": true,
+  "validation_engine": "Artifact Tool package validation, native workbook contracts, saved PPTX reimport and native Microsoft PowerPoint PDF export"
+}
