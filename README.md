@@ -2,6 +2,8 @@
 
 # MachineGuard AI
 
+[Présentation finale (PDF)](presentation/MachineGuard_AI_Presentation_finale_Saad_Sahraoui_Hassan_Hamid.pdf) · [Source PowerPoint finale](presentation/MachineGuard_AI_Presentation_finale_Saad_Sahraoui_Hassan_Hamid.pptx.pptx) · [Rapport technique (PDF)](reports/latex/output/MachineGuard_AI_Rapport_Final.pdf)
+
 
 ### Industrial Predictive Maintenance
 

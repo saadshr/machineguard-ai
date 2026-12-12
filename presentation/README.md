@@ -1,5 +1,16 @@
 # MachineGuard AI — présentation d'ingénierie
 
+## Présentation finale remise
+
+- [Présentation finale — PDF consultable sur GitHub](MachineGuard_AI_Presentation_finale_Saad_Sahraoui_Hassan_Hamid.pdf)
+- [Présentation finale — PowerPoint éditable](MachineGuard_AI_Presentation_finale_Saad_Sahraoui_Hassan_Hamid.pptx.pptx)
+
+Version finale fournie par le propriétaire, publiée le 12 décembre 2026. Le PDF de 28 pages a été exporté depuis ce fichier avec Microsoft PowerPoint 16.0, en lecture seule, sans modification du PPTX. Le double suffixe `.pptx.pptx` du fichier fourni est conservé. Le PDF permet une consultation statique ; animations et notes du présentateur restent dans le PowerPoint.
+
+## Version de travail précédente et reproduction
+
+Les liens et notes ci-dessous décrivent la version générée antérieure ; la remise finale est accessible ci-dessus.
+
 - [PowerPoint éditable](MachineGuard_AI_Presentation.pptx)
 - [PDF de lecture](MachineGuard_AI_Presentation.pdf)
 - [Aperçu global](evidence/montage_overview.png)
@@ -38,4 +49,4 @@ Le script lit les sources, génère le PPTX, ajoute les fondus et les notes de s
 
 La remise finale exige de rendre le PDF et de revoir toutes les diapositives. Le dossier `evidence/` conserve les empreintes des sources, les architectures effectivement lues, le storyboard et l'audit. Les vérifications ne constituent pas une certification scientifique ou institutionnelle. Aucun entraînement ni nouvelle exécution de la suite applicative n'est revendiqué pour cette présentation.
 
-Cette tâche ne publie rien sur GitHub. L'application, les modèles et les rapports existants restent inchangés.
+La présentation finale est publiée sur GitHub avec son export PDF. L'application, les modèles et les rapports existants restent inchangés.
