@@ -20,9 +20,9 @@
 [![Seaborn](https://img.shields.io/badge/Seaborn-0.13.2-4C72B0?style=flat-square)](https://seaborn.pydata.org/)
 [![Git](https://img.shields.io/badge/Git-Collaboration-F05032?style=flat-square&logo=git&logoColor=white)](https://git-scm.com/)
 
-**Étudiant 1 : terminé et vérifié · Étudiant 2 : Deep Learning intégré · Étudiant 3 : application Streamlit livrée**
+**Projet académique terminé — Data Science, Machine Learning, Deep Learning et application Streamlit livrés.**
 
-[Galerie 4K](#galerie-streamlit-4k) · [Démarrer](#demarrer) · [Étudiant 2 — MLP](#etudiant-2) · [Étudiant 3 — Streamlit](#etudiant-3) · [Contribuer](#contribuer) · [Résultats](#resultats)
+[Galerie 4K](#galerie-streamlit-4k) · [Démarrer](#demarrer) · [Deep Learning — MLP](#etudiant-2) · [Application Streamlit](#etudiant-3) · [Contribuer](#contribuer) · [Résultats](#resultats)
 
 </div>
 
@@ -32,17 +32,28 @@ et le [rapport d’audit global ML/DL](results/FINAL_ML_DL_AUDIT_REPORT.md).
 ---
 
 > [!IMPORTANT]
-> **Pour les deux camarades : les données préparées et les modèles ML sont déjà livrés.**
-> Cloner le dépôt, installer l’environnement et vérifier les artefacts suffit pour commencer.
-> Il n’est pas nécessaire de relancer les notebooks 01 à 03 ni de réentraîner Random Forest ou SVM.
+> **La version finale du projet est disponible.**
+> Les données préparées, les modèles RF/SVM/MLP, leur comparaison, l’application Streamlit, le rapport et la présentation finale sont livrés.
+> Pour utiliser l’application, cloner le dépôt et installer `requirements-app.txt` ; aucun réentraînement n’est nécessaire.
 
 Le projet détecte la **panne courante** à partir de six attributs du dataset synthétique AI4I 2020.
 Il s’agit d’un projet académique Industry 4.0, sans estimation de date de panne ni de Remaining Useful Life.
 La contribution livrée couvre l’EDA, le preprocessing, les splits partagés, Random Forest, SVM, trois architectures MLP et leur comparaison.
 Les trois MLP TensorFlow/Keras de Hamid sont intégrés et évalués ; **l’application Streamlit est livrée**.
 
+### Livrables finaux disponibles
+
+- Données préparées, préprocesseur, splits communs et notebooks 01 à 04.
+- Modèles Random Forest, SVM et MLP, avec seuils et metadata ; [comparaison ML/DL](results/ml_vs_dl_comparison.csv).
+- [Application Streamlit à quatre pages](docs/STREAMLIT_APPLICATION_GUIDE.md), avec inférence locale et exploration des résultats.
+- [Rapport technique final (PDF)](reports/latex/output/MachineGuard_AI_Rapport_Final.pdf).
+- [Présentation finale (PDF)](presentation/MachineGuard_AI_Presentation_finale_Saad_Sahraoui_Hassan_Hamid.pdf) et [source PowerPoint](presentation/MachineGuard_AI_Presentation_finale_Saad_Sahraoui_Hassan_Hamid.pptx.pptx).
+
+Le projet est terminé dans son périmètre académique. Il ne s’agit pas d’un système industriel déployé ;
+les limites du benchmark et les perspectives de recherche sont détaillées en section 12.
+
 <a id="demarrer"></a>
-## 1. Démarrer — procédure commune aux deux camarades
+## 1. Démarrer — installation et vérification des artefacts
 
 ### Étape 1 — Préparer l’accès et les outils
 
@@ -148,12 +159,12 @@ for name in ("random_forest", "svm"):
 print("OK : splits, empreinte UCI, preprocessor, modeles et seuils disponibles.")
 ```
 
-Si le message `OK` apparaît, passer directement à **sa section de travail** ci-dessous.
+Si le message `OK` apparaît, les artefacts ML sont utilisables. Consulter la section **Application Streamlit** pour lancer l’interface, ou la section **Deep Learning** pour reproduire les expériences MLP.
 Les dépendances communes sont fixées dans `requirements.txt` ; les fichiers joblib nécessitent
 notamment **scikit-learn 1.8.0**. Charger uniquement des artefacts provenant d’une source de confiance.
 
 <a id="etudiant-2"></a>
-## 2. Étudiant 2 — module Deep Learning intégré
+## 2. Deep Learning — module intégré
 
 Le travail de **Hamid** est disponible : trois architectures MLP_V1/V2/V3, sélection sur validation,
 modèle Keras et comparaison cohérente avec RF/SVM. Les commits originaux de la PR #1 sont conservés.
@@ -187,7 +198,7 @@ communs ; sélectionner architecture et seuil uniquement sur validation. Le test
 consulté : une nouvelle preuve confirmatoire nécessite un jeu externe indépendant.
 
 <a id="etudiant-3"></a>
-## 3. Application Streamlit — Personne 3 : Saad
+## 3. Application Streamlit — contribution de Saad
 
 L’application est livrée : **Overview**, **Predict Machine Failure**, **Model Performance** et **About Project**.
 Elle charge les trois modèles validés, applique le préprocesseur une fois et conserve les seuils propres
@@ -283,74 +294,27 @@ Streamlit lors d’ouvertures directes de liens profonds. Les scores restent ceu
 sans validation industrielle, calibration réelle garantie ou estimation de panne future.
 
 <a id="contribuer"></a>
-## 4. Contribuer — partager son travail avec l’équipe
+## 4. Contribuer — maintenance et améliorations facultatives
 
-### Avant chaque commit
+Le périmètre académique est terminé. Cette section concerne uniquement d’éventuelles corrections
+ou améliorations ultérieures ; aucun module de l’équipe ne reste à implémenter pour utiliser la version livrée.
 
-```powershell
-git status
-git diff
-```
-
-Exécuter les contrôles de sa partie et sélectionner les fichiers explicitement.
-Ne jamais committer `.venv/`, `.env`, des tokens, caches ou captures temporaires.
-Les exemples ci-dessous s’utilisent **après avoir créé et vérifié les fichiers indiqués** :
-
-**Étudiant 2 — pour de futures modifications validées des fichiers existants :**
-
-```powershell
-git add -- notebooks/04_deep_learning.ipynb models/best_mlp_model.keras results/ml_vs_dl_comparison.csv results/metadata.json requirements-dl.txt
-git diff --cached
-git commit -m "feat(dl): train and evaluate MLP on shared splits"
-git push -u origin feat/deep-learning-improvements
-```
-
-**Étudiant 3 :**
-
-```powershell
-git add -- app.py requirements-app.txt
-git diff --cached
-git commit -m "feat(app): implement Streamlit prediction interface"
-git push -u origin feat/streamlit-app
-```
-
-Ajouter séparément les nouvelles figures et la documentation avec leurs chemins exacts,
-en plusieurs commits cohérents si nécessaire. Éviter de réécrire le README en entier : compléter
-sa section et conserver les informations de l’autre étudiant.
-
-### Ouvrir une Pull Request
-
-1. Sur GitHub, ouvrir **Pull requests → New pull request**.
-2. Choisir **base : `main`** et **compare : sa branche**.
-3. Pour un Fork, cliquer **compare across forks**, puis choisir son Fork comme source
-   et `saadshr/machineguard-ai` comme dépôt de destination.
-4. Décrire les changements, les résultats réels, les tests exécutés et les limites restantes.
-5. Faire relire la Pull Request par un autre membre avant la fusion.
-
-Cloner donne une copie locale ; **commit** enregistre localement ; **push** envoie la branche ;
-la **Pull Request** permet sa revue avant intégration à `main`.
-
-### Récupérer les changements de l’équipe
-
-Avec un accès direct, une fois ses changements locaux commités :
+Depuis un répertoire de travail propre, récupérer `main` et créer une branche dédiée :
 
 ```powershell
 git switch main
 git pull --ff-only origin main
-git switch feat/streamlit-app
-git merge main
+git switch -c fix/documentation
 ```
 
-Remplacer `feat/streamlit-app` par `feat/deep-learning-improvements` pour l’étudiant 2.
-Avec un Fork, remplacer `git pull --ff-only origin main` par :
+Avant chaque commit, consulter `git status` et `git diff`, exécuter les contrôles pertinents,
+puis sélectionner explicitement les fichiers modifiés. Ne jamais committer `.venv/`, `.env`,
+des tokens, caches ou captures temporaires. Préserver les artefacts scientifiques et les contributions de l’équipe.
 
-```powershell
-git fetch upstream
-git merge --ff-only upstream/main
-```
-
-Exécuter ces deux commandes en étant sur `main`, puis revenir sur sa branche et faire `git merge main`.
-Si une fusion signale un conflit, le résoudre avec l’équipe avant de continuer ; ne pas utiliser de force push.
+Après vérification, créer un commit descriptif, pousser sa branche et ouvrir une Pull Request vers `main`.
+Pour un Fork, synchroniser `main` depuis `upstream/main` et utiliser **compare across forks**.
+Décrire les changements, les tests réellement exécutés et les limites ; faire relire avant la fusion.
+Ne pas réécrire l’historique partagé ni utiliser de force push.
 
 ---
 
@@ -475,8 +439,8 @@ flowchart LR
     class G,H,I,K evaluation
 ```
 
-Le choix minimal est de conserver la logique dans trois notebooks pédagogiques,
-avec des artefacts séparés pour permettre l'inférence et le travail d'équipe sans réentraînement.
+Les expériences sont organisées dans quatre notebooks pédagogiques (EDA, preprocessing, ML et Deep Learning).
+L’application sépare la présentation et la logique d’inférence ; elle utilise les artefacts sauvegardés sans réentraînement.
 
 ### Split et preprocessing
 
@@ -595,9 +559,9 @@ Les noms stables sont `random_forest` et `svm`, avec `split="test"`. L'inférenc
 sans réexécuter les notebooks. Charger uniquement des fichiers joblib de confiance et conserver
 la version scikit-learn 1.8.0 : la compatibilité des fichiers pickle entre versions n'est pas garantie.
 
-## 10. Reproduire la contribution de l’étudiant 1
+## 10. Reproduire les expériences Data Science et Machine Learning
 
-Cette section concerne la reproduction des expériences ; elle est **facultative pour démarrer les parties 2 et 3**.
+Cette section concerne la reproduction des expériences ; elle est **facultative pour utiliser les modèles livrés ou lancer l’application**.
 Après l’installation commune, ouvrir `jupyter notebook`, sélectionner le kernel de `.venv`, puis exécuter
 **Restart Kernel and Run All**, dans cet ordre :
 
@@ -613,7 +577,7 @@ python -m ipykernel install --user --name machineguard-ai --display-name "Python
 
 Les notebooks résolvent les chemins depuis la racine ou `notebooks/`. Le CSV officiel est déjà inclus.
 Relancer 02 régénère les metadata ; relancer 03 immédiatement après pour remettre les résultats en cohérence.
-Une fois le MLP intégré, préserver ses metadata avant toute régénération et coordonner celle-ci avec l’étudiant 2.
+Le MLP est déjà intégré : préserver ses metadata avant toute régénération et coordonner les modifications des artefacts partagés avec l’équipe.
 Les temps de fit peuvent varier selon le matériel. `requirements.txt` fixe les dépendances directes,
 sans verrouiller toutes les dépendances transitives.
 
@@ -639,16 +603,16 @@ contrairement aux environnements, caches, secrets et outils temporaires.
   Un dépôt public permet le clonage, mais n’accorde pas automatiquement le droit de pousser.
 - `Author identity unknown` au commit : configurer `git config user.name "Votre nom"` et
   `git config user.email "votre-adresse-verifiee@example.com"` avec ses propres informations.
-- `requirements-app.txt` ou `app.py` introuvable : ces fichiers sont des **livrables futurs** de l’étudiant 3 ;
-  les créer dans sa branche avant d’exécuter leurs commandes. `requirements-dl.txt` est déjà livré.
+- `requirements-app.txt` ou `app.py` introuvable : ces fichiers sont livrés à la racine du dépôt. Vérifier le dossier courant
+  avec `Get-Location` et la présence des fichiers ; utiliser un clone complet et à jour de `main`.
 
-## 12. Limites et prochaines étapes
+## 12. Limites scientifiques et perspectives de recherche
 
 La taille réduite des classes positives rend les métriques sensibles au split. Les résultats
 décrivent un seul découpage, sans intervalle de confiance ni validation externe. Le seuil choisi
 sur validation ne garantit pas le même recall en test ou en production. Les mécanismes du générateur
 peuvent rendre le benchmark plus facile que des données terrain ; les incohérences de labels sont conservées.
-Une future étude devra évaluer des données réelles, des splits temporels/groupés, la calibration,
+Pour prolonger ce projet académique terminé, une étude distincte pourrait évaluer des données réelles, des splits temporels/groupés, la calibration,
 les coûts des faux négatifs et faux positifs, et la stabilité des résultats.
 Le MLP, la comparaison Deep Learning et l’application Streamlit sont livrés ; voir le guide applicatif pour les limites de démonstration.
 Le protocole corrigé évite de sélectionner sur test, mais le test partagé a déjà été inspecté historiquement ;
@@ -656,4 +620,4 @@ un jeu externe serait nécessaire pour une nouvelle évaluation confirmatoire.
 
 ---
 
-**Point d’entrée de l’équipe :** installer → vérifier les artefacts → travailler sur sa branche → tester → ouvrir une Pull Request.
+**Utiliser la version finale :** cloner → installer `requirements-app.txt` → lancer `python -m streamlit run app.py` → consulter le rapport et la présentation finale.
